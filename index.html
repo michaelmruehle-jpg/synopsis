@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=references-6" />
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("synopsis-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+  <link rel="stylesheet" href="style.css?v=theme-1" />
 </head>
 <body>
 
@@ -32,6 +33,7 @@
       <a href="#projekte">Arbeitsproben</a>
       <a href="#stationen">Werdegang</a>
       <a href="#kontakt">Kontakt</a>
+      <button type="button" id="themeToggle" aria-label="Hellen Modus einschalten" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><span>Hell</span></button>
       <button type="button" id="togglePdfTop">
         <span class="morph-bullet" data-size="9"></span>
         <span>ATS-PDF</span>
@@ -55,6 +57,7 @@
       </article>
 
       <!-- PORTRAIT IM DEZENTEN BLOB-RAHMEN (SPLAT-HINTERGRUND + BLICKWECHSEL BEI HOVER) -->
+      <div class="portrait-signature-group">
       <div class="media-blob-wrap scroll-focus" id="mediaBlobWrap" tabindex="0">
         <svg class="media-frame-svg" id="mediaFrameSvg" viewBox="0 0 400 480">
           <defs>
@@ -75,6 +78,8 @@
           <img class="portrait-layer portrait-left" src="assets/Portrait_blicktoleft.png" alt="Michael Rühle Portrait" />
           <img class="portrait-layer portrait-view" src="assets/Portrait_blicktoview.png" alt="Michael Rühle Portrait Front" />
         </div>
+      </div>
+      <svg class="profile-signature" viewBox="0 0 390 155" role="img" aria-label="Stilisierte Signatur Michael Rühle"><path d="M16 132 C4 146 29 153 53 131 C83 103 107 53 132 22 C120 51 98 99 108 104 C119 110 147 51 162 29 C146 64 122 107 132 105 C144 104 154 73 162 73 C172 73 147 105 158 104 C171 101 190 58 205 35 C220 10 229 35 196 60 C172 77 165 103 177 107 C190 108 202 75 207 78 C213 81 192 108 203 107 C213 107 223 75 227 79 C233 84 209 108 221 106 C234 103 251 66 251 55 C238 63 222 103 237 109 C252 112 277 53 296 25 C280 60 246 121 244 145 C254 131 264 100 281 80 C310 45 352 15 366 25 C388 44 322 83 274 91 C307 80 307 105 298 117 C291 133 316 127 332 119 M17 132 C48 103 95 102 148 110 C221 120 301 151 356 139 C396 129 390 90 333 108" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
     </section>
 
@@ -220,5 +225,6 @@
   <script src="focus-design.js?v=software-4"></script>
   <script src="book-showcase.js?v=references-6"></script>
   <script src="video-references.js?v=1"></script>
+<script>(()=>{const b=document.getElementById("themeToggle"),root=document.documentElement;function sync(){const light=root.dataset.theme==="light";b.setAttribute("aria-pressed",String(light));b.setAttribute("aria-label",light?"Dunklen Modus einschalten":"Hellen Modus einschalten");b.querySelector("span").textContent=light?"Dunkel":"Hell";}b.addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="light"?"dark":"light";try{localStorage.setItem("synopsis-theme",root.dataset.theme)}catch(e){}sync()});sync()})();</script>
 </body>
 </html>
