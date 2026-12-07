@@ -606,3 +606,25 @@ body.pdf-mode #atsView {
   .float-bubble:nth-child(2n) { margin-top: 0; }
   .blob-svg { inset: -16px -14px; width: calc(100% + 28px); height: calc(100% + 32px); }
 }
+/* Kompetenzlandschaft: organische Formen mit ruhigen Übergängen */
+.skill-landscape { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; isolation:isolate; margin:2rem auto; max-width:1100px; padding:1rem; }
+.skill-orb { position:relative; flex:0 1 270px; min-height:145px; margin:-5px -5px; padding:1.9rem 2rem; border:1px solid rgba(255,216,184,.35); border-radius:48% 52% 43% 57% / 52% 45% 55% 48%; background:radial-gradient(ellipse at 30% 20%,rgba(161,96,55,.38),rgba(22,12,8,.95) 76%); color:inherit; font:inherit; text-align:center; cursor:pointer; animation:skillMorph 15s ease-in-out infinite alternate; animation-delay:var(--phase); transition:scale .35s, border-color .35s; }
+.skill-orb strong,.skill-orb span { display:block; }
+.skill-orb strong { font-size:1.12rem; font-weight:500; margin-bottom:.45rem; }
+.skill-orb span { font-size:.86rem; color:var(--text-muted); }
+.skill-orb:hover,.skill-orb:focus-visible,.skill-orb[aria-pressed="true"] { z-index:2; scale:1.05; border-color:var(--copper-light); }
+.skill-orb:focus-visible { outline:2px solid var(--copper-light); outline-offset:3px; }
+@keyframes skillMorph { to { border-radius:54% 46% 57% 43% / 44% 56% 44% 56%; translate:0 -6px; } }
+.skill-detail { max-width:760px; min-height:150px; margin:1.5rem auto; padding:1.5rem; border-top:1px solid rgba(255,216,184,.25); }
+.skill-detail h3 { margin-bottom:.6rem; }
+.skill-detail p { margin-bottom:.8rem; color:var(--text-muted); }
+.skill-detail a { color:var(--copper-light); }
+#nachweise { margin:4rem 0; }
+.credentials-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:1.5rem; margin:1.5rem 0; }
+.credentials-list article { padding:1rem 0; border-top:1px solid rgba(255,216,184,.25); }
+.credentials-list small { color:var(--copper-light); }
+.credentials-list h3 { margin:.4rem 0; font-weight:400; }
+.credentials-list p { color:var(--text-muted); }
+.project-placeholder { margin-top:.8rem; min-height:90px; display:grid; place-items:center; border:1px dashed rgba(255,216,184,.28); border-radius:28px; color:var(--text-muted); font-size:.85rem; text-align:center; padding:1rem; }
+@media(max-width:680px) { .skill-orb { flex:1 1 145px; min-height:125px; margin:-2px; padding:1.1rem .7rem; } .skill-orb strong {font-size:1rem;} .skill-orb span {font-size:.8rem;} .top-links {flex-wrap:wrap;} }
+@media(prefers-reduced-motion:reduce) { .skill-orb,.float-bubble {animation:none!important; transition:none!important;} }
