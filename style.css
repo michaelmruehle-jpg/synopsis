@@ -870,3 +870,22 @@ body[data-scene="career"] .ambient-texture {background-image:url("assets/dark-sp
  .work-frame {height:auto;}
 }
 @media(prefers-reduced-motion:reduce){.focus-visual,.career-year,.skill-link circle,.work-caption::after{animation:none!important;}.career-row,.career-keyvisual{transition:none!important;}}
+
+/* Lesbarkeit und durchgehende freie Tätigkeit */
+:root{--text-muted:rgba(244,236,227,.84);}
+p.lead{font-size:clamp(1.05rem,1.4vw,1.2rem);}
+.float-bubble p,.bubble-extra-text,.credentials-list p{font-size:1rem;line-height:1.55;}
+.project-meta{font-size:.85rem;letter-spacing:.065em;}
+.work-caption strong{font-size:1rem;}
+.work-caption small{font-size:.86rem;}
+.skill-orb span{font-size:.97rem;color:#f5e4d4d9;}
+.hover-hint{font-size:.82rem;color:#f1caa4a8;}
+.work-piece.cutout .work-frame{border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible;animation:none;}
+.work-piece.cutout .work-frame img{object-fit:contain;filter:drop-shadow(0 8px 13px #0007);}
+.freelance-note{position:relative;margin:1.2rem auto 0;width:min(90%,560px);padding:1.5rem 1.8rem;border:1px solid #d6a17b65;border-radius:35% 20% 27% 18% / 19% 23% 17% 24%;background:#29190feb;text-align:center;}
+.freelance-note strong{color:var(--copper-light);font-size:1rem;}
+.freelance-note h3{font-weight:400;font-size:1.25rem;}
+.freelance-note p{font-size:1rem;color:var(--text-muted);}
+.freelance-dot{display:block;width:9px;height:9px;margin:0 auto .6rem;border-radius:45% 55% 40% 60%;background:#ffdfb8;animation:dotPulse 4s ease-in-out infinite alternate;}
+@media(max-width:750px){.skill-orb span{font-size:.88rem;}.project-meta{font-size:.8rem;}.work-caption strong{font-size:.94rem;}.work-caption small{font-size:.8rem;}}
+@media(prefers-reduced-motion:reduce){.freelance-dot{animation:none;}}
