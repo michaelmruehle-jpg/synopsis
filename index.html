@@ -61,22 +61,13 @@
             <clipPath id="portraitClip" clipPathUnits="objectBoundingBox">
               <path id="portraitClipPath" d="" />
             </clipPath>
-            <radialGradient id="orbGrad1" cx="35%" cy="30%" r="68%">
-              <stop offset="0%" stop-color="rgba(255, 200, 145, 0.58)" />
-              <stop offset="60%" stop-color="rgba(218, 98, 36, 0.32)" />
-              <stop offset="100%" stop-color="rgba(160, 48, 12, 0.04)" />
-            </radialGradient>
-            <radialGradient id="orbGrad2" cx="40%" cy="35%" r="70%">
-              <stop offset="0%" stop-color="rgba(255, 228, 194, 0.52)" />
-              <stop offset="65%" stop-color="rgba(218, 110, 48, 0.25)" />
-              <stop offset="100%" stop-color="rgba(140, 50, 18, 0.03)" />
-            </radialGradient>
+            
           </defs>
 
           <path id="frameOutline1" fill="none" stroke="rgba(232, 124, 58, 0.42)" stroke-width="1.3" />
           <path id="frameOutline2" fill="none" stroke="rgba(255, 198, 148, 0.26)" stroke-width="1.0" />
-          <path id="orbitOrb1" fill="url(#orbGrad1)" />
-          <path id="orbitOrb2" fill="url(#orbGrad2)" />
+          <path id="orbitOrb1" fill="#f3bf98" fill-opacity="0.24" />
+          <path id="orbitOrb2" fill="#f3bf98" fill-opacity="0.24" />
         </svg>
 
         <div class="media-masked">
@@ -132,19 +123,37 @@
         </article>
 
         <div class="free-png-stage tucan-stage scroll-focus">
-          <img class="floating-png" src="assets/Illustration_tucan.png" alt="Illustration Tukan" />
+          <img class="floating-png" src="assets/illus/Illustration_tucan.png" alt="Illustration Tukan" />
         </div>
       </div>
 
       <div class="float-cluster" id="projectsGrid"></div>
     </section>
 
+    <section class="work-section" id="designarbeiten">
+      <div class="eyebrow">Print &amp; Digital</div>
+      <h2>Kommunikationsdesign</h2>
+      <p class="lead">Key Visuals, Editorial Design, Fachjournale und Gestaltung für Marken und Veranstaltungen.</p>
+      <div id="designGallery"></div>
+    </section>
     <!-- VOLLFLÄCHIGES HORIZONTALES KUPFERBAND 2 -->
     <div class="copper-ribbon ribbon-alt" aria-hidden="true">
       <div class="copper-reflection" data-copper-parallax="-0.25"></div>
       <div class="copper-sheen" data-copper-sheen="0.50"></div>
     </div>
 
+    <section class="work-section" id="wissenschaft">
+      <div class="eyebrow">Science &amp; Visualisierung</div>
+      <h2>Wissenschaft sichtbar machen</h2>
+      <p class="lead">Medizinische Infografiken und biologische Visualisierungen aus meiner Arbeit in der Wissenschaftskommunikation.</p>
+      <div id="scienceGallery"></div>
+    </section>
+    <section class="work-section" id="illustration">
+      <div class="eyebrow">Freischaffende Illustration · Seit 2004</div>
+      <h2>Raum für eigene Bildwelten</h2>
+      <p class="lead">Schon in der Oberstufe entstanden erste Illustrationen für Carlsen Comics. Seitdem begleitet mich das Zeichnen auch jenseits meiner beruflichen Arbeit. Ich mag ungewöhnliche Figuren, Humor und den Wechsel zwischen natürlichen Motiven und surrealen Bildideen.</p>
+      <div id="artGallery"></div>
+    </section>
     <!-- WERDEGANG ALS FLOATY FOKUS-BLASEN -->
     <section class="blob-row" id="stationen">
       <div class="split-header">
@@ -206,5 +215,6 @@
   <script src="data.js"></script>
   <script src="engine.js"></script>
   <script src="master.js"></script>
+  <script src="portfolio-gallery.js"></script>
 </body>
 </html>
