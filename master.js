@@ -111,7 +111,10 @@
     "kit-empfehlung":"Seyfriet-Empfehlung.jpg",
     convergo:"Zeugnis convergo.jpg",
     scherer:"Zwischenzeugnis-M-Ruehle-Scherer-GmbH.jpg",
-    solibro:"solibro empf.jpg"
+    solibro:"solibro empf.jpg",
+    diplom:"KIT Diplom Biologie.jpg",
+    sgd:"SGD_Abschnluss_Grafikjpg.jpg",
+    carlsen:"CARLSEN_empfehlung.jpg"
   };
   function renderReferences(items){
     list.replaceChildren();
