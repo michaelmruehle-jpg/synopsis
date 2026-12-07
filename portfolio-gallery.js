@@ -140,19 +140,14 @@ const galleryGroups = [
         "Illustration"
       ],
       [
-        "superbanana.jpg",
-        "Superbanana",
-        "Character Design"
-      ],
-      [
         "strangeness.jpg",
         "Strangeness",
         "Freie Arbeit"
       ],
       [
-        "Kroko.jpg",
-        "Kroko",
-        "Figur"
+        "squareschwein.png",
+        "Squareschwein",
+        "Character Design"
       ],
       [
         "Maulwurf 001.jpg",
@@ -165,11 +160,6 @@ const galleryGroups = [
         "Freie Arbeit"
       ],
       [
-        "wolfen.jpg",
-        "Wolfen",
-        "Illustration"
-      ],
-      [
         "tripraupe.jpg",
         "Tripraupe",
         "Freie Arbeit"
@@ -180,9 +170,9 @@ const galleryGroups = [
         "Illustration"
       ],
       [
-        "squareschwein.png",
-        "Squareschwein",
-        "Character Design"
+        "Kroko.jpg",
+        "Kroko",
+        "Figur"
       ]
     ]
   ]
