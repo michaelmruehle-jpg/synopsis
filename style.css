@@ -1080,3 +1080,18 @@ html[data-theme="light"] .book-object{box-shadow:5px 9px 16px #17383b30;}
 html[data-theme="light"] .video-play-icon circle{fill:#f4fcfa;stroke:#398f92;}
 html[data-theme="light"] .video-play-icon path{fill:#17666b;}
 html[data-theme="light"] :is(button,a,[tabindex]):focus-visible{outline:2px solid #17666b;outline-offset:4px;}
+
+/* Frühe Stationen bewusst kompakter als der berufliche Werdegang */
+#timelineCluster .career-row[data-kind="early"]{min-height:96px;margin:3px 0;}
+#timelineCluster .career-row[data-kind="early"] .float-bubble{padding:1rem 1.65rem;max-width:90%;}
+#timelineCluster .career-row[data-kind="early"].left .float-bubble{justify-self:end;}
+#timelineCluster .career-row[data-kind="early"].right .float-bubble{justify-self:start;}
+#timelineCluster .career-row[data-kind="early"] .career-year{width:74px;min-height:59px;font-size:.81rem;padding:8px 5px;}
+#timelineCluster .career-row[data-kind="early"] .project-meta{font-size:.73rem;margin-bottom:.3rem;}
+#timelineCluster .career-row[data-kind="early"] h3{font-size:1.04rem;margin-bottom:.2rem;}
+#timelineCluster .career-row[data-kind="early"] p{font-size:.87rem;line-height:1.4;}
+@media(max-width:750px){
+ #timelineCluster .career-row[data-kind="early"]{min-height:88px;}
+ #timelineCluster .career-row[data-kind="early"] .float-bubble{padding:.8rem 1rem;max-width:100%;}
+ #timelineCluster .career-row[data-kind="early"] .career-year{width:62px;min-height:50px;font-size:.74rem;}
+}
