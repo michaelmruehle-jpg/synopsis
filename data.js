@@ -182,3 +182,155 @@ window.PORTFOLIO_DATA = {
     {title:"Bloody Cover 2023",org:"Buchcover liquid",detail:"Auszeichnung für die Buchcovergestaltung."}
   ];
 })();
+
+/* Softwarepraxis, getrennt von den übergeordneten Kompetenzfeldern. */
+window.PORTFOLIO_DATA.software = [
+  {
+    "title": "Adobe Design",
+    "short": "Photoshop · Illustrator · InDesign",
+    "category": "brand",
+    "detail": "Bildbearbeitung, Composing, Vektorgrafik, Corporate Design, Editorial und Drucklayouts.",
+    "tools": [
+      [
+        "Photoshop",
+        "Bildbearbeitung und Key Visuals"
+      ],
+      [
+        "Illustrator",
+        "Vektorgrafiken, Infografiken und Illustration"
+      ],
+      [
+        "InDesign",
+        "Broschüren, Fachjournale und Buchgestaltung"
+      ]
+    ]
+  },
+  {
+    "title": "3D & Wissenschaftsgrafik",
+    "short": "Blender · Illustrator · Photoshop",
+    "category": "science",
+    "detail": "Biologische und medizinische Sachverhalte visuell aufbereiten, von Infografiken bis zu räumlichen Zellvisualisierungen.",
+    "tools": [
+      [
+        "Blender",
+        "3D-Modellierung, Rendering und CGI"
+      ],
+      [
+        "Illustrator",
+        "Schematische Fachgrafiken"
+      ],
+      [
+        "Photoshop",
+        "Bildmontage und Nachbearbeitung"
+      ]
+    ]
+  },
+  {
+    "title": "Digitale Lernmedien",
+    "short": "Articulate Rise · Lernoberflächen",
+    "category": "learning",
+    "detail": "Gestaltung digitaler Lerninhalte und interaktiver Szenarien für Qualitäts- und Umweltmanagement.",
+    "tools": [
+      [
+        "Articulate Rise",
+        "Kursgestaltung und digitale Lernmodule"
+      ],
+      [
+        "UX/UI",
+        "Gestaltung interaktiver Lernoberflächen"
+      ],
+      [
+        "Video & Avatare",
+        "Szenariobasierte Wissensvermittlung"
+      ]
+    ]
+  },
+  {
+    "title": "Video & Animation",
+    "short": "Premiere Pro · After Effects",
+    "category": "motion",
+    "detail": "Schnitt, Motion Graphics, animierte Erklärfilme und audiovisuelle Medien.",
+    "tools": [
+      [
+        "Premiere Pro",
+        "Videoschnitt und Postproduktion"
+      ],
+      [
+        "After Effects",
+        "Animation, Motion Graphics und Compositing"
+      ],
+      [
+        "Blender",
+        "3D-Animation und CGI"
+      ]
+    ]
+  },
+  {
+    "title": "Digitale Illustration",
+    "short": "Illustrator · Photoshop",
+    "category": "art",
+    "detail": "Freie Zeichnung, Character Design, Buchcover und digitale Illustration.",
+    "tools": [
+      [
+        "Illustrator",
+        "Vektorillustration und Figuren"
+      ],
+      [
+        "Photoshop",
+        "Digitale Bildgestaltung und Composing"
+      ]
+    ]
+  },
+  {
+    "title": "Web, UX & Coding",
+    "short": "WordPress · Codex · Claude Code",
+    "category": "web",
+    "detail": "Konzeption digitaler Oberflächen und KI-assistierte Umsetzung von Anwendungen und Automatisierungen.",
+    "tools": [
+      [
+        "WordPress",
+        "Websites und Backend-Pflege"
+      ],
+      [
+        "OpenAI Codex (ChatGPT)",
+        "KI-assistierte Anwendungsentwicklung"
+      ],
+      [
+        "Claude Code",
+        "Coding, Workflows und Automatisierung"
+      ],
+      [
+        "UX/UI",
+        "Interaktionskonzepte und Oberflächengestaltung"
+      ]
+    ]
+  },
+  {
+    "title": "Generative Medien-KI",
+    "short": "ComfyUI · lokale Modelle · LoRA",
+    "category": "ai",
+    "detail": "Praktische Erfahrung mit einer selbstgehosteten KI-Medieninfrastruktur, von der Workflow-Erstellung bis zu Bild- und Videoerzeugung.",
+    "tools": [
+      [
+        "ComfyUI",
+        "Nodebasierte Bild- und Videoworkflows"
+      ],
+      [
+        "FLUX · Qwen Image",
+        "Bildgenerierung"
+      ],
+      [
+        "MiniMax · LTX",
+        "Videogenerierung und Szenarien"
+      ],
+      [
+        "LoRA",
+        "Training und Anpassung von Modellen"
+      ],
+      [
+        "KI-Skills & Automatisierung",
+        "Wiederverwendbare Arbeitsabläufe und Avatare"
+      ]
+    ]
+  }
+];
