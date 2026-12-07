@@ -1095,3 +1095,13 @@ html[data-theme="light"] :is(button,a,[tabindex]):focus-visible{outline:2px soli
  #timelineCluster .career-row[data-kind="early"] .float-bubble{padding:.8rem 1rem;max-width:100%;}
  #timelineCluster .career-row[data-kind="early"] .career-year{width:62px;min-height:50px;font-size:.74rem;}
 }
+
+/* Optical text compensation for dark ink on light paper.
+   Keep the font family, weights, spacing and glyph advance widths unchanged. */
+html[data-theme="light"]{--text-main:#142b2e;--text-muted:#30484b;--copper-light:#145f64;-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;}
+html[data-theme="light"] :is(main,.topbar,.variant-dock,.work-lightbox){-webkit-text-stroke:.12px currentColor;}
+html[data-theme="light"] :is(h1,h2,.float-bubble h3,.book-showcase h3){-webkit-text-stroke:.18px currentColor;}
+html[data-theme="light"] :is(.eyebrow,.project-meta,.hover-hint,.work-caption small,.book-caption small,.reference-orb span,.skill-orb span,nav.top-links a,nav.top-links button){-webkit-text-stroke:.16px currentColor;}
+html[data-theme="light"] :is(.profile-signature,svg,svg *){-webkit-text-stroke:0;}
+html[data-theme="light"] .hover-hint{color:#245e61;}
+@media print{html[data-theme="light"] #atsView{-webkit-text-stroke:0;}}
