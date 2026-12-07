@@ -108,11 +108,11 @@
    row.addEventListener("focusin",()=>activate(row));row.addEventListener("focusout",schedule);
    row.addEventListener("click",()=>{if(locked&&selected===row){locked=false;clear();}else{locked=true;activate(row);}});
   }
-  const school={period:"Schule",role:"Gymnasium",org:"Schulbildung"};
-  const civil={period:"Zivildienst",role:"Zivildienst",org:""};
-  add(school,makeCard(school),"learning","early");add(civil,makeCard(civil),"learning","early");
+  const [school,civil]=data.earlyCareer;
+  add(school,makeCard(school),"learning","early");
   const free={...entry,period:"2004",role:"Parallel freiberuflich tätig",org:"Seit 2004 bis heute"};
   add(free,makeCard(free),"art","freelance",careerVisuals[5]);
+  add(civil,makeCard(civil),"learning","early");
   if(uni){const e={...uni,short:uni.detail};add(e,makeCard(e),"science");}
   cards.forEach((card,i)=>{if(/seit 2004/i.test(data.experience[i].period))card.remove();});
   for(let i=cards.length-1;i>=0;i--){const e=data.experience[i];if(/seit 2004/i.test(e.period))continue;
