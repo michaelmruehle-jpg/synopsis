@@ -160,9 +160,19 @@ const galleryGroups = [
         "Figur"
       ],
       [
+        "0022.png",
+        "Professor Feder",
+        "3D-Character"
+      ],
+      [
         "71075767_p0.png",
-        "Freie Illustration",
-        "Freie Arbeit"
+        "Küchenchaos",
+        "Comic-Illustration"
+      ],
+      [
+        "72368478_p0.png",
+        "Der Musterling",
+        "Character Design"
       ]
     ]
   ]
