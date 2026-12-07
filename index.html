@@ -28,6 +28,7 @@
     </a>
     <nav class="top-links">
       <a href="#fokus">Profil</a>
+      <a href="#kompetenzen">Kompetenzen</a>
       <a href="#projekte">Arbeitsproben</a>
       <a href="#stationen">Werdegang</a>
       <a href="#kontakt">Kontakt</a>
@@ -96,15 +97,21 @@
         <div class="blob-content">
           <div class="eyebrow">
             <span class="morph-bullet" data-size="12"></span>
-            <span>Schnittstelle Biologie × Gestaltung</span>
+            <span>Über mich</span>
           </div>
-          <h2>Komplexe Inhalte in ruhige, präzise Formen übersetzen.</h2>
+          <h2>Wissen verstehen und sichtbar machen.</h2>
           <p class="lead" id="uspText"></p>
         </div>
       </article>
     </section>
 
-    <!-- VOLLFLÄCHIGES HORIZONTALES KUPFERBAND 1 -->
+    <section class="blob-row" id="kompetenzen" aria-labelledby="skillsHeading">
+    <h2 id="skillsHeading">Was ich mitbringe</h2>
+    <p class="lead">Sieben Bereiche, die sich in meiner Arbeit immer wieder verbinden.</p>
+    <div class="skill-landscape" id="skillLandscape"></div>
+    <div class="skill-detail" id="skillDetail" aria-live="polite"></div>
+  </section>
+  <!-- VOLLFLÄCHIGES HORIZONTALES KUPFERBAND 1 -->
     <div class="copper-ribbon" aria-hidden="true">
       <div class="copper-reflection" data-copper-parallax="0.28"></div>
       <div class="copper-sheen" data-copper-sheen="0.45"></div>
@@ -119,7 +126,7 @@
               <span class="morph-bullet" data-size="12"></span>
               <span>Ausgewählte Referenzen</span>
             </div>
-            <h2>Fokus-Arbeitsproben</h2>
+            <h2>Arbeitsproben & Projekte</h2>
             <p class="lead" id="projectsIntro"></p>
           </div>
         </article>
@@ -159,6 +166,11 @@
 
       <div class="float-cluster" id="timelineCluster"></div>
 
+      <section id="nachweise" aria-labelledby="credentialsHeading">
+        <h2 id="credentialsHeading">Abschlüsse, Zeugnisse und Auszeichnungen</h2>
+        <div id="credentialsList" class="credentials-list"></div>
+        <p>Originalunterlagen stelle ich bei Bedarf persönlich zur Verfügung.</p>
+      </section>
       <article class="organic-blob align-center scroll-focus" data-blob-seed="9" id="kontakt">
         <div class="blob-content">
           <div class="eyebrow">
@@ -193,5 +205,6 @@
 
   <script src="data.js"></script>
   <script src="engine.js"></script>
+  <script src="master.js"></script>
 </body>
 </html>
