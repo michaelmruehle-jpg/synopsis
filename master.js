@@ -76,13 +76,35 @@
   });
   detail.hidden=true;
   const list = document.getElementById("credentialsList");
-  d.credentials.forEach(c => {
-    const a = document.createElement("article");
-    const h = document.createElement("h3"); h.textContent = c.title;
-    const small = document.createElement("small"); small.textContent = c.org;
-    const p = document.createElement("p"); p.textContent = c.detail;
-    a.append(small,h,p); list.append(a);
-  });
+  const dialog=document.createElement("dialog");dialog.className="work-lightbox reference-dialog";
+  const close=document.createElement("button");close.type="button";close.className="work-close";close.textContent="Schließen ×";
+  const content=document.createElement("div");dialog.append(close,content);document.body.append(dialog);
+  close.addEventListener("click",()=>dialog.close());
+  dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+  function renderReferences(items){
+    list.replaceChildren();
+    items.forEach((c,i)=>{
+      const a=document.createElement("button");a.type="button";a.className="reference-orb";a.style.setProperty("--phase",(-i*2.7)+"s");
+      const small=document.createElement("small");small.textContent=c.org;
+      const h=document.createElement("strong");h.textContent=c.title;
+      const hint=document.createElement("span");hint.textContent="Nachweis ansehen";
+      a.append(small,h,hint);list.append(a);
+      a.addEventListener("click",()=>{
+        content.replaceChildren();
+        const org=document.createElement("small");org.textContent=c.org;
+        const heading=document.createElement("h2");heading.textContent=c.title;
+        const p=document.createElement("p");p.textContent=c.summary||c.detail||"";
+        content.append(org,heading);
+        if(c.quote){const q=document.createElement("blockquote");q.textContent=c.quote;content.append(q);}
+        content.append(p);
+        if(c.document){const link=document.createElement("a");link.href=c.document;link.target="_blank";link.rel="noopener";link.textContent="Dokument öffnen";content.append(link);}
+        else {const note=document.createElement("p");note.className="reference-note";note.textContent="Zusammenfassung des Nachweises. Das Original stelle ich bei Bedarf persönlich zur Verfügung.";content.append(note);}
+        dialog.showModal();
+      });
+    });
+  }
+  renderReferences(d.credentials);
+  fetch("assets/ref/index.json").then(r=>{if(!r.ok)throw Error("Nachweisregister");return r.json();}).then(items=>{const award=d.credentials.find(c=>c.title.includes("Bloody Cover"));if(award)items.push(award);renderReferences(items);}).catch(()=>{});
   const projects=document.getElementById("projectsGrid");
   const timeline=document.getElementById("timelineCluster");
   const careerCategories=["learning","brand","science","science","science","art"];
