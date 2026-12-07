@@ -6,9 +6,24 @@ const galleryGroups = [
     "design",
     [
       [
-        "Buch-liquid_coveraward.png",
-        "liquid",
-        "Bloody Cover 2023"
+        "CI-Phenex-Overview.jpg",
+        "Phenex Pharmaceuticals",
+        "Corporate Design · Web und Präsentation"
+      ],
+      [
+        "MACH-CI-Material.jpg",
+        "MACH / Sobi",
+        "Corporate Design · Print und Icons"
+      ],
+      [
+        "root-Logo-und-key-visual.jpg",
+        "root",
+        "Logo und CGI-Key-Visual"
+      ],
+      [
+        "Mesolt Kolben.jpg",
+        "MESOLT Kolbenprüfanlage",
+        "Technische Infografik"
       ],
       [
         "HerbaGlow-NRG-Produkt-key-visual.jpg",
@@ -53,6 +68,16 @@ const galleryGroups = [
     "wiss",
     [
       [
+        "CIDP-Effektbild-Infografik.jpg",
+        "CIDP",
+        "Medizinische Visualisierung"
+      ],
+      [
+        "Parasiten-Poster-für-Laien.jpg",
+        "Parasitenposter",
+        "Wissenschaftsvermittlung für Laien"
+      ],
+      [
         "Zellen morbus fabry.jpg",
         "Morbus Fabry",
         "Zellvisualisierung"
@@ -90,11 +115,30 @@ const galleryGroups = [
     "illus",
     [
       [
+        "fassora.jpg",
+        "Fassora",
+        "Freie Illustration"
+      ],
+      [
+        "furie5.jpg",
+        "Furie",
+        "Freie Zeichnung"
+      ],
+      [
+        "mu.jpg",
+        "MU",
+        "Freie Kunst"
+      ],
+      [
         "Forelle.jpg",
         "Forelle",
         "Illustration"
       ],
-      ["Illustration_tucan.png","Tukan","Illustration"],
+      [
+        "Illustration_tucan.png",
+        "Tukan",
+        "Illustration"
+      ],
       [
         "superbanana.jpg",
         "Superbanana",
