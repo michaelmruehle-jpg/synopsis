@@ -252,7 +252,7 @@ function renderVariant(variantKey) {
   document.getElementById("projectsIntro").textContent = v.projectsIntro;
 
   document.getElementById("heroTags").innerHTML = v.tags.map(t => `
-    <li><span class="morph-bullet" data-size="10"></span><span>${t}</span></li>
+    <li><a href="#kompetenzen" class="hero-skill-link"><span class="morph-bullet" data-size="10"></span><span>${t}</span></a></li>
   `).join("");
 
   const orderedProjects = DATA.projects.filter(p => variantKey === "default" || v.categories.includes(p.category)).sort((a, b) => {
