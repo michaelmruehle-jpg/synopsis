@@ -140,28 +140,13 @@ const galleryGroups = [
         "Illustration"
       ],
       [
-        "strangeness.jpg",
-        "Strangeness",
-        "Freie Arbeit"
-      ],
-      [
         "squareschwein.png",
         "Squareschwein",
         "Character Design"
       ],
       [
-        "Maulwurf 001.jpg",
-        "Maulwurf",
-        "Zeichnung"
-      ],
-      [
         "terrorpingu.jpg",
         "Terrorpingu",
-        "Freie Arbeit"
-      ],
-      [
-        "tripraupe.jpg",
-        "Tripraupe",
         "Freie Arbeit"
       ],
       [
@@ -173,6 +158,11 @@ const galleryGroups = [
         "Kroko.jpg",
         "Kroko",
         "Figur"
+      ],
+      [
+        "71075767_p0.png",
+        "Freie Illustration",
+        "Freie Arbeit"
       ]
     ]
   ]
