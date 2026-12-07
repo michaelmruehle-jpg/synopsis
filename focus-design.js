@@ -71,11 +71,13 @@
   timeline.dataset.focusBuilt="yes";
   timeline.querySelectorAll(".career-thread").forEach(e=>e.remove());
   const svg=document.createElementNS(ns,"svg");svg.classList.add("career-flow");svg.setAttribute("aria-hidden","true");svg.innerHTML='<defs><linearGradient id="flowCopper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#885132"/><stop offset=".25" stop-color="#ffdfb6"/><stop offset=".5" stop-color="#af704d"/><stop offset=".75" stop-color="#ffe4c5"/><stop offset="1" stop-color="#925632"/></linearGradient></defs><path fill="none" stroke="url(#flowCopper)" stroke-width="1.5"/>';timeline.prepend(svg);
+  const parallel=document.createElementNS(ns,"path");parallel.setAttribute("class","freelance-flow");parallel.setAttribute("fill","none");parallel.setAttribute("stroke","#e0a879");parallel.setAttribute("stroke-width","1.5");svg.append(parallel);
   const rows=[];let selected=null,locked=false,timer;
   function clear(){if(locked)return;selected=null;timeline.classList.remove("career-engaged");rows.forEach(row=>row.classList.remove("career-active"));}
   function activate(row){clearTimeout(timer);selected=row;timeline.classList.add("career-engaged");rows.forEach(r=>r.classList.toggle("career-active",r===row));const holder=row.querySelector(".career-keyvisual");if(!holder.firstChild)holder.append(visual(careerKeys[rows.indexOf(row)]||"brand",careerVisuals[rows.indexOf(row)]));}
   function schedule(){clearTimeout(timer);timer=setTimeout(clear,160);}
   cards.forEach((card,i)=>{
+   if(/seit 2004/i.test(data.experience[i].period)){card.remove();return;}
    const e=data.experience[i];const row=document.createElement("div");row.className="career-row "+(i%2?"right":"left");
    const marker=document.createElement("button");marker.type="button";marker.className="career-year";marker.textContent=e.period.replace("Seit 01/","Seit ").replace(" bis "," / ");marker.setAttribute("aria-label",e.period+" "+e.org);
    const meta=card.querySelector(".project-meta span:last-child");if(meta)meta.textContent=e.org;
@@ -85,6 +87,7 @@
    row.addEventListener("focusin",()=>activate(row));row.addEventListener("focusout",schedule);
    row.addEventListener("click",()=>{if(locked&&selected===row){locked=false;clear();}else{locked=true;activate(row);}});
   });
+  const freelance=document.createElement("article");freelance.className="freelance-note";const entry=data.experience.find(e=>/seit 2004/i.test(e.period));freelance.innerHTML="<span class=\"freelance-dot\"></span><strong>2004 bis heute</strong><h3>Parallel freiberuflich tätig</h3>";const fp=document.createElement("p");fp.textContent=entry?entry.short+" "+entry.extra:"Freischaffende Illustration und Grafik neben den beruflichen Stationen.";freelance.append(fp);timeline.append(freelance);
   document.addEventListener("pointerdown",e=>{if(!timeline.contains(e.target)){locked=false;clear();}});
   timeline.addEventListener("keydown",e=>{if(e.key==="Escape"){locked=false;clear();}});
   function draw(){
@@ -92,6 +95,7 @@
    const start=[pts[0][0],0],end=[pts.at(-1)[0],b.height];const all=[start,...pts,end];let path="M"+start.join(" ");
    for(let i=1;i<all.length;i++){const a=all[i-1],z=all[i],m=(a[1]+z[1])/2;path+=" C "+a[0]+" "+m+" "+z[0]+" "+m+" "+z[0]+" "+z[1];}
    svg.setAttribute("viewBox","0 0 "+b.width+" "+b.height);svg.querySelector("path").setAttribute("d",path);
+   const mobile=matchMedia("(max-width:750px)").matches;const offset=mobile?-12:15;const shifted=all.map(([x,y])=>[x+offset,y]);let second="M"+shifted[0].join(" ");for(let i=1;i<shifted.length;i++){const a=shifted[i-1],z=shifted[i],m=(a[1]+z[1])/2;second+=" C "+a[0]+" "+m+" "+z[0]+" "+m+" "+z[0]+" "+z[1];}parallel.setAttribute("d",second);
   }
   new ResizeObserver(draw).observe(timeline);rows.forEach(row=>new ResizeObserver(draw).observe(row));requestAnimationFrame(draw);
  }
