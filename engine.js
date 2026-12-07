@@ -242,7 +242,8 @@ document.addEventListener("click", () => {
 });
 
 function renderVariant(variantKey) {
-  const v = DATA.variants[variantKey] || DATA.variants.default;
+  if (!Object.prototype.hasOwnProperty.call(DATA.variants, variantKey)) variantKey = "default";
+  const v = DATA.variants[variantKey];
 
   document.getElementById("heroEyebrow").textContent = v.eyebrow;
   document.getElementById("heroHeadline").textContent = v.headline;
@@ -254,7 +255,7 @@ function renderVariant(variantKey) {
     <li><span class="morph-bullet" data-size="10"></span><span>${t}</span></li>
   `).join("");
 
-  const orderedProjects = [...DATA.projects].sort((a, b) => {
+  const orderedProjects = DATA.projects.filter(p => variantKey === "default" || v.categories.includes(p.category)).sort((a, b) => {
     const ia = v.categories.indexOf(a.category);
     const ib = v.categories.indexOf(b.category);
     return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
@@ -273,7 +274,7 @@ function renderVariant(variantKey) {
         <div class="bubble-extra">
           <div class="bubble-extra-inner">
             <p class="bubble-extra-text">${p.extra}</p>
-            ${p.image ? `<img class="bubble-preview-img" src="${p.image}" alt="${p.title}" />` : ""}
+            ${p.image ? `<img class="bubble-preview-img" src="${p.image}" alt="${p.title}" />` : p.placeholder ? `<div class="project-placeholder">Arbeitsprobe folgt nach Freigabe</div>` : ""}
           </div>
         </div>
         <span class="hover-hint">Fokus · Details</span>
@@ -325,7 +326,7 @@ function renderATS(v, orderedProjects) {
   document.getElementById("atsContent").innerHTML = `
     <h1>${b.name}</h1>
     <div class="ats-role">${v.label}</div>
-    <div class="ats-contact">${b.location} | Mobil: ${b.phone} | E-Mail: ${b.email} | Geb.: ${b.birth}</div>
+    <div class="ats-contact">${b.location} | Mobil: ${b.phone} | E-Mail: ${b.email}</div>
     <h2>Profil</h2>
     <p class="ats-entry">${v.atsSummary}</p>
     <h2>Kernkompetenzen</h2>
@@ -333,9 +334,9 @@ function renderATS(v, orderedProjects) {
     <h2>Ausgewählte Arbeitsproben</h2>
     ${orderedProjects.map(p => `<div class="ats-entry"><strong>${p.title}</strong> (${p.meta})<br/>${p.desc} ${p.extra}</div>`).join("")}
     <h2>Berufserfahrung</h2>
-    ${DATA.experience.map(e => `<div class="ats-entry"><strong>${e.period} | ${e.role}</strong> — ${e.org}<br/>${e.short} ${e.extra}</div>`).join("")}
+    ${DATA.experience.map(e => `<div class="ats-entry"><strong>${e.period} | ${e.role}</strong> | ${e.org}<br/>${e.short} ${e.extra}</div>`).join("")}
     <h2>Ausbildung &amp; Studium</h2>
-    ${DATA.education.map(e => `<div class="ats-entry"><strong>${e.period} | ${e.role}</strong> — ${e.org}<br/>${e.detail}</div>`).join("")}
+    ${DATA.education.map(e => `<div class="ats-entry"><strong>${e.period} | ${e.role}</strong> | ${e.org}<br/>${e.detail}</div>`).join("")}
   `;
 }
 
