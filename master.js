@@ -61,32 +61,58 @@
   });
   detail.hidden=true;
   const list = document.getElementById("credentialsList");
-  const dialog=document.createElement("dialog");dialog.className="work-lightbox reference-dialog";
-  const close=document.createElement("button");close.type="button";close.className="work-close";close.textContent="Schließen ×";
-  const content=document.createElement("div");dialog.append(close,content);document.body.append(dialog);
-  close.addEventListener("click",()=>dialog.close());
-  dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+  const documentImages={
+    studienstiftung:"Studienstiftung.jpg",
+    "kit-empfehlung":"Seyfriet-Empfehlung.jpg",
+    convergo:"Zeugnis convergo.jpg",
+    scherer:"Zwischenzeugnis-M-Ruehle-Scherer-GmbH.jpg",
+    solibro:"solibro empf.jpg"
+  };
   function renderReferences(items){
     list.replaceChildren();
-    items.forEach((c,i)=>{
-      const a=document.createElement("button");a.type="button";a.className="reference-orb";a.style.setProperty("--phase",(-i*2.7)+"s");
-      const small=document.createElement("small");small.textContent=c.org;
-      const h=document.createElement("strong");h.textContent=c.title;
-      const hint=document.createElement("span");hint.textContent="Nachweis ansehen";
-      a.append(small,h,hint);list.append(a);
-      a.addEventListener("click",()=>{
-        content.replaceChildren();
-        const org=document.createElement("small");org.textContent=c.org;
-        const heading=document.createElement("h2");heading.textContent=c.title;
-        const p=document.createElement("p");p.textContent=c.summary||c.detail||"";
-        content.append(org,heading);
-        if(c.quote){const q=document.createElement("blockquote");q.textContent=c.quote;content.append(q);}
-        content.append(p);
-        if(c.document){const link=document.createElement("a");link.href=c.document;link.target="_blank";link.rel="noopener";link.textContent="Dokument öffnen";content.append(link);}
-        else {const note=document.createElement("p");note.className="reference-note";note.textContent="Zusammenfassung des Nachweises. Das Original stelle ich bei Bedarf persönlich zur Verfügung.";content.append(note);}
-        dialog.showModal();
-      });
+    const nav=document.createElement("div");nav.className="reference-list";nav.setAttribute("role","group");nav.setAttribute("aria-label","Nachweis auswählen");
+    const preview=document.createElement("div");preview.className="reference-preview";
+    const caption=document.createElement("div");caption.className="reference-preview-caption";caption.setAttribute("aria-live","polite");
+    const org=document.createElement("small"),title=document.createElement("h3");caption.append(org,title);
+    const frame=document.createElement("div");frame.className="reference-paper";frame.tabIndex=0;frame.setAttribute("aria-label","Dokumentvorschau. Mit Pfeiltasten verschieben, Plus und Minus zum Zoomen.");
+    const image=document.createElement("img");image.className="reference-page-image";image.draggable=false;image.alt="";
+    const summary=document.createElement("div");summary.className="reference-summary";frame.append(image,summary);
+    const controls=document.createElement("div");controls.className="reference-zoom-controls";
+    const hint=document.createElement("span");hint.className="reference-zoom-hint";
+    const minus=document.createElement("button"),plus=document.createElement("button"),reset=document.createElement("button");
+    for(const [b,t,label] of [[minus,"−","Verkleinern"],[plus,"+","Vergrößern"],[reset,"1:1","Gesamtansicht"]]){b.type="button";b.textContent=t;b.setAttribute("aria-label",label);controls.append(b);}
+    const status=document.createElement("p");status.className="reference-preview-note";
+    preview.append(caption,frame,controls,hint,status);list.append(nav,preview);
+    let active=-1,zoom=1,manual=1,x=50,y=50,hasImage=false,loaded=false;
+    const clamp=v=>Math.max(0,Math.min(100,v));
+    function paint(){image.style.transformOrigin=x+"% "+y+"%";image.style.transform="scale("+zoom+")";frame.classList.toggle("is-zoomed",zoom>1);minus.disabled=!loaded||zoom<=1;plus.disabled=!loaded||zoom>=4;reset.disabled=!loaded||zoom<=1;}
+    function setZoom(z){manual=zoom=Math.max(1,Math.min(4,z));if(zoom===1)x=y=50;paint();}
+    function position(e){const rect=frame.getBoundingClientRect();x=clamp((e.clientX-rect.left)/rect.width*100);y=clamp((e.clientY-rect.top)/rect.height*100);paint();}
+    function fallback(c){image.hidden=true;controls.hidden=true;hint.hidden=true;loaded=false;hasImage=false;frame.classList.remove("has-document");summary.hidden=false;summary.replaceChildren();const stamp=document.createElement("small");stamp.textContent="NACHWEIS · ZUSAMMENFASSUNG";const h=document.createElement("h4");h.textContent=c.title;const p=document.createElement("p");p.textContent=c.summary||c.detail||"";summary.append(stamp,h,p);if(c.quote){const q=document.createElement("blockquote");q.textContent=c.quote;summary.append(q);}status.textContent="Originalunterlage auf Anfrage.";paint();}
+    const entries=items.map((c,i)=>{
+      const b=document.createElement("button");b.type="button";b.className="reference-list-item";b.setAttribute("aria-pressed","false");
+      const date=document.createElement("small");date.textContent=c.org;
+      const name=document.createElement("strong");name.textContent=c.title;
+      const marker=document.createElement("span");marker.className="reference-list-arrow";marker.setAttribute("aria-hidden","true");marker.textContent="↗";
+      b.append(date,name,marker);nav.append(b);
+      b.addEventListener("click",()=>choose(i,true));return b;
     });
+    function choose(i,scrollOnMobile=false){
+      if(active===i)return;active=i;const c=items[i];entries.forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)));org.textContent=c.org;title.textContent=c.title;image.onload=null;image.onerror=null;image.removeAttribute("src");image.hidden=true;summary.hidden=true;zoom=manual=1;x=y=50;loaded=false;
+      const file=documentImages[c.id];hasImage=!!file;
+      if(!file){fallback(c);}
+      else{frame.classList.add("has-document");summary.hidden=true;image.hidden=false;image.alt=c.title+" – "+c.org;controls.hidden=false;hint.hidden=false;hint.textContent="Maus bewegen zum Vergrößern · auf Touch mit + und − zoomen";status.textContent=c.summary||c.detail||"";image.onload=()=>{if(active===i){loaded=true;paint();}};image.onerror=()=>{if(active===i)fallback(c);};image.src=encodeURI("assets/ref/"+file);paint();}
+      if(scrollOnMobile&&matchMedia("(max-width:760px)").matches)preview.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    }
+    frame.addEventListener("pointerenter",e=>{if(loaded&&e.pointerType==="mouse"){zoom=Math.max(manual,2.4);position(e);}});
+    frame.addEventListener("pointermove",e=>{if(loaded&&zoom>1&&(e.pointerType==="mouse"||frame.hasPointerCapture(e.pointerId)))position(e);});
+    frame.addEventListener("pointerleave",()=>{zoom=manual;if(zoom===1)x=y=50;paint();});
+    frame.addEventListener("pointerdown",e=>{if(loaded&&e.pointerType!=="mouse"&&zoom>1){frame.setPointerCapture(e.pointerId);position(e);}});
+    frame.addEventListener("keydown",e=>{if(!loaded)return;const moves={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]};if(moves[e.key]){if(zoom===1)setZoom(2.4);x=clamp(x+moves[e.key][0]);y=clamp(y+moves[e.key][1]);paint();}else if(e.key==="+"||e.key==="=")setZoom(zoom+.5);else if(e.key==="-")setZoom(zoom-.5);else if(e.key==="Escape"||e.key==="0")setZoom(1);else return;e.preventDefault();});
+    frame.addEventListener("contextmenu",e=>{if(hasImage)e.preventDefault();});
+    frame.addEventListener("dragstart",e=>e.preventDefault());
+    minus.addEventListener("click",()=>setZoom(zoom-.5));plus.addEventListener("click",()=>setZoom(zoom+.5));reset.addEventListener("click",()=>setZoom(1));
+    if(items.length)choose(Math.max(0,items.findIndex(c=>documentImages[c.id])));
   }
   renderReferences(d.credentials);
   fetch("assets/ref/index.json").then(r=>{if(!r.ok)throw Error("Nachweisregister");return r.json();}).then(items=>{const award=d.credentials.find(c=>c.title.includes("Bloody Cover"));if(award)items.push(award);renderReferences(items);}).catch(()=>{});
