@@ -188,8 +188,8 @@ function animateBlobs(nowMs) {
   const orb2X = 200 + Math.cos(angle2) * 183;
   const orb2Y = 240 + Math.sin(angle2) * 213;
 
-  orbitOrb1.setAttribute("d", buildOrbPath(orb1X, orb1Y, 19, t * 1.4, 0.5));
-  orbitOrb2.setAttribute("d", buildOrbPath(orb2X, orb2Y, 11, t * 1.6, 3.1));
+  orbitOrb1.setAttribute("d", buildOrbPath(orb1X, orb1Y, 10, t * 1.4, 0.5));
+  orbitOrb2.setAttribute("d", buildOrbPath(orb2X, orb2Y, 6, t * 1.6, 3.1));
 
   // Mini-Blobs
   const mt = reduceMotion ? 0 : nowMs * 0.0010;
