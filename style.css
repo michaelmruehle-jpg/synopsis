@@ -735,3 +735,55 @@ body.pdf-mode #atsView {
 .reflection-image > span:only-child {mask-image:none;}
 @keyframes workMorph {to {border-radius:16% 23% 13% 20% / 21% 12% 22% 13%;}}
 @media(prefers-reduced-motion:reduce){.work-frame,.work-frame img{animation:none!important;transition:none!important;}}
+
+/* Redaktioneller Aufbau: kleine Bildinseln, echte Kupfer-PNGs, ruhige Kapitel */
+.copper-ribbon {--band:url("assets/Kupferband_gerade.png");height:auto;aspect-ratio:2094/103;margin-block:clamp(2rem,5vw,4.5rem);background:var(--band) center/100% 100% no-repeat;border:0;box-shadow:none;isolation:isolate;overflow:hidden;}
+.copper-ribbon.ribbon-alt {--band:url("assets/Kupferband_trennerwelle.png");height:auto;aspect-ratio:2094/304;background:var(--band) center/100% 100% no-repeat;}
+.copper-ribbon[hidden]{display:none!important;}
+.copper-ribbon::after,.copper-ribbon .copper-sheen,.copper-ribbon .copper-reflection {display:none;}
+.copper-ribbon .copper-reference {inset:0;opacity:.17;mix-blend-mode:screen;transform:none;mask-image:var(--band);mask-size:100% 100%;mask-repeat:no-repeat;mask-mode:alpha;}
+.copper-reference .reflection-image {inset:-100px 0;transform:translateY(var(--reflection-shift,0px));filter:grayscale(.85) blur(2px);background-size:cover;}
+.copper-reference .reflection-image > span {background-position:center 45%;}
+.ambient-stage {transition:background 1.4s ease;}
+.ambient-texture,.ambient-botanical {transition:filter 1.4s ease,opacity 1.4s ease;}
+body[data-scene="hero"] .ambient-texture {opacity:.18;filter:blur(24px) saturate(.8);}
+body[data-scene="profile"] .ambient-texture {opacity:.25;filter:blur(34px) sepia(.35);}
+body[data-scene="design"] .ambient-texture {opacity:.13;filter:blur(16px) saturate(.65);}
+body[data-scene="design"] .ambient-botanical {opacity:.045;}
+body[data-scene="science"] .ambient-texture {opacity:.18;filter:blur(27px) hue-rotate(35deg) saturate(.8);}
+body[data-scene="science"] .ambient-botanical {opacity:.20;filter:blur(13px) hue-rotate(18deg);}
+body[data-scene="art"] .ambient-texture {opacity:.36;filter:blur(12px) saturate(1.15);}
+body[data-scene="art"] .ambient-botanical {opacity:.04;}
+body[data-scene="career"] .ambient-texture {opacity:.15;filter:blur(40px) grayscale(.4);}
+.ambient-reference {opacity:.09;}
+body[data-scene="art"] .ambient-reference {opacity:.14;}
+#fokus {gap:0;margin:0 auto 2.5rem;}
+#projekte .split-header {display:block;}
+#projekte .float-bubble {max-width:380px;padding:1.75rem 2rem;}
+.work-section {position:relative;max-width:1020px;width:100%;margin:clamp(2.5rem,5vw,4.7rem) auto;isolation:isolate;}
+.work-section .eyebrow {letter-spacing:.16em;}
+.work-section h2 {margin-bottom:.65rem;}
+.work-section>.lead {margin-bottom:1.75rem;}
+.work-constellation {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.4vw,27px);align-items:center;padding:12px 0 16px;max-width:880px;margin:auto;}
+.work-constellation[hidden]{display:none;}
+.work-piece {width:100%;min-width:0;gap:.55rem;align-self:start;cursor:zoom-in;}
+.work-frame {position:relative;width:100%;height:clamp(110px,15vw,165px);padding:7px;overflow:hidden;background:radial-gradient(ellipse at 30% 20%,#bc886b27,#130b09b0);border:1px solid #d6a17b55;border-radius:48% 52% 44% 56% / 43% 46% 54% 57%;box-shadow:0 6px 18px #0005,inset 0 0 14px #b9814822;animation:littleMedia 14s ease-in-out infinite alternate;animation-delay:var(--phase);}
+.work-frame img {width:100%;height:100%;object-fit:contain;filter:none;border-radius:17px;}
+.work-piece:nth-child(2n) {margin-top:16px;}
+.work-piece:hover .work-frame,.work-piece:focus-visible .work-frame {transform:scale(1.075);z-index:4;border-color:#f8d1ad;box-shadow:0 9px 24px #0009,0 0 18px #d5986344;}
+.work-piece:hover img {transform:scale(1.045);}
+.work-caption {padding:0 .2rem;text-align:center;line-height:1.35;}
+.work-caption strong {display:block;font-weight:400;font-size:.88rem;color:#f4e4d7;}
+.work-caption small {display:block;font-size:.72rem;color:var(--text-muted);}
+.award-piece .work-frame {border-color:#e5ad77;box-shadow:0 0 16px #cf985633;}
+.award-piece .work-caption small {color:#ffd3a0;}
+#designarbeiten .work-frame {border-radius:29% 33% 24% 31% / 28% 22% 30% 26%;}
+#wissenschaft .work-frame {border-color:#c4c6a755;background:radial-gradient(ellipse,#67795d20,#0a1210aa);}
+#illustration .work-frame {border-color:#dfb48b55;background:radial-gradient(ellipse at 30% 20%,#d89a6b26,#211018aa);}
+#illustration .work-piece:nth-child(odd) {transform:rotate(-1.5deg);}
+#illustration .work-piece:nth-child(even) {transform:rotate(1.5deg);}
+.work-more {display:block;margin:1.2rem auto 0;border:1px solid #bd886455;border-radius:999px;background:#1a110db0;color:var(--copper-light);font:inherit;font-size:.86rem;padding:.5rem 1.15rem;cursor:pointer;}
+.work-extra {margin-top:1.2rem;}
+@keyframes littleMedia {to {border-radius:43% 57% 51% 49% / 53% 40% 60% 47%;}}
+@media(max-width:750px){.work-constellation {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:440px;}.work-frame{height:clamp(105px,32vw,145px);}.work-piece:nth-child(2n){margin-top:7px;}.copper-ribbon{margin-block:2.5rem;}}
+@media(prefers-reduced-motion:reduce){.work-frame{animation:none!important;}.ambient-texture,.ambient-botanical,.ambient-stage{transition:none!important;}}
