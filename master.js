@@ -5,12 +5,19 @@
   const detail = document.getElementById("skillDetail");
   const buttons = [];
   const fallback = {
-    brand:"assets/dark-splat-2024.jpg", science:"assets/A-Muelleri_alt.jpg",
-    motion:"assets/Impressione_Videroschnitt_Arbeitsplatz.jpg",art:"assets/Illustration_tucan.png",
+    brand:"assets/design/HerbaGlow-NRG-Produkt-key-visual.jpg", science:"assets/wiss/Zellen morbus fabry.jpg",
+    motion:"assets/Impressione_Videroschnitt_Arbeitsplatz.jpg",art:"assets/illus/Illustration_tucan.png",
     web:"assets/dark-splat-2024.jpg",learning:"assets/darkanthurium.jpg",
-    ai:"assets/splat_alternative.jpg", print:"assets/Illustration_tucan.png"
+    ai:"assets/splat_alternative.jpg", print:"assets/design/Journal.jpg"
   };
-  const photos = Object.fromEntries(Object.keys(fallback).map(k => [k, fallback[k]]));
+  const photos = {...fallback};
+  const mediaGroups = {
+    science:["assets/wiss/Zellen morbus fabry.jpg","assets/wiss/Mikrobiom-Darm.jpg","assets/wiss/Infografik_Lebenskreislauf_Babesiose.jpg"],
+    art:["assets/illus/strangeness.jpg","assets/illus/Forelle.jpg","assets/illus/superbanana.jpg"],
+    brand:["assets/design/HerbaGlow-NRG-Produkt-key-visual.jpg","assets/design/Event-Shooting.jpg","assets/design/Rollup-Starsem-Innoderm.jpg"],
+    print:["assets/design/Journal.jpg","assets/design/Journal2.jpg","assets/design/Journal3.jpg"]
+  };
+  window.portfolioReflect = (category,path) => {if(path){photos[category]=path;mediaGroups[category]=[path];}reflect(category,true);};
   const surfaces = [];
   const base = document.querySelector(".ambient-stage");
   const ribbons = [...document.querySelectorAll(".copper-ribbon")];
@@ -29,19 +36,15 @@
     current=category;
     surfaces.forEach(s=>{
       const next=1-s.active;
-      s.layers[next].style.backgroundImage='url("'+photos[category]+'")';
+      const layer=s.layers[next];
+      const group=mediaGroups[category]||[photos[category]];
+      layer.style.backgroundImage="none";
+      layer.replaceChildren(...group.map(path=>{const el=document.createElement("span");el.style.backgroundImage='url("'+encodeURI(path)+'")';return el;}));
       s.layers[next].classList.add("visible");
       s.layers[s.active].classList.remove("visible");
       s.active=next;
     });
   }
-  // Prefer extracted portfolio images when installed, otherwise use existing media.
-  Object.keys(fallback).forEach(k=>{
-    const url="assets/portfolio/"+k+".jpg";
-    const img=new Image();
-    img.onload=()=>{photos[k]=url; if(current===k) reflect(k,true); refreshProjectMedia();};
-    img.src=url;
-  });
   const position=[[27,20],[72,21],[49,47],[25,70],[75,72],[47,86],[78,47]];
   const shades=["#a56845","#777c67","#9e754d","#a66f4d","#b08a75","#6d7f79","#a87557"];
   function select(index,announce=true) {
@@ -88,9 +91,9 @@
       const p=d.projects.find(x=>x.title===card.querySelector("h3")?.textContent);
       if(!p||p.placeholder) return;
       let img=card.querySelector(".portfolio-thumb");
-      if(photos[p.category]===fallback[p.category]) return;
+      if(!mediaGroups[p.category]) return;
       if(!img) {img=document.createElement("img");img.className="portfolio-thumb";img.loading="lazy";img.alt="Arbeitsproben: "+p.title;card.querySelector(".blob-content").prepend(img);}
-      img.src=photos[p.category];
+      img.src=encodeURI(mediaGroups[p.category][0]);
     });
   }
   const ns="http://www.w3.org/2000/svg";
