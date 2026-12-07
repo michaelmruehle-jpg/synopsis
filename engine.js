@@ -337,6 +337,7 @@ function renderATS(v, orderedProjects) {
     ${DATA.experience.map(e => `<div class="ats-entry"><strong>${e.period} | ${e.role}</strong> | ${e.org}<br/>${e.short} ${e.extra}</div>`).join("")}
     <h2>Ausbildung &amp; Studium</h2>
     ${DATA.education.map(e => `<div class="ats-entry"><strong>${e.period} | ${e.role}</strong> | ${e.org}<br/>${e.detail}</div>`).join("")}
+    ${[...(DATA.earlyCareer || [])].reverse().map(e => `<div class="ats-entry"><strong>${e.period} | ${e.role}</strong> | ${e.org}<br/>${e.short}</div>`).join("")}
   `;
 }
 
