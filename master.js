@@ -6,7 +6,7 @@
   const buttons = [];
   const fallback = {
     brand:"assets/design/HerbaGlow-NRG-Produkt-key-visual.jpg", science:"assets/wiss/Zellen morbus fabry.jpg",
-    motion:"assets/Impressione_Videroschnitt_Arbeitsplatz.jpg",art:"assets/illus/Illustration_tucan.png",
+    motion:"assets/Impressione_Videroschnitt_Arbeitsplatz.jpg",art:"assets/illus/strangeness.jpg",
     web:"assets/dark-splat-2024.jpg",learning:"assets/darkanthurium.jpg",
     ai:"assets/splat_alternative.jpg", print:"assets/design/Journal.jpg"
   };
@@ -17,7 +17,7 @@
     brand:["assets/design/HerbaGlow-NRG-Produkt-key-visual.jpg","assets/design/Event-Shooting.jpg","assets/design/Rollup-Starsem-Innoderm.jpg"],
     print:["assets/design/Journal.jpg","assets/design/Journal2.jpg","assets/design/Journal3.jpg"]
   };
-  window.portfolioReflect = (category,path) => {if(path){photos[category]=path;mediaGroups[category]=[path];}reflect(category,true);};
+  window.portfolioReflect = (category,path) => {if(path){photos[category]=path;mediaGroups[category]=[path];}reflect(category);};
   const surfaces = [];
   const base = document.querySelector(".ambient-stage");
   const ribbons = [...document.querySelectorAll(".copper-ribbon")];
@@ -86,16 +86,7 @@
   const projects=document.getElementById("projectsGrid");
   const timeline=document.getElementById("timelineCluster");
   const careerCategories=["learning","brand","science","science","science","art"];
-  function refreshProjectMedia() {
-    projects.querySelectorAll(".float-bubble").forEach(card=>{
-      const p=d.projects.find(x=>x.title===card.querySelector("h3")?.textContent);
-      if(!p||p.placeholder) return;
-      let img=card.querySelector(".portfolio-thumb");
-      if(!mediaGroups[p.category]) return;
-      if(!img) {img=document.createElement("img");img.className="portfolio-thumb";img.loading="lazy";img.alt="Arbeitsproben: "+p.title;card.querySelector(".blob-content").prepend(img);}
-      img.src=encodeURI(mediaGroups[p.category][0]);
-    });
-  }
+  function refreshProjectMedia() { /* Originalarbeiten erscheinen ausschließlich in ihren kuratierten Abschnitten. */ }
   const ns="http://www.w3.org/2000/svg";
   function buildTimeline() {
     timeline.querySelector(".career-thread")?.remove();
@@ -135,4 +126,15 @@
   }
   addEventListener("scroll",()=>{if(!queued){queued=true;requestAnimationFrame(scroll)}},{passive:true});
   addEventListener("resize",scroll);scroll();
+  const sceneMap={hero:"brand",profile:"science",design:"brand",science:"science",art:"art",career:"print"};
+  let activeScene="";
+  const sections=[...document.querySelectorAll("[data-scene]")];
+  const updateScene=()=>{
+    const target=innerHeight*.42;
+    const visible=sections.filter(s=>!s.hidden&&s.getClientRects().length);
+    const chosen=visible.find(s=>{const r=s.getBoundingClientRect();return r.top<=target&&r.bottom>=target;})||visible.reduce((a,b)=>Math.abs(a.getBoundingClientRect().top-target)<Math.abs(b.getBoundingClientRect().top-target)?a:b,visible[0]);
+    if(chosen&&chosen.dataset.scene!==activeScene){activeScene=chosen.dataset.scene;document.body.dataset.scene=activeScene;reflect(sceneMap[activeScene]);}
+  };
+  let sceneQueued=false;addEventListener("scroll",()=>{if(!sceneQueued){sceneQueued=true;requestAnimationFrame(()=>{sceneQueued=false;updateScene();});}},{passive:true});
+  addEventListener("resize",updateScene);updateScene();
 })();
