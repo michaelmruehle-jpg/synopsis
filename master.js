@@ -4,47 +4,32 @@
   const landscape = document.getElementById("skillLandscape");
   const detail = document.getElementById("skillDetail");
   const buttons = [];
-  const fallback = {
-    brand:"assets/design/HerbaGlow-NRG-Produkt-key-visual.jpg", science:"assets/wiss/Zellen morbus fabry.jpg",
-    motion:"assets/Impressione_Videroschnitt_Arbeitsplatz.jpg",art:"assets/illus/strangeness.jpg",
-    web:"assets/dark-splat-2024.jpg",learning:"assets/darkanthurium.jpg",
-    ai:"assets/splat_alternative.jpg", print:"assets/design/Journal.jpg"
-  };
-  const photos = {...fallback};
-  const mediaGroups = {
-    science:["assets/wiss/Zellen morbus fabry.jpg","assets/wiss/Mikrobiom-Darm.jpg","assets/wiss/Infografik_Lebenskreislauf_Babesiose.jpg"],
-    art:["assets/illus/strangeness.jpg","assets/illus/Forelle.jpg","assets/illus/superbanana.jpg"],
-    brand:["assets/design/HerbaGlow-NRG-Produkt-key-visual.jpg","assets/design/Event-Shooting.jpg","assets/design/Rollup-Starsem-Innoderm.jpg"],
-    print:["assets/design/Journal.jpg","assets/design/Journal2.jpg","assets/design/Journal3.jpg"]
-  };
   window.portfolioReflect = () => {};
-  const surfaces = [];
-  const base = document.querySelector(".ambient-stage");
   const ribbons = [...document.querySelectorAll(".copper-ribbon")];
-  function addSurface(parent, cls) {
-    const el = document.createElement("div"); el.className = cls; el.setAttribute("aria-hidden","true");
-    const a = document.createElement("div"), b = document.createElement("div");
-    a.className = b.className = "reflection-image";
-    el.append(a,b); parent.append(el);
-    const surface = {el,layers:[a,b],active:0}; surfaces.push(surface); return surface;
+  const rootAssets=["Satin-Schwarz mit Kupfer und Glas-2.png","darkanthurium.jpg","BG-abstract-splat.jpg","dark-splat-2024.jpg","splat_alternative.jpg"];
+  ribbons.forEach((r,i)=>{
+    const layer=r.querySelector(".copper-reflection");
+    if(layer)layer.style.backgroundImage='url("'+encodeURI("assets/"+rootAssets[i%rootAssets.length])+'")';
+    if(r.classList.contains("ribbon-alt")){
+      const line=document.createElementNS("http://www.w3.org/2000/svg","svg");
+      line.setAttribute("class","ribbon-wave-line");line.setAttribute("viewBox","0 0 1000 200");line.setAttribute("preserveAspectRatio","none");line.setAttribute("aria-hidden","true");
+      line.innerHTML='<path d="M-20 142 C 180 190 300 48 510 57 S 810 180 1020 140" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linecap="round"/>';
+      r.append(line);
+    }
+  });
+  // Each interval between actual copper dividers owns its own full-bleed texture.
+  const main=document.querySelector("main");
+  const presets=["dark-splat-2024.jpg","BG-abstract-splat.jpg",null,"splat_alternative.jpg","BG-abstract-splat.jpg",null];
+  const panels=[];let panel=null;
+  [...main.children].forEach(child=>{
+    if(child.classList.contains("copper-ribbon")){panel=null;return;}
+    if(!panel){panel=document.createElement("div");panel.className="scene-panel";const src=presets[panels.length%presets.length];if(src)panel.style.setProperty("--panel-image",'url("'+encodeURI("assets/"+src)+'")');else panel.classList.add("scene-solid");main.insertBefore(panel,child);panels.push(panel);}
+    panel.append(child);
+  });
+  if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    panels.forEach(p=>{p.addEventListener("pointermove",e=>{const r=p.getBoundingClientRect();p.style.setProperty("--panel-x",((e.clientX-r.left)/r.width-.5)*18+"px");p.style.setProperty("--panel-y",((e.clientY-r.top)/r.height-.5)*14+"px");},{passive:true});p.addEventListener("pointerleave",()=>{p.style.setProperty("--panel-x","0px");p.style.setProperty("--panel-y","0px");});});
   }
-  // Der Hintergrund bleibt unabhängig von der Hover-Interaktion.
-  ribbons.forEach(r=>addSurface(r,"copper-reference"));
-  let current = null, selected = 0;
-  function reflect(category, force=false) {
-    if (!photos[category] || (current===category && !force)) return;
-    current=category;
-    surfaces.forEach(s=>{
-      const next=1-s.active;
-      const layer=s.layers[next];
-      const group=mediaGroups[category]||[photos[category]];
-      layer.style.backgroundImage="none";
-      layer.replaceChildren(...group.map(path=>{const el=document.createElement("span");el.style.backgroundImage='url("'+encodeURI(path)+'")';return el;}));
-      s.layers[next].classList.add("visible");
-      s.layers[s.active].classList.remove("visible");
-      s.active=next;
-    });
-  }
+  let selected=0;
   const position=[[27,20],[72,21],[49,47],[25,70],[75,72],[47,86],[78,47]];
   const shades=["#a56845","#777c67","#9e754d","#a66f4d","#b08a75","#6d7f79","#a87557"];
   function select(index,announce=true) {
@@ -155,7 +140,7 @@
     const target=innerHeight*.42;
     const visible=sections.filter(s=>!s.hidden&&s.getClientRects().length);
     const chosen=visible.find(s=>{const r=s.getBoundingClientRect();return r.top<=target&&r.bottom>=target;})||visible.reduce((a,b)=>Math.abs(a.getBoundingClientRect().top-target)<Math.abs(b.getBoundingClientRect().top-target)?a:b,visible[0]);
-    if(chosen&&chosen.dataset.scene!==activeScene){activeScene=chosen.dataset.scene;document.body.dataset.scene=activeScene;reflect(sceneMap[activeScene]);}
+    if(chosen&&chosen.dataset.scene!==activeScene){activeScene=chosen.dataset.scene;document.body.dataset.scene=activeScene;}
   };
   let sceneQueued=false;addEventListener("scroll",()=>{if(!sceneQueued){sceneQueued=true;requestAnimationFrame(()=>{sceneQueued=false;updateScene();});}},{passive:true});
   addEventListener("resize",updateScene);updateScene();
