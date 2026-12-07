@@ -34,5 +34,19 @@
     "title": "Zwischenzeugnis",
     "org": "Scherer · 2024",
     "summary": "Bestätigt Engagement, Kreativität und eigenständige Projektarbeit."
+  },
+  {
+    "id": "solibro",
+    "title": "Empfehlungsschreiben",
+    "org": "SOLIBRO Verlag · 28.06.2018",
+    "summary": "Langjährige erfolgreiche Zusammenarbeit bei der Gestaltung zahlreicher Buchcover und Umschläge. Der Verlag hebt professionelle Gestaltung, Originalität und die kooperative Zusammenarbeit vom Entwurf bis zur Reinzeichnung hervor.",
+    "quote": "Seine Arbeiten zeichnen sich durch branchenadäquate Originalität aus."
+  },
+  {
+    "id": "carlsen",
+    "title": "Empfehlungsschreiben",
+    "org": "Carlsen Verlag · ohne Datumsangabe",
+    "summary": "Bestätigt die freiberufliche Tätigkeit als Illustrator seit 2004. Besonders hervorgehoben werden Vielseitigkeit, Zuverlässigkeit, die gestalterische und technische Qualität sowie die konsequente Einhaltung aller Abgabetermine.",
+    "quote": "Besonders herauszuheben sind seine Vielseitigkeit und seine Zuverlässigkeit."
   }
 ]
