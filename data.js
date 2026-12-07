@@ -172,6 +172,13 @@ window.PORTFOLIO_DATA = {
     {...d.experience[3],period:"Seit 2004"}
   ];
   d.education = d.education.map(e=>({...e,period:e.period.replace(" – "," bis ")}));
+  d.earlyCareer = [
+    {period:"1992 bis 2005",role:"Schulbildung & Abitur",org:"Gymnasium Karlsbad am Schelmenbusch",short:"Abitur am 23.07.2005.",extra:""},
+    {period:"2005 bis 2006",role:"Zivildienst",org:"SRH Klinikum Karlsbad-Langensteinbach",short:"Zivildienst am Klinikum.",extra:""}
+  ];
+  d.education = d.education.map(e=>/Biologie/.test(e.role)?{...e,detail:"Diplom am 29.07.2011 mit Auszeichnung (1,0). Schwerpunkte: Genetik, Mikrobiologie und Botanik."}: /Werbegrafik/.test(e.role)?{...e,detail:"01.10.2013 bis 14.06.2014, berufsbegleitend; Gesamtnote sehr gut. Zeichnen, Typografie, Illustration, Grafikdesign und digitale Druckvorstufe."}:e);
+  d.experience[1].extra += " Markenaufbau, Kampagnenplanung, WordPress-Backend, Video-Postproduktion und Steuerung externer Dienstleister.";
+  d.experience[3].extra = "01.06.2012 bis 31.05.2014: Projektverantwortung für ein Mitgliederjournal, Studienauswertung, CI-Layouts, Infografiken und interne Grafikworkshops. Übernahme als Grafiker ab 01.06.2014.";
   d.credentials = [
     {title:"Diplom Biologie",org:"KIT · 2011",detail:"Gesamtnote 1,0, mit Auszeichnung."},
     {title:"Studienstiftung des deutschen Volkes",org:"2009",detail:"Aufnahme in die Studienstiftung im April 2009."},
