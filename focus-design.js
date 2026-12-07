@@ -86,33 +86,65 @@
   timeline.dataset.focusBuilt="yes";
   timeline.querySelectorAll(".career-thread").forEach(e=>e.remove());
   const svg=document.createElementNS(ns,"svg");svg.classList.add("career-flow");svg.setAttribute("aria-hidden","true");svg.innerHTML='<defs><linearGradient id="flowCopper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#885132"/><stop offset=".25" stop-color="#ffdfb6"/><stop offset=".5" stop-color="#af704d"/><stop offset=".75" stop-color="#ffe4c5"/><stop offset="1" stop-color="#925632"/></linearGradient></defs><path fill="none" stroke="url(#flowCopper)" stroke-width="1.5"/>';timeline.prepend(svg);
-  const parallel=document.createElementNS(ns,"path");parallel.setAttribute("class","freelance-flow");parallel.setAttribute("fill","none");parallel.setAttribute("stroke","#e0a879");parallel.setAttribute("stroke-width","1.5");svg.append(parallel);
-  const rows=[];let selected=null,locked=false,timer;
+  const makePath=(cls,stroke,width)=>{const p=document.createElementNS(ns,"path");p.setAttribute("class",cls);p.setAttribute("fill","none");p.setAttribute("stroke",stroke);p.setAttribute("stroke-width",width);svg.append(p);return p;};
+  const fade=document.createElementNS(ns,"linearGradient");fade.id="freelanceFade";fade.setAttribute("gradientUnits","userSpaceOnUse");fade.innerHTML='<stop offset="0" stop-color="#d5a17b" stop-opacity=".65"/><stop offset=".72" stop-color="#d5a17b" stop-opacity=".4"/><stop offset="1" stop-color="#d5a17b" stop-opacity="0"/>';svg.querySelector("defs").append(fade);
+  const parallel=makePath("freelance-flow","url(#freelanceFade)",".8");
+  const educationFlow=makePath("education-flow","#cfa17c",".85");educationFlow.setAttribute("opacity",".62");
+  const rows=[];let selected=null,locked=false,timer,ascending=true;
+  const entry=data.experience.find(e=>/seit 2004/i.test(e.period));
+  const uni=data.education.find(e=>/Biologie/i.test(e.role));
+  const sgd=data.education.find(e=>/Werbegrafik/i.test(e.role));
   function clear(){if(locked)return;selected=null;timeline.classList.remove("career-engaged");rows.forEach(row=>row.classList.remove("career-active"));}
-  function activate(row){clearTimeout(timer);selected=row;timeline.classList.add("career-engaged");rows.forEach(r=>r.classList.toggle("career-active",r===row));const holder=row.querySelector(".career-keyvisual");if(!holder.firstChild)holder.append(visual(careerKeys[rows.indexOf(row)]||"brand",careerVisuals[rows.indexOf(row)]));}
+  function activate(row){clearTimeout(timer);selected=row;timeline.classList.add("career-engaged");rows.forEach(r=>r.classList.toggle("career-active",r===row));const holder=row.querySelector(".career-keyvisual");if(holder&&!holder.firstChild)holder.append(visual(row.dataset.category,row.dataset.visual||null));}
   function schedule(){clearTimeout(timer);timer=setTimeout(clear,160);}
-  cards.forEach((card,i)=>{
-   if(/seit 2004/i.test(data.experience[i].period)){card.remove();return;}
-   const e=data.experience[i];const row=document.createElement("div");row.className="career-row "+(i%2?"right":"left");
-   const marker=document.createElement("button");marker.type="button";marker.className="career-year";marker.textContent=e.period.replace("Seit 01/","Seit ").replace(" bis "," / ");marker.setAttribute("aria-label",e.period+" "+e.org);
+  function makeCard(e){const card=document.createElement("article");card.className="float-bubble";const body=document.createElement("div");body.className="blob-content";const meta=document.createElement("div");meta.className="project-meta";meta.textContent=e.org||"";const h=document.createElement("h3");h.textContent=e.role;body.append(meta,h);if(e.short){const p=document.createElement("p");p.textContent=e.short;body.append(p);}if(e.extra){const p=document.createElement("p");p.textContent=e.extra;body.append(p);}card.append(body);return card;}
+  function add(e,card,category,kind="",imagePath=""){
+   const row=document.createElement("div");row.className="career-row";row.dataset.kind=kind;row.dataset.category=category;row.dataset.visual=imagePath||"";
+   const marker=document.createElement("button");marker.type="button";marker.className="career-year";marker.textContent=e.period.replace("Seit 01/","Seit ").replace(" bis "," / ");marker.setAttribute("aria-label",e.period+" "+e.role);
    const meta=card.querySelector(".project-meta span:last-child");if(meta)meta.textContent=e.org;
    const kv=document.createElement("div");kv.className="career-keyvisual";
-   row.append(card,marker,kv);timeline.append(row);rows.push(row);
+   row.append(card,marker,kv);rows.push(row);
    row.addEventListener("pointerenter",e=>{if(e.pointerType!=="touch"){locked=false;activate(row);}});row.addEventListener("pointerleave",schedule);
    row.addEventListener("focusin",()=>activate(row));row.addEventListener("focusout",schedule);
    row.addEventListener("click",()=>{if(locked&&selected===row){locked=false;clear();}else{locked=true;activate(row);}});
-  });
-  const freelance=document.createElement("article");freelance.className="freelance-note";const entry=data.experience.find(e=>/seit 2004/i.test(e.period));freelance.innerHTML="<span class=\"freelance-dot\"></span><strong>2004 bis heute</strong><h3>Parallel freiberuflich tätig</h3>";const fp=document.createElement("p");fp.textContent=entry?entry.short+" "+entry.extra:"Freischaffende Illustration und Grafik neben den beruflichen Stationen.";freelance.append(fp);timeline.append(freelance);
+  }
+  const school={period:"Schule",role:"Gymnasium",org:"Schulbildung"};
+  const civil={period:"Zivildienst",role:"Zivildienst",org:""};
+  add(school,makeCard(school),"learning");add(civil,makeCard(civil),"learning");
+  const free={...entry,period:"2004",role:"Parallel freiberuflich tätig",org:"Seit 2004 bis heute"};
+  add(free,makeCard(free),"art","freelance",careerVisuals[5]);
+  if(uni){const e={...uni,short:uni.detail};add(e,makeCard(e),"science");}
+  cards.forEach((card,i)=>{if(/seit 2004/i.test(data.experience[i].period))card.remove();});
+  for(let i=cards.length-1;i>=0;i--){const e=data.experience[i];if(/seit 2004/i.test(e.period))continue;
+   add(e,cards[i],careerKeys[i]||"brand",i===3?"convergo-start":i===2?"convergo-end":"",careerVisuals[i]);
+   if(i===3&&sgd){const e={...sgd,short:sgd.detail};add(e,makeCard(e),"brand","sgd");}
+  }
+  const switcher=document.createElement("div");switcher.className="skill-switcher career-switcher";switcher.setAttribute("role","group");switcher.setAttribute("aria-label","Reihenfolge der Stationen");
+  timeline.before(switcher);
+  const controls=["Neueste unten ↓","Neueste oben ↑"].map((label,i)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>{ascending=i===0;layout();});switcher.append(b);return b;});
+  function layout(){locked=false;clear();const ordered=ascending?rows:[...rows].reverse();let n=0;ordered.forEach(row=>{const kind=row.dataset.kind;const side=kind==="freelance"?"right":kind==="sgd"?"left":n++%2?"right":"left";row.classList.toggle("left",side==="left");row.classList.toggle("right",side==="right");row.classList.toggle("career-branch",kind==="freelance"||kind==="sgd");timeline.append(row);});controls.forEach((b,i)=>b.setAttribute("aria-pressed",String((i===0)===ascending)));requestAnimationFrame(draw);}
   document.addEventListener("pointerdown",e=>{if(!timeline.contains(e.target)){locked=false;clear();}});
   timeline.addEventListener("keydown",e=>{if(e.key==="Escape"){locked=false;clear();}});
+  function curve(pts){if(!pts.length)return "";let p="M"+pts[0].join(" ");for(let i=1;i<pts.length;i++){const a=pts[i-1],z=pts[i],m=(a[1]+z[1])/2;p+=" C "+a[0]+" "+m+" "+z[0]+" "+m+" "+z[0]+" "+z[1];}return p;}
   function draw(){
-   const b=timeline.getBoundingClientRect();const pts=rows.map(row=>{const r=row.querySelector(".career-year").getBoundingClientRect();return [r.left+r.width/2-b.left,r.top+r.height/2-b.top];});if(!pts.length)return;
-   const start=[pts[0][0],0],end=[pts.at(-1)[0],b.height];const all=[start,...pts,end];let path="M"+start.join(" ");
-   for(let i=1;i<all.length;i++){const a=all[i-1],z=all[i],m=(a[1]+z[1])/2;path+=" C "+a[0]+" "+m+" "+z[0]+" "+m+" "+z[0]+" "+z[1];}
-   svg.setAttribute("viewBox","0 0 "+b.width+" "+b.height);svg.querySelector("path").setAttribute("d",path);
-   const mobile=matchMedia("(max-width:750px)").matches;const offset=mobile?-12:15;const shifted=all.map(([x,y])=>[x+offset,y]);let second="M"+shifted[0].join(" ");for(let i=1;i<shifted.length;i++){const a=shifted[i-1],z=shifted[i],m=(a[1]+z[1])/2;second+=" C "+a[0]+" "+m+" "+z[0]+" "+m+" "+z[0]+" "+z[1];}parallel.setAttribute("d",second);
+   const b=timeline.getBoundingClientRect();if(!b.width)return;
+   const mobile=matchMedia("(max-width:750px)").matches;
+   const point=row=>{const r=row.querySelector(".career-year").getBoundingClientRect();return [r.left+r.width/2-b.left,r.top+r.height/2-b.top];};
+   const main=rows.filter(r=>!r.classList.contains("career-branch"));const pts=main.map(point).sort((a,b)=>a[1]-b[1]);if(!pts.length)return;
+   const freeRow=rows.find(r=>r.dataset.kind==="freelance"),sgdRow=rows.find(r=>r.dataset.kind==="sgd");
+   const spineX=mobile?pts[0][0]:b.width/2;
+   const f=point(freeRow),junction=[spineX,f[1]];
+   pts.push(junction);if(sgdRow)pts.push([spineX,point(sgdRow)[1]]);pts.sort((a,b)=>a[1]-b[1]);
+   svg.setAttribute("viewBox","0 0 "+b.width+" "+b.height);
+   svg.querySelector("path").setAttribute("d",curve([[pts[0][0],0],...pts,[pts.at(-1)[0],b.height]]));
+   const newestY=ascending?b.height:0,sign=ascending?1:-1,offset=mobile?-13:22;
+   const future=pts.filter(p=>(p[1]-f[1])*sign>0).sort((a,b)=>(a[1]-b[1])*sign);
+   const branch=[f,...future.map(([x,y])=>[x+offset,y]),[spineX+offset,newestY]];
+   parallel.setAttribute("d","M"+junction.join(" ")+" Q"+junction[0]+" "+(junction[1]-sign*24)+" "+f.join(" ")+curve(branch).replace(/^M[^C]*/,""));
+   fade.setAttribute("x1","0");fade.setAttribute("x2","0");fade.setAttribute("y1",f[1]);fade.setAttribute("y2",newestY);
+   if(sgdRow){const a=point(rows.find(r=>r.dataset.kind==="convergo-start")),z=point(rows.find(r=>r.dataset.kind==="convergo-end")),q=point(sgdRow);educationFlow.setAttribute("d",curve([a,q,z]));}
   }
-  new ResizeObserver(draw).observe(timeline);rows.forEach(row=>new ResizeObserver(draw).observe(row));requestAnimationFrame(draw);
+  layout();new ResizeObserver(draw).observe(timeline);rows.forEach(row=>new ResizeObserver(draw).observe(row));requestAnimationFrame(draw);
  }
  buildCareer();
  new MutationObserver(()=>{if(timeline.querySelector(":scope > .float-bubble")){timeline.dataset.focusBuilt="no";buildCareer();}}).observe(timeline,{childList:true});
