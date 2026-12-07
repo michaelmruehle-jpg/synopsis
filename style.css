@@ -1040,3 +1040,43 @@ html[data-theme="light"] .credentials-list article,html[data-theme="light"] .pro
 html[data-theme="light"] .award-piece .work-caption small,html[data-theme="light"] .book-award .book-caption small{color:#995b36;}
 html[data-theme="light"] .copper-ribbon{filter:none;}
 @media(max-width:750px){.portrait-signature-group{gap:12px;}.profile-signature{width:clamp(130px,50%,190px);}#themeToggle{padding:.25rem .55rem;}}
+
+/* Light mode contrast audit: only presentation chrome, never original artwork. */
+html[data-theme="light"]{--text-main:#17383b;--text-muted:#36565a;--copper-light:#17666b;}
+html[data-theme="light"] .blob-svg>path:last-child{fill:#fff;stroke:#80b5b4;}
+html[data-theme="light"] .blob-svg radialGradient stop:nth-child(1){stop-color:#e4f2ef;}
+html[data-theme="light"] .blob-svg radialGradient stop:nth-child(2){stop-color:#f5faf9;}
+html[data-theme="light"] .blob-svg radialGradient stop:nth-child(3){stop-color:#fff;}
+html[data-theme="light"] .blob-svg linearGradient stop:nth-child(1){stop-color:#65a7a9;}
+html[data-theme="light"] .blob-svg linearGradient stop:nth-child(2){stop-color:#a6ceca;}
+html[data-theme="light"] .blob-svg linearGradient stop:nth-child(3){stop-color:#d5e9e6;}
+html[data-theme="light"] .blob-bullets li,html[data-theme="light"] .bubble-extra-text{color:var(--text-muted);}
+html[data-theme="light"] .bubble-extra-text{border-top-color:#a0c8c6;}
+html[data-theme="light"] .eyebrow{opacity:1;}
+html[data-theme="light"] .variant-dock{background:#fffffff5;border:1px solid #a0c8c6;box-shadow:0 6px 24px #17383b18;}
+html[data-theme="light"] .variant-dock button.active{background:#dcefeb;color:#175b60;}
+html[data-theme="light"] .focus-visual{background:#edf6f4;box-shadow:0 4px 16px #17383b18;}
+html[data-theme="light"] .concept-visual{background:radial-gradient(ellipse,#f7fcfb,#deeeeb);}
+html[data-theme="light"] #skillDetail{background:linear-gradient(125deg,#dcefeb,#fff 60%,#eef8f6);border-color:#85b8b7;color:var(--text-main);box-shadow:0 8px 26px #17383b18;}
+html[data-theme="light"] #skillDetail h3,html[data-theme="light"] #skillDetail p,html[data-theme="light"] .software-detail-list dt,html[data-theme="light"] .software-detail-list dd{color:var(--text-main);}
+html[data-theme="light"] #skillDetail a,html[data-theme="light"] .video-reference-dialog>a{color:#17666b;text-decoration:underline;text-underline-offset:3px;}
+html[data-theme="light"] #skillDetail h3 svg{stroke:#17666b;}
+html[data-theme="light"] .software-detail-list{border-top-color:#a0c8c6;}
+html[data-theme="light"] .work-lightbox.reference-dialog{background:#fff;border-color:#85b8b7;color:var(--text-main);}
+html[data-theme="light"] .reference-dialog h2,html[data-theme="light"] .reference-dialog small,html[data-theme="light"] .reference-dialog .reference-note{color:var(--text-muted);}
+html[data-theme="light"] .reference-dialog blockquote{border-color:#398f92;}
+html[data-theme="light"] .work-lightbox::backdrop{background:#dcebead9;}
+html[data-theme="light"] .video-reference-player{background:#f1f7f6;}
+html[data-theme="light"] .work-track{scrollbar-color:#559da1 #eaf3f1;}
+html[data-theme="light"] .skill-landscape::before{background:radial-gradient(ellipse at 38% 40%,#94c9c326,transparent 45%),radial-gradient(ellipse at 68% 63%,#b4d9d326,transparent 58%);}
+html[data-theme="light"] .skill-orb:is(:hover,:focus-visible,.focus-active),html[data-theme="light"] .reference-orb:is(:hover,:focus-visible){border-color:#398f92;box-shadow:0 8px 26px #17666b26;}
+html[data-theme="light"] .work-piece:is(:hover,:focus-visible) .work-frame{border-color:#398f92;box-shadow:0 6px 18px #17666b26;}
+html[data-theme="light"] .skill-engaged .skill-orb:not(.focus-active),html[data-theme="light"] .career-engaged .career-row:not(.career-active){opacity:1;filter:none!important;}
+html[data-theme="light"] .skill-landscape:has(.skill-orb:hover) .skill-orb:not(:hover),html[data-theme="light"] .float-cluster:has(.float-bubble:hover) .float-bubble:not(:hover),html[data-theme="light"] .float-cluster.has-active .float-bubble:not(.is-focused){opacity:1;filter:none;}
+html[data-theme="light"] .morph-bullet{filter:none;}
+html[data-theme="light"] .floating-png{filter:drop-shadow(0 12px 20px #17383b26);}
+html[data-theme="light"] .work-piece.cutout .work-frame img{filter:drop-shadow(0 6px 12px #17383b26);}
+html[data-theme="light"] .book-object{box-shadow:5px 9px 16px #17383b30;}
+html[data-theme="light"] .video-play-icon circle{fill:#f4fcfa;stroke:#398f92;}
+html[data-theme="light"] .video-play-icon path{fill:#17666b;}
+html[data-theme="light"] :is(button,a,[tabindex]):focus-visible{outline:2px solid #17666b;outline-offset:4px;}
