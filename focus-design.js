@@ -33,7 +33,8 @@
  const line=document.createElementNS(ns,"svg");line.classList.add("skill-link");line.setAttribute("aria-hidden","true");
  line.innerHTML='<path class="skill-link-path" fill="none" stroke="#dcaa80" stroke-width="1"/><circle class="skill-link-start" r="5" fill="#fff5e6"/><circle class="skill-link-end" r="4" fill="#fff5e6"/>';
  section.append(line);
- let active=-1,pinned=false,hideTimer;
+ let active=-1,pinned=false,hideTimer,mode="skills";
+ const currentSkills=()=>mode==="software"?data.software:data.skills;
  const tones=["#966744","#857259","#a27b50","#855b44","#ad8a6e","#867562","#a56e48"];
  function drawLink(){
   if(active<0||detail.hidden)return;
@@ -45,11 +46,12 @@
  }
  function show(i){
   clearTimeout(hideTimer);active=i;
-  const s=data.skills[i];
+  const s=currentSkills()[i];
   skills.forEach((b,j)=>{b.setAttribute("aria-pressed",String(i===j));b.classList.toggle("focus-active",i===j);});
   section.classList.add("skill-engaged");detail.hidden=false;detail.replaceChildren();
   const copy=document.createElement("div"),h=document.createElement("h3"),p=document.createElement("p");
   h.append(icon(s.category),document.createTextNode(s.title));p.textContent=s.detail;copy.append(h,p);
+  if(s.tools){const list=document.createElement("dl");list.className="software-detail-list";s.tools.forEach(([name,description])=>{const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=name;dd.textContent=description;list.append(dt,dd);});copy.append(list);}
   const a=document.createElement("a");a.href=s.category==="science"?"#wissenschaft":s.category==="art"?"#illustration":s.category==="brand"?"#designarbeiten":"#projekte";a.textContent="Arbeitsproben ansehen";copy.append(a);
   detail.append(copy,visual(s.category));requestAnimationFrame(drawLink);
  }
@@ -62,6 +64,19 @@
  document.addEventListener("pointerdown",e=>{if(!section.contains(e.target)){pinned=false;hide();}});
  addEventListener("resize",drawLink);addEventListener("scroll",()=>{if(active>=0)drawLink();},{passive:true});
  hide();
+ // Switch the same seven organic fields between disciplines and practical tools.
+ const switcher=document.createElement("div");switcher.className="skill-switcher";switcher.setAttribute("role","group");switcher.setAttribute("aria-label","Ansicht der Kompetenzen");
+ const modes=[["skills","Kompetenzfelder"],["software","Software & Technologien"]];
+ const controls=modes.map(([key,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-pressed",String(key===mode));b.addEventListener("click",()=>setMode(key));switcher.append(b);return b;});
+ landscape.before(switcher);
+ function setMode(key){
+   if(mode===key)return;
+   clearTimeout(hideTimer);pinned=false;hide();mode=key;
+   controls.forEach((b,i)=>b.setAttribute("aria-pressed",String(modes[i][0]===key)));
+   const items=currentSkills();
+   skills.forEach((b,i)=>{const s=items[i];b.querySelector("strong").textContent=s.title;b.querySelector("span").textContent=s.short;b.querySelector(".skill-line-icon")?.replaceWith(icon(s.category));});
+   landscape.dataset.mode=key;
+ }
  // Career layout: one row per station, with a central year marker.
  const careerVisuals=[null,"assets/design/Botox-Info_medX.png","assets/wiss/Zellen morbus fabry.jpg","assets/design/Journal.jpg","assets/wiss/Infografik_Lebenskreislauf_Babesiose.jpg","assets/illus/strangeness.jpg"];
  const careerKeys=["learning","brand","science","print","science","art"];
