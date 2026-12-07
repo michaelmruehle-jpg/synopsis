@@ -1163,3 +1163,12 @@ html[data-theme="light"] .ribbon-wave-line{color:#176e73;filter:none;}
 html[data-theme="light"] .reference-paper{background:#fff;border-color:#c8dcd9;box-shadow:0 12px 44px #17383b15;}
 @media(max-width:760px){#nachweise .credentials-list{grid-template-columns:minmax(0,1fr);gap:1.8rem;}.reference-preview{position:relative;top:auto;}.reference-paper{height:clamp(340px,110vw,560px);padding:1.4rem;}.reference-list-item{padding:.75rem .8rem;}}
 @media(prefers-reduced-motion:reduce){.reference-paper{animation:none;}.reference-page-image,.reference-list-item,.reference-list-arrow{transition:none;}}
+
+/* Continuous scene backgrounds meet underneath the actual copper contour. */
+.scene-panel::before,.scene-panel::after{
+  top:calc(-1 * var(--scene-top,0px));
+  bottom:calc(-1 * var(--scene-bottom,0px));
+  clip-path:var(--scene-clip,none);
+  mask-image:none;
+}
+.profile-signature path{fill:none;stroke:currentColor;stroke-width:.7px;vector-effect:non-scaling-stroke;}
