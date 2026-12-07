@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=compact-2" />
 </head>
 <body>
 
@@ -41,7 +41,7 @@
 
   <main id="top">
     <!-- HERO: TEXT-BLASE + PORTRAIT-BLASE -->
-    <section class="hero-layout">
+    <section class="hero-layout" data-scene="hero">
       <article class="organic-blob scroll-focus" data-blob-seed="1">
         <div class="blob-content">
           <div class="eyebrow">
@@ -78,13 +78,10 @@
       </div>
     </section>
 
-    <!-- USP-BLASE + FREIGESTELLTES PNG -->
-    <section class="blob-row split-visual" id="fokus">
-      <div class="free-png-stage scroll-focus">
-        <img class="floating-png" src="assets/Amorphophallusdark.png" alt="Botanische Kupfer-Komposition" />
-      </div>
+    <div class="copper-ribbon ribbon-alt" aria-hidden="true"><div class="copper-reflection" data-copper-parallax="0.28"></div><div class="copper-sheen" data-copper-sheen="0.45"></div></div>
+    <section class="blob-row" id="fokus" data-scene="profile">
 
-      <article class="organic-blob align-right scroll-focus" data-blob-seed="2">
+      <article class="organic-blob align-center scroll-focus" data-blob-seed="2">
         <div class="blob-content">
           <div class="eyebrow">
             <span class="morph-bullet" data-size="12"></span>
@@ -96,7 +93,7 @@
       </article>
     </section>
 
-    <section class="blob-row" id="kompetenzen" aria-labelledby="skillsHeading">
+    <section class="blob-row" id="kompetenzen" data-scene="profile" aria-labelledby="skillsHeading">
     <h2 id="skillsHeading">Was ich mitbringe</h2>
     <p class="lead">Sieben Bereiche, die sich in meiner Arbeit immer wieder verbinden.</p>
     <div class="skill-landscape" id="skillLandscape"></div>
@@ -109,7 +106,7 @@
     </div>
 
     <!-- ARBEITSPROBEN + FREIGESTELLTER TUKAN -->
-    <section class="blob-row" id="projekte">
+    <section class="blob-row" id="projekte" data-scene="design">
       <div class="split-header">
         <article class="organic-blob align-left scroll-focus" data-blob-seed="3">
           <div class="blob-content">
@@ -122,18 +119,16 @@
           </div>
         </article>
 
-        <div class="free-png-stage tucan-stage scroll-focus">
-          <img class="floating-png" src="assets/illus/Illustration_tucan.png" alt="Illustration Tukan" />
-        </div>
+
       </div>
 
       <div class="float-cluster" id="projectsGrid"></div>
     </section>
 
-    <section class="work-section" id="designarbeiten">
+    <section class="work-section" id="designarbeiten" data-scene="design">
       <div class="eyebrow">Print &amp; Digital</div>
       <h2>Kommunikationsdesign</h2>
-      <p class="lead">Key Visuals, Editorial Design, Fachjournale und Gestaltung für Marken und Veranstaltungen.</p>
+      <p class="lead">Key Visuals, Buchcover, Fachjournale, Broschüren und digitale Gestaltung. Hier finden auch aktuelle Arbeiten zu interaktiven Lernoberflächen ihren Platz, sobald sie zur Veröffentlichung freigegeben sind.</p>
       <div id="designGallery"></div>
     </section>
     <!-- VOLLFLÄCHIGES HORIZONTALES KUPFERBAND 2 -->
@@ -142,20 +137,22 @@
       <div class="copper-sheen" data-copper-sheen="0.50"></div>
     </div>
 
-    <section class="work-section" id="wissenschaft">
+    <section class="work-section" id="wissenschaft" data-scene="science">
       <div class="eyebrow">Science &amp; Visualisierung</div>
       <h2>Wissenschaft sichtbar machen</h2>
       <p class="lead">Medizinische Infografiken und biologische Visualisierungen aus meiner Arbeit in der Wissenschaftskommunikation.</p>
       <div id="scienceGallery"></div>
     </section>
-    <section class="work-section" id="illustration">
+    <div class="copper-ribbon" aria-hidden="true"><div class="copper-reflection" data-copper-parallax="0.28"></div><div class="copper-sheen" data-copper-sheen="0.45"></div></div>
+    <section class="work-section" id="illustration" data-scene="art">
       <div class="eyebrow">Freischaffende Illustration · Seit 2004</div>
       <h2>Raum für eigene Bildwelten</h2>
       <p class="lead">Schon in der Oberstufe entstanden erste Illustrationen für Carlsen Comics. Seitdem begleitet mich das Zeichnen auch jenseits meiner beruflichen Arbeit. Ich mag ungewöhnliche Figuren, Humor und den Wechsel zwischen natürlichen Motiven und surrealen Bildideen.</p>
       <div id="artGallery"></div>
     </section>
+    <div class="copper-ribbon ribbon-alt" aria-hidden="true"><div class="copper-reflection" data-copper-parallax="0.28"></div><div class="copper-sheen" data-copper-sheen="0.45"></div></div>
     <!-- WERDEGANG ALS FLOATY FOKUS-BLASEN -->
-    <section class="blob-row" id="stationen">
+    <section class="blob-row" id="stationen" data-scene="career">
       <div class="split-header">
         <article class="organic-blob align-left scroll-focus" data-blob-seed="4">
           <div class="blob-content">
@@ -214,7 +211,7 @@
 
   <script src="data.js"></script>
   <script src="engine.js"></script>
-  <script src="master.js"></script>
-  <script src="portfolio-gallery.js"></script>
+  <script src="master.js?v=compact-2"></script>
+  <script src="portfolio-gallery.js?v=compact-2"></script>
 </body>
 </html>
