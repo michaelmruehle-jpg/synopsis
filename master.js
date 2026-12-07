@@ -17,7 +17,7 @@
     brand:["assets/design/HerbaGlow-NRG-Produkt-key-visual.jpg","assets/design/Event-Shooting.jpg","assets/design/Rollup-Starsem-Innoderm.jpg"],
     print:["assets/design/Journal.jpg","assets/design/Journal2.jpg","assets/design/Journal3.jpg"]
   };
-  window.portfolioReflect = (category,path) => {if(path){photos[category]=path;mediaGroups[category]=[path];}reflect(category);};
+  window.portfolioReflect = () => {};
   const surfaces = [];
   const base = document.querySelector(".ambient-stage");
   const ribbons = [...document.querySelectorAll(".copper-ribbon")];
@@ -28,7 +28,7 @@
     el.append(a,b); parent.append(el);
     const surface = {el,layers:[a,b],active:0}; surfaces.push(surface); return surface;
   }
-  addSurface(base,"ambient-reference");
+  // Der Hintergrund bleibt unabhängig von der Hover-Interaktion.
   ribbons.forEach(r=>addSurface(r,"copper-reference"));
   let current = null, selected = 0;
   function reflect(category, force=false) {
@@ -56,7 +56,7 @@
     const p = document.createElement("p"); p.textContent = s.detail;
     const a = document.createElement("a"); a.href = "#projekte"; a.textContent = "Zu den Arbeitsproben";
     detail.append(h,p,a);
-    reflect(s.category);
+
   }
   d.skills.forEach((s,i) => {
     const b = document.createElement("button");
@@ -74,7 +74,7 @@
     b.addEventListener("pointerenter",()=>select(i));
     buttons.push(b); landscape.append(b);
   });
-  select(0);
+  detail.hidden=true;
   const list = document.getElementById("credentialsList");
   d.credentials.forEach(c => {
     const a = document.createElement("article");
@@ -105,9 +105,9 @@
   function bind(card,category){
     if(card.dataset.reflectionBound) return;
     card.dataset.reflectionBound="1"; card.tabIndex=0;
-    card.addEventListener("pointerenter",()=>reflect(category));
-    card.addEventListener("focus",()=>reflect(category));
-    card.addEventListener("click",()=>reflect(category));
+
+
+
     card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();card.click();}});
   }
   bindCards();
