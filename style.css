@@ -967,3 +967,22 @@ p.lead{font-size:clamp(1.05rem,1.4vw,1.2rem);}
 .video-reference-dialog > a {display:inline-block;margin-top:1rem;color:#f5d0ae;font-size:.95rem;}
 @media(max-width:750px){#kompetenzen{scroll-margin-top:140px;}.video-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.video-play-icon svg{width:42px;height:42px;}.video-reference-dialog{padding:1rem;}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important;}}
+
+/* Werdegang: echte Nebenäste und umkehrbare Leserichtung */
+.career-switcher{margin:1rem auto 1.5rem;}
+#timelineCluster .career-branch{min-height:145px;}
+#timelineCluster .career-branch .float-bubble{border-color:#d6a17b65;background:#29190feb;padding:1.35rem 1.65rem;}
+#timelineCluster .career-branch .career-year{width:69px;min-height:57px;font-size:.81rem;border-color:#d4a47f99;background:radial-gradient(ellipse at 30% 20%,#745036,#2d1e16 80%);box-shadow:0 0 7px #d6a17726;}
+#timelineCluster .career-row[data-kind="freelance"] .career-year{transform:translateX(26px);}
+#timelineCluster .career-row[data-kind="sgd"] .career-year{transform:translateX(-26px);}
+#timelineCluster .career-row[data-kind="sgd"]{min-height:120px;}
+#timelineCluster .career-row[data-kind="sgd"] .float-bubble{max-width:85%;justify-self:end;}
+#timelineCluster .career-branch .career-year::before{opacity:.65;}
+#timelineCluster .career-branch .career-year::after{width:5px;height:5px;opacity:.8;}
+@media(max-width:750px){
+ #timelineCluster .career-row[data-kind="freelance"] .career-year,#timelineCluster .career-row[data-kind="sgd"] .career-year{transform:translateX(-13px);width:56px;min-height:53px;font-size:.72rem;}
+ #timelineCluster .career-row[data-kind="sgd"] .float-bubble{max-width:90%;}
+ #timelineCluster .career-branch .career-year::before{width:25px;}
+ #timelineCluster .career-branch .career-year::after{left:calc(100% + 22px);right:auto;}
+ #timelineCluster .career-branch .float-bubble{padding:1.2rem 1rem;}
+}
