@@ -1,0 +1,38 @@
+[
+  {
+    "id": "studienstiftung",
+    "title": "Studienstiftung des deutschen Volkes",
+    "org": "2009",
+    "summary": "Aufnahme in die Studienstiftung im April 2009."
+  },
+  {
+    "id": "kit-empfehlung",
+    "title": "Akademische Empfehlung",
+    "org": "KIT · 2012",
+    "summary": "Bestätigt fachliches Wissen, analytische Fähigkeiten und grafisches Talent."
+  },
+  {
+    "id": "diplom",
+    "title": "Diplom Biologie",
+    "org": "KIT · 2011",
+    "summary": "Gesamtnote 1,0, mit Auszeichnung."
+  },
+  {
+    "id": "convergo",
+    "title": "Arbeitszeugnis",
+    "org": "convergo · 2014",
+    "summary": "Projektverantwortung, Eigeninitiative, selbstständige Arbeitsweise und Leistungen zur vollsten Zufriedenheit."
+  },
+  {
+    "id": "sgd",
+    "title": "Werbegrafik & Kommunikationsdesign",
+    "org": "sgd · 2014",
+    "summary": "Abschluss des Fernlehrgangs mit der Gesamtnote sehr gut."
+  },
+  {
+    "id": "scherer",
+    "title": "Zwischenzeugnis",
+    "org": "Scherer · 2024",
+    "summary": "Bestätigt Engagement, Kreativität und eigenständige Projektarbeit."
+  }
+]
