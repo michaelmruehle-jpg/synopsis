@@ -126,3 +126,59 @@ window.PORTFOLIO_DATA = {
     { period: "2006 – 2011", role: "Diplom Biologie (Genetik, Mikrobiologie, Botanik)", org: "Universität Karlsruhe (KIT)", detail: "Gesamtnote: 1,0 „mit Auszeichnung“." }
   ]
 };
+
+/* Master-Portfolio: redaktionelle Erweiterung, Dezember 2026 */
+(() => {
+  const d = window.PORTFOLIO_DATA;
+  d.basics.location = "Raum Karlsruhe";
+  delete d.basics.birth;
+  d.basics.availability = "Ich freue mich über den Austausch zu neuen beruflichen Perspektiven und Projekten.";
+  Object.assign(d.variants.default, {
+    label: "Kommunikationsdesign, digitale Medien und Wissensvermittlung",
+    eyebrow: "Kommunikationsdesigner und Diplom-Biologe",
+    headline: "Gestaltung, die etwas vermittelt.",
+    lead: "Ich gestalte Medien für Menschen, die etwas verstehen, entdecken oder lernen möchten. Seit 2012 arbeite ich in der visuellen Kommunikation, von klassischen Printmedien über Web und Animation bis zu interaktiven Lernwelten.",
+    usp: "Als Diplom-Biologe bringe ich einen wissenschaftlichen Blick auf komplexe Inhalte mit. In meiner Arbeit als Gestalter verbinde ich dieses Verständnis mit Illustration, Design und digitalen Technologien. Generative KI ist für mich ein weiteres Werkzeug, um Ideen umzusetzen und Produktionsprozesse sinnvoll zu erweitern.",
+    tags: ["Kommunikationsdesign", "E-Learning & visuelle Didaktik", "Video & Animation", "Illustration & CGI", "Web & UX", "Generative KI"],
+    projectsIntro: "Eine Auswahl meiner beruflichen und freien Arbeiten aus Wissenschaft, Marketing, digitalen Lernmedien und Illustration. Weitere Arbeitsproben ergänze ich nach und nach.",
+    categories: ["learning","motion","brand","print","science","art","ai","web"],
+    atsSummary: "Kommunikationsdesigner und Diplom-Biologe (KIT, 1,0) mit Berufserfahrung seit 2012 in Wissenschaftskommunikation, visuellem Marketing und digitaler Medienproduktion. Seit Januar 2026 E-Learning, Video, Grafik und Animation mit Schwerpunkten in interaktiven Lernformaten und KI-gestützten Produktionsabläufen."
+  });
+  d.variants.motion.categories.unshift("learning");
+  d.variants.brand.categories.unshift("web");
+  d.variants.science.categories.push("art");
+  d.skills = [
+    {title:"Kommunikationsdesign",short:"Marken, Editorial und visuelle Konzepte",detail:"Bei convergo und Scherer habe ich Corporate Designs, Key Visuals, Kampagnen und Printmedien für unterschiedliche Zielgruppen umgesetzt.",category:"brand"},
+    {title:"Wissenschaft & Analytik",short:"Fachinhalte verstehen und übersetzen",detail:"Mein Biologiestudium am KIT schloss ich mit 1,0 ab. Später setzte ich dieses Fachverständnis bei medizinischen Infografiken und Erklärmedien ein.",category:"science"},
+    {title:"E-Learning & Didaktik",short:"Lernen anhand konkreter Situationen",detail:"Bei VOREST entwickle ich visuelle Lernkonzepte für Qualitäts- und Umweltmanagement. Wiederkehrende Figuren und praxisnahe Szenarien helfen dabei, abstrakte Anforderungen verständlich zu machen.",category:"learning"},
+    {title:"Motion, Video & CGI",short:"Erklärfilme, Schnitt und Animation",detail:"Von medizinischen 3D-Visualisierungen bis zu Social-Media-Videos: Ich arbeite mit Blender, After Effects und Premiere Pro.",category:"motion"},
+    {title:"Illustration & freie Kunst",short:"Zeichnung, Charaktere und Buchgestaltung",detail:"Seit 2004 arbeite ich auch freiberuflich als Illustrator. Mein Buchcover für liquid erhielt 2023 die Auszeichnung Bloody Cover. Freie Arbeiten reichen bis zu Streetart und Graffiti.",category:"art"},
+    {title:"Web & UX",short:"Digitale Oberflächen und Interaktion",detail:"Ich konzipiere Websites, gestalte Oberflächen und setze interaktive Elemente um. Dazu gehören WordPress-Projekte, Mitarbeiterportale und digitale Lernoberflächen.",category:"web"},
+    {title:"Generative KI",short:"Medienproduktion und lokale Workflows",detail:"Ich betreue ein lokal betriebenes Medien-KI-System und arbeite mit ComfyUI, Bild- und Videomodellen, LoRA-Training und Avataren. Mit Codex und Claude Code entwickle ich KI-assistiert Anwendungen und Automatisierungen.",category:"ai"}
+  ];
+  d.projects = [
+    {category:"learning",meta:"E-Learning · VOREST AG",title:"Szenariobasierte Lernwelten",desc:"Konzeption interaktiver Lernformate für ISO-Normen im Qualitäts- und Umweltmanagement.",extra:"Praxisnahe Situationen, wiederkehrende Charaktere, Szenariovideos und interaktive Oberflächen machen komplexe Anforderungen greifbar. Arbeitsproben folgen nach Freigabe.",placeholder:true},
+    {category:"ai",meta:"Generative KI · Medienproduktion",title:"Lokale KI-Workflows",desc:"Betreuung eines selbstgehosteten Systems für generative Bild- und Videoproduktion.",extra:"ComfyUI, FLUX, Qwen Image, LTX, LoRA-Training, Avatarentwicklung sowie KI-assistierte Automatisierung mit Codex und Claude Code. Arbeitsproben folgen nach Freigabe.",placeholder:true},
+    ...d.projects.map(p => ({...p,title:p.title.replace(" — ",": "),meta:p.category==="motion"?"Motion & CGI · convergo / Mesolt":p.meta})),
+    {category:"web",meta:"Webdesign & UX · Scherer / MedX",title:"Websites und Mitarbeiterportale",desc:"Konzeption von Seitenstrukturen, Webgrafiken und interaktiven Elementen.",extra:"WordPress, Backend-Pflege, responsive Gestaltung und Abstimmung mit externen Dienstleistern."},
+    {category:"art",meta:"Freie Arbeiten · Illustration",title:"Streetart und Charaktergestaltung",desc:"Freie Illustrationen, Figuren und Graffiti als persönliche gestalterische Praxis.",extra:"Eine Ergänzung zur kommerziellen Arbeit mit Raum für Humor, ungewöhnliche Bildideen und eigene Handschriften."}
+  ];
+  d.experience = [
+    {period:"Seit 01/2026",role:"E-Learning: Video, Grafik & Animation",org:"VOREST AG",short:"Interaktive Lernformate, visuelle Didaktik und audiovisuelle Medien für ISO-Normen.",extra:"Maßgebliche Entwicklung einer szenariobasierten Lernwelt. Verantwortung für lokale KI-Medienproduktion, Charaktere, Avatare, Bild- und Videoworkflows sowie KI-assistierte Automatisierung."},
+    {...d.experience[1],period:"2021 bis 2025"},
+    {period:"2014 bis 2021",role:"Mediengestaltung Print & Digital",org:"convergo GmbH",short:"Visuelle Kommunikation für Medizin, Pharma und Life Sciences.",extra:"Wissenschaftliche Infografiken, Editorial, CI-Layouts, CGI und Erkläranimationen."},
+    {period:"2012 bis 2014",role:"PR-Volontariat / Kommunikationsdesign",org:"convergo GmbH",short:"Projektverantwortung für ein Mitgliederjournal, wissenschaftliche Recherche und Grafik.",extra:"Konzeption von Infografiken, CI-konforme Gestaltung und interne Grafikworkshops. Anschließende Übernahme als Grafiker."},
+    {period:"2011 bis 2012",role:"Promotionsstudent",org:"KIT, Botanisches Institut I",short:"Wissenschaftliche Tätigkeit und Erfahrungen in der akademischen Lehre.",extra:"Aufbereitung von Lehrmaterialien und Bestimmungsübungen. Kein abgeschlossener Doktortitel."},
+    {...d.experience[3],period:"Seit 2004"}
+  ];
+  d.education = d.education.map(e=>({...e,period:e.period.replace(" – "," bis ")}));
+  d.credentials = [
+    {title:"Diplom Biologie",org:"KIT · 2011",detail:"Gesamtnote 1,0, mit Auszeichnung."},
+    {title:"Studienstiftung des deutschen Volkes",org:"2009",detail:"Aufnahme in die Studienstiftung im April 2009."},
+    {title:"Werbegrafik & Kommunikationsdesign",org:"sgd · 2014",detail:"Fernlehrgang mit der Gesamtnote sehr gut."},
+    {title:"Arbeitszeugnis convergo",org:"2014",detail:"Bestätigt Eigeninitiative, selbstständige Arbeitsweise und Leistungen zur vollsten Zufriedenheit."},
+    {title:"Zwischenzeugnis Scherer",org:"2024",detail:"Bestätigt Engagement, Kreativität, Eigeninitiative und zuverlässige Projektarbeit."},
+    {title:"Akademische Empfehlung",org:"KIT · 2012",detail:"Hebt analytische Fähigkeiten, Fachwissen und grafisches Talent hervor."},
+    {title:"Bloody Cover 2023",org:"Buchcover liquid",detail:"Auszeichnung für die Buchcovergestaltung."}
+  ];
+})();
