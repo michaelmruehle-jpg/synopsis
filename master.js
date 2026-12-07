@@ -29,6 +29,51 @@
   if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
     panels.forEach(p=>{p.addEventListener("pointermove",e=>{const r=p.getBoundingClientRect();p.style.setProperty("--panel-x",((e.clientX-r.left)/r.width-.5)*18+"px");p.style.setProperty("--panel-y",((e.clientY-r.top)/r.height-.5)*14+"px");},{passive:true});p.addEventListener("pointerleave",()=>{p.style.setProperty("--panel-x","0px");p.style.setProperty("--panel-y","0px");});});
   }
+  // Match section edges to the actual alpha silhouette of each copper asset.
+  const bandProfiles=new Map();
+  function profileFor(r){
+    const src=r.classList.contains("ribbon-alt")?"assets/Kupferband_trennerwelle.png":"assets/Kupferband_gerade.png";
+    if(bandProfiles.has(src))return bandProfiles.get(src);
+    const fallback=Array.from({length:65},(_,i)=>{const x=i/64;return r.classList.contains("ribbon-alt")?.24+.49*Math.sin(Math.PI*x):.5;});
+    bandProfiles.set(src,fallback);
+    const img=new Image();
+    img.onload=()=>{
+      try{
+        const c=document.createElement("canvas");c.width=257;c.height=128;
+        const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0,c.width,c.height);
+        const pixels=ctx.getImageData(0,0,c.width,c.height).data;
+        const values=Array.from({length:65},(_,i)=>{
+          const x=Math.min(c.width-1,Math.max(0,Math.round(i/64*(c.width-1))));
+          let first=-1,last=-1;
+          for(let y=0;y<c.height;y++){if(pixels[(y*c.width+x)*4+3]>100){if(first<0)first=y;last=y;}}
+          return first<0?fallback[i]:(first+last)/2/(c.height-1);
+        });
+        if(values.some(v=>Math.abs(v-.5)>.02))bandProfiles.set(src,values);
+        updatePanelEdges();
+      }catch(e){/* use geometric fallback */}
+    };img.src=src;return fallback;
+  }
+  function updatePanelEdges(){
+    panels.forEach(p=>{
+      const rect=p.getBoundingClientRect();if(!rect.height)return;
+      const previous=p.previousElementSibling,next=p.nextElementSibling;
+      const isBand=e=>e&&e.classList.contains("copper-ribbon")&&!e.hidden&&e.getBoundingClientRect().height>0;
+      const before=isBand(previous)?previous.getBoundingClientRect():null;
+      const after=isBand(next)?next.getBoundingClientRect():null;
+      const top=before?Math.max(0,rect.top-before.top):Math.max(0,rect.top-main.getBoundingClientRect().top);
+      const bottom=after?Math.max(0,after.bottom-rect.bottom):Math.max(0,main.getBoundingClientRect().bottom-rect.bottom);
+      p.style.setProperty("--scene-top",top+"px");p.style.setProperty("--scene-bottom",bottom+"px");
+      const total=rect.height+top+bottom;
+      const upper=before?profileFor(previous).map(v=>(before.top-rect.top+top+v*before.height)-.75):[0,0];
+      const lower=after?profileFor(next).map(v=>(after.top-rect.top+top+v*after.height)+.75):[total,total];
+      const coords=(arr)=>arr.map((y,i)=>(i/(arr.length-1)*100).toFixed(4)+"% "+Math.max(0,Math.min(total,y)).toFixed(2)+"px");
+      p.style.setProperty("--scene-clip","polygon("+coords(upper).concat(coords(lower).reverse()).join(",")+")");
+    });
+  }
+  let edgeQueued=false;
+  function scheduleEdges(){if(!edgeQueued){edgeQueued=true;requestAnimationFrame(()=>{edgeQueued=false;updatePanelEdges();});}}
+  const edgeObserver=new ResizeObserver(scheduleEdges);edgeObserver.observe(main);panels.forEach(p=>edgeObserver.observe(p));ribbons.forEach(r=>edgeObserver.observe(r));
+  addEventListener("resize",scheduleEdges);scheduleEdges();
   let selected=0;
   const position=[[27,20],[72,21],[49,47],[25,70],[75,72],[47,86],[78,47]];
   const shades=["#a56845","#777c67","#9e754d","#a66f4d","#b08a75","#6d7f79","#a87557"];
