@@ -1172,3 +1172,27 @@ html[data-theme="light"] .reference-paper{background:#fff;border-color:#c8dcd9;b
   mask-image:none;
 }
 .profile-signature path{fill:none;stroke:currentColor;stroke-width:.7px;vector-effect:non-scaling-stroke;}
+
+/* Gallery connectors: one anchored lower dot; thread continues behind the artwork. */
+.work-piece{position:relative;isolation:isolate;container-type:inline-size;--thread-back:40cqw;}
+#designarbeiten .work-piece{--thread-back:45.45cqw;}
+.work-piece.video-reference{--thread-back:32.26cqw;}
+.work-piece.award-piece{--thread-back:min(58.14cqw,84px);}
+.work-piece .work-frame{position:relative;z-index:1;}
+.work-piece .work-caption{position:relative;z-index:auto;}
+.work-caption::before{
+  top:calc(-1 * (var(--thread-back,70px) + .55rem));
+  height:calc(var(--thread-back,70px) + .55rem + 23px);
+  left:50%;width:1px;transform:translateX(-50%);z-index:-1;
+  background:linear-gradient(to bottom,transparent 0%,#d1a17d 28%,#e9c5a5 88%,#ffe1bc 100%);
+}
+.work-caption::after{
+  left:50%;top:20px;width:6px;height:6px;
+  transform:translateX(-50%);transform-origin:center;
+  box-shadow:0 0 5px #ffdbab;
+  animation:captionDotPulse 4s ease-in-out infinite alternate;
+}
+@keyframes captionDotPulse{from{transform:translateX(-50%) scale(.9,1.05);border-radius:55% 45% 60% 40%;}to{transform:translateX(-50%) scale(1.05,.9);border-radius:45% 55% 40% 60%;}}
+html[data-theme="light"] .work-caption::before{background:linear-gradient(to bottom,transparent 0%,#86c2bf 28%,#27888c 100%);}
+html[data-theme="light"] .work-caption::after{box-shadow:0 0 4px #49aaa966;}
+@media(prefers-reduced-motion:reduce){.work-caption::after{animation:none!important;}}
