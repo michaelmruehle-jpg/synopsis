@@ -3,12 +3,12 @@
  const root=document.getElementById("bookShowcase");if(!root)return;
  const books=[
  ["liquid","Bloody Cover 2023","assets/design/Buch-liquid_coveraward.png",true],
- ["Der gestohlene Mohairpullover","Rita Karolyi","assets/design/covers/mohair.webp"],
- ["Seele auf Eis","Reiner Laux","assets/design/covers/seele.webp"],
- ["Fucking Famous","Anne Hashagen","assets/design/covers/famous.webp"],
- ["Retter in dunkler Zeit","Frank Littek","assets/design/covers/retter.webp"],
- ["Zerstörung der Meinungsfreiheit","Christian J. Zeller","assets/design/covers/zeller.webp"],
- ["Achtung, Sie verlassen den demokratischen Sektor","Gunnar Kunz","assets/design/covers/sektor.webp"]
+ ["Der gestohlene Mohairpullover","Rita Karolyi","assets/design/mohair.webp"],
+ ["Seele auf Eis","Reiner Laux","assets/design/seele.webp"],
+ ["Fucking Famous","Anne Hashagen","assets/design/famous.webp"],
+ ["Retter in dunkler Zeit","Frank Littek","assets/design/retter.webp"],
+ ["Zerstörung der Meinungsfreiheit","Christian J. Zeller","assets/design/zeller.webp"],
+ ["Achtung, Sie verlassen den demokratischen Sektor","Gunnar Kunz","assets/design/sektor.webp"]
  ];
  const stage=document.createElement("div");stage.className="book-stage";root.append(stage);
  const dialog=document.createElement("dialog");dialog.className="work-lightbox book-dialog";dialog.setAttribute("aria-label","Buchcover in Großansicht");
