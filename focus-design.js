@@ -110,7 +110,7 @@
   }
   const school={period:"Schule",role:"Gymnasium",org:"Schulbildung"};
   const civil={period:"Zivildienst",role:"Zivildienst",org:""};
-  add(school,makeCard(school),"learning");add(civil,makeCard(civil),"learning");
+  add(school,makeCard(school),"learning","early");add(civil,makeCard(civil),"learning","early");
   const free={...entry,period:"2004",role:"Parallel freiberuflich tätig",org:"Seit 2004 bis heute"};
   add(free,makeCard(free),"art","freelance",careerVisuals[5]);
   if(uni){const e={...uni,short:uni.detail};add(e,makeCard(e),"science");}
