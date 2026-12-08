@@ -1535,3 +1535,28 @@ html[data-theme="light"] .career-end-dot{fill:#277f82;stroke:#fff;}
 html[data-theme="light"] .career-logo-multiple::before{background:#ffffffa8;border-color:#76b3b14d;}
 @media(max-width:750px){.career-row.career-active .career-logo-holder.career-logo-multiple:not([hidden]){display:grid;width:min(95%,260px);padding:20px;}.career-logo-multiple .career-logo img{max-height:62px;}}
 @media(prefers-reduced-motion:reduce){.career-logo-multiple::before{animation:none;}}
+
+/* Carlsen overview only: move the right-hand pair toward Hakuchi. */
+.carlsen-montage.carlsen-new-montage{column-gap:4px;}
+.carlsen-new-montage img:nth-child(2),.carlsen-new-montage img:nth-child(3){justify-self:start;transform:translateX(-8%);}
+@media(max-width:750px){.carlsen-new-montage img:nth-child(2),.carlsen-new-montage img:nth-child(3){transform:translateX(-4%);}}
+/* Layered image popups: background and foreground trade focus on hover/focus. */
+.bird-dialog{width:min(94vw,1040px);text-align:center;}
+.bird-dialog h3{margin:.5rem 0 1rem;font-weight:450;}
+.depth-stage{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;background:#181310;}
+.bird-stage{height:min(68dvh,650px);min-height:180px;margin:.7rem auto;}
+.depth-stage>.depth-background{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;margin:0;border-radius:0;z-index:0;transition:filter .65s ease,transform .65s ease;filter:blur(0);}
+.depth-stage>.depth-subject{position:relative;z-index:1;transition:filter .65s ease,scale .65s ease;filter:blur(1.7px);}
+.bird-stage>.bird-subject{display:block;width:min(75%,560px);height:94%;max-height:none;object-fit:contain;margin:1% auto 0;}
+.depth-stage:has(.depth-subject:is(:hover,:focus-visible))>.depth-background{filter:blur(7px);transform:scale(1.035);}
+.depth-stage:has(.depth-subject:is(:hover,:focus-visible))>.depth-subject{filter:blur(0);scale:1.025;}
+.journal-stage.depth-stage{background:#181310;}
+.journal-stage.depth-stage>.journal-fan{pointer-events:none;filter:blur(0);}
+.journal-stage.depth-stage>.journal-fan img{pointer-events:auto;transition:filter .65s ease;}
+.journal-stage.depth-stage:not(:has(.journal-fan img:hover,.journal-fan:focus-visible))>.journal-fan img{filter:blur(1.5px);}
+.journal-stage.depth-stage:has(.journal-fan img:hover,.journal-fan:focus-visible)>.depth-background{filter:blur(7px);transform:scale(1.035);}
+.journal-stage.depth-stage:has(.journal-fan img:hover,.journal-fan:focus-visible)>.journal-fan{scale:1.025;}
+.work-lightbox img.popup-opaque-edge{border-radius:clamp(7px,1.3vw,16px);}
+@media(max-width:750px){.bird-stage{height:min(58dvh,440px);}.bird-stage>.bird-subject{width:85%;}}
+@media(hover:none){.depth-stage>.depth-background{filter:blur(3px);}.depth-stage>.depth-subject,.journal-stage.depth-stage>.journal-fan img{filter:none;}.journal-stage.depth-stage:not(:has(.journal-fan img:hover,.journal-fan:focus-visible))>.journal-fan img{filter:none;}}
+@media(prefers-reduced-motion:reduce){.depth-stage>.depth-background,.depth-stage>.depth-subject,.journal-stage.depth-stage>.journal-fan img{transition:none;}}
