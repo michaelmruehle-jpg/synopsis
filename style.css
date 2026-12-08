@@ -1565,3 +1565,29 @@ html[data-theme="light"] .career-logo-multiple::before{background:#ffffffa8;bord
 #designarbeiten .medx-brochure .work-frame{border-radius:0!important;}
 #designarbeiten .medx-brochure .work-frame img{width:82%;height:82%;object-fit:contain;filter:none;}
 .medx-reference-link{display:inline-block;padding:.45rem 1rem;border:1px solid currentColor;border-radius:999px;color:var(--copper-light);text-decoration:none;font-size:.86rem;}
+
+/* Temporarily disable the variant dock without removing its controls or handlers. */
+#variantDock[hidden]{display:none!important;}
+.mobile-nav-icon,.mobile-nav-label{display:none;}
+.floating-theme-toggle#themeToggle{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;padding:.5rem .85rem;font:inherit;font-size:.8rem;color:var(--copper-light);background:#160f0ce8;backdrop-filter:blur(12px);border:1px solid #b7846180;box-shadow:0 6px 20px #0004;cursor:pointer;}
+html[data-theme="light"] .floating-theme-toggle#themeToggle{color:#176e73;background:#fffffff0;border-color:#76b3b1;box-shadow:0 6px 20px #17383b18;}
+body.pdf-mode .floating-theme-toggle{display:none!important;}
+@media print{.floating-theme-toggle{display:none!important;}}
+@media(max-width:900px){
+ header.topbar{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:0;padding:calc(.35rem + env(safe-area-inset-top,0px)) max(.45rem,env(safe-area-inset-right,0px)) .4rem max(.45rem,env(safe-area-inset-left,0px));background:#100a08f2;backdrop-filter:blur(12px);border-bottom:1px solid #b7846133;}
+ html[data-theme="light"] header.topbar{background:#fffffff5;border-color:#76b3b144;}
+ header.topbar .brand{max-height:38px;min-height:0;overflow:hidden;white-space:nowrap;justify-content:center;opacity:1;padding:.15rem 0 .45rem;font-size:.88rem;transition:max-height .25s ease,opacity .2s ease,padding .25s ease;}
+ header.topbar.nav-compact .brand{max-height:0;opacity:0;padding:0;pointer-events:none;visibility:hidden;}
+ nav.top-links{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;align-items:stretch;width:100%;max-width:620px;}
+ nav.top-links a,nav.top-links button{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;min-height:46px;padding:3px 0;gap:2px;letter-spacing:0;font-size:clamp(.6rem,2.4vw,.75rem);line-height:1.15;white-space:nowrap;border-radius:8px;}
+ nav.top-links .desktop-nav-label,nav.top-links #togglePdfTop>.morph-bullet{display:none;}
+ nav.top-links .mobile-nav-label{display:block;}
+ nav.top-links .mobile-nav-icon{display:block;width:20px;height:20px;flex-shrink:0;}
+ nav.top-links a:focus-visible,nav.top-links button:focus-visible{outline:1px solid var(--copper-light);outline-offset:-2px;}
+ main{padding-top:calc(7rem + env(safe-area-inset-top,0px));}
+ #fokus,#kompetenzen,#projekte,#stationen,#kontakt{scroll-margin-top:calc(75px + env(safe-area-inset-top,0px));}
+ .floating-theme-toggle#themeToggle{width:46px;height:46px;min-height:46px;padding:0;}
+ .floating-theme-toggle#themeToggle span{display:none;}
+ .floating-theme-toggle#themeToggle svg{width:21px;height:21px;}
+}
+@media(prefers-reduced-motion:reduce){header.topbar .brand{transition:none;}}

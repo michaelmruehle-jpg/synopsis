@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("synopsis-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
-  <link rel="stylesheet" href="style.css?v=medx-cutout-1" />
+  <link rel="stylesheet" href="style.css?v=compact-nav-1" />
 </head>
 <body>
 
@@ -27,19 +27,20 @@
       <span class="morph-bullet" data-size="11" data-color="#ffd8b8"></span>
       <span>Michael Rühle</span>
     </a>
-    <nav class="top-links">
-      <a href="#fokus">Profil</a>
-      <a href="#kompetenzen">Kompetenzen</a>
-      <a href="#projekte">Arbeitsproben</a>
-      <a href="#stationen">Werdegang</a>
-      <a href="#kontakt">Kontakt</a>
-      <button type="button" id="themeToggle" aria-label="Hellen Modus einschalten" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><span>Hell</span></button>
-      <button type="button" id="togglePdfTop">
+    <nav class="top-links" aria-label="Hauptnavigation">
+      <a href="#fokus" aria-label="Profil"><svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg><span class="desktop-nav-label">Profil</span><span class="mobile-nav-label" aria-hidden="true">Profil</span></a>
+      <a href="#kompetenzen" aria-label="Kompetenzen"><svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span class="desktop-nav-label">Kompetenzen</span><span class="mobile-nav-label" aria-hidden="true">Skills</span></a>
+      <a href="#projekte" aria-label="Arbeitsproben"><svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6V4h8v2M3 12h18m-11 0v2h4v-2"/></svg><span class="desktop-nav-label">Arbeitsproben</span><span class="mobile-nav-label" aria-hidden="true">Arbeiten</span></a>
+      <a href="#stationen" aria-label="Werdegang"><svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18M6 6h12M6 12h9M6 18h12"/><circle cx="6" cy="6" r="1.7" fill="currentColor"/><circle cx="6" cy="12" r="1.7" fill="currentColor"/><circle cx="6" cy="18" r="1.7" fill="currentColor"/></svg><span class="desktop-nav-label">Werdegang</span><span class="mobile-nav-label" aria-hidden="true">Vita</span></a>
+      <a href="#kontakt" aria-label="Kontakt"><svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg><span class="desktop-nav-label">Kontakt</span><span class="mobile-nav-label" aria-hidden="true">Kontakt</span></a>
+      
+      <button type="button" id="togglePdfTop" aria-label="ATS-PDF öffnen">
         <span class="morph-bullet" data-size="9"></span>
-        <span>ATS-PDF</span>
+        <span class="desktop-nav-label">ATS-PDF</span><svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 12h6m-6 4h6"/></svg><span class="mobile-nav-label" aria-hidden="true">PDF</span>
       </button>
     </nav>
   </header>
+  <button type="button" id="themeToggle" class="floating-theme-toggle" aria-label="Hellen Modus einschalten" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><span>Hell</span></button>
 
   <main id="top">
     <!-- HERO: TEXT-BLASE + PORTRAIT-BLASE -->
@@ -226,7 +227,7 @@
   </section>
 
   <!-- VARIANTEN-LEISTE -->
-  <div class="variant-dock" id="variantDock">
+  <div class="variant-dock" id="variantDock" hidden>
     <button data-variant="default" class="active"><span class="morph-bullet" data-size="8"></span>Gesamt</button>
     <button data-variant="motion"><span class="morph-bullet" data-size="8"></span>Motion</button>
     <button data-variant="brand"><span class="morph-bullet" data-size="8"></span>Brand &amp; Web</button>
@@ -245,5 +246,6 @@
 <script src="dialog-fit.js?v=1"></script>
 <script src="career-video.js?v=career-wave-3"></script>
 <script src="popup-image-edges.js?v=1"></script>
+<script>(()=>{const bar=document.querySelector("header.topbar");let queued=false;function sync(){queued=false;const y=window.scrollY;bar.classList.toggle("nav-compact",y>90||(bar.classList.contains("nav-compact")&&y>35));}window.addEventListener("scroll",()=>{if(!queued){queued=true;requestAnimationFrame(sync);}},{passive:true});sync();})();</script>
 </body>
 </html>
