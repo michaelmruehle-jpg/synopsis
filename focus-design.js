@@ -82,6 +82,7 @@
  const careerVisuals=[null,null,null,null,null,null];
  const stationLogos=e=>{
  const org=e.org||"";
+ if(/VOREST/i.test(org))return [["VOREST AG_Logo.jpg","VOREST AG"]];
  if(/Seit 2004 bis heute|Carlsen.*SOLIBRO/i.test(org))return [["Carlsen_Comics_Logo.webp","Carlsen Comics"],["SOLIBRO_Logo.png","SOLIBRO"],["MESOLT_Logo.jpg","MESOLT"],["WEFRA LIFE_Logo.jpg","WEFRA LIFE"],["Logo_KIT.svg.png","KIT"]];
  if(/Gymnasium/i.test(org))return [["Gymnasium_Logo.png","Gymnasium Karlsbad"]];
  if(/SRH/i.test(org))return [["SRH_Klinikum.jpg","SRH Klinikum"]];

@@ -1604,3 +1604,28 @@ body.pdf-mode .floating-theme-toggle{display:none!important;}
  .projects-intro-visual::before,.projects-intro-visual::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#b78461aa);}
  .projects-intro-visual::after{transform:rotate(180deg);}
 }
+
+/* Large editorial visual aligned with the entire introductory text, not just the heading. */
+#projekte .projects-overview-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"heading visual" "editorial visual";grid-template-rows:auto 1fr;column-gap:clamp(1.2rem,3vw,2.8rem);row-gap:1.25rem;align-items:start;margin-bottom:2.4rem;}
+#projekte .projects-overview-layout>.section-heading{grid-area:heading;min-width:0;margin:0;}
+#projekte .projects-overview-layout>.projects-editorial{grid-area:editorial;min-width:0;margin:0;}
+#projekte .projects-overview-layout>.projects-intro-visual{grid-area:visual;align-self:center;justify-self:center;width:100%;}
+#projekte .projects-overview-layout>.projects-intro-visual img{width:100%;max-height:620px;object-fit:contain;}
+@media(max-width:750px){
+ #projekte .projects-overview-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "visual" "editorial";grid-template-rows:auto;gap:1rem;}
+ #projekte .projects-overview-layout>.projects-intro-visual img{width:clamp(64px,18vw,96px);max-height:78px;}
+}
+/* Preserve a luminous white canvas while revealing a little more background detail. */
+html[data-theme="light"] .ambient-texture{opacity:.17;filter:invert(1) blur(19px) saturate(.72)!important;}
+html[data-theme="light"] .ambient-botanical{opacity:.14;filter:invert(1) blur(15px) saturate(.6)!important;}
+html[data-theme="light"] .ambient-reference{opacity:.10;}
+html[data-theme="light"] .scene-panel::after{opacity:.22;filter:invert(1) blur(9px) saturate(.68);}
+html[data-theme="light"] .career-video-side{opacity:.23;}
+html[data-theme="light"] .career-video-side video{filter:brightness(.91) saturate(.53) blur(calc(var(--career-loop-blur) + var(--career-depth-blur)));}
+html[data-theme="light"] .career-video-side::after{background:#ffffff40;}
+/* Desktop frosted glass follows a very shallow organic lower contour. */
+@media(min-width:901px){
+ header.topbar{padding-bottom:calc(1.3rem + 7px);clip-path:polygon(0 0,100% 0,100% calc(100% - 5px),96% calc(100% - 4px),92% calc(100% - 3px),88% calc(100% - 3px),84% calc(100% - 4px),80% calc(100% - 6px),76% calc(100% - 8px),72% calc(100% - 9px),68% calc(100% - 9px),64% calc(100% - 8px),60% calc(100% - 6px),56% calc(100% - 4px),52% calc(100% - 2px),48% calc(100% - 1px),44% 100%,40% calc(100% - 1px),36% calc(100% - 3px),32% calc(100% - 5px),28% calc(100% - 7px),24% calc(100% - 8px),20% calc(100% - 8px),16% calc(100% - 7px),12% calc(100% - 5px),8% calc(100% - 3px),4% calc(100% - 3px),0 calc(100% - 4px));}
+ header.topbar{background:linear-gradient(to bottom,rgba(10,6,5,.9),rgba(10,6,5,.54));}
+ html[data-theme="light"] header.topbar{background:linear-gradient(to bottom,#fffffff5,#ffffffa6);}
+}
