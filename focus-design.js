@@ -80,10 +80,15 @@
  // Career layout: one row per station, with a central year marker.
  const careerVisuals=[null,null,null,null,null,null];
  const stationLogos=e=>{
-   const org=e.org||"";
-   if(/Scherer|MedX/i.test(org))return [["MEDX-Brand-1080p.png","MedX"],["Haarfreiheit Logo dunkelbraun lila.webp","Haarfreiheit"]];
-   if(/KIT|Universität Karlsruhe/i.test(org))return [["Logo_KIT.svg.png","KIT"]];
-   return [];
+ const org=e.org||"";
+ if(/Seit 2004 bis heute|Carlsen.*SOLIBRO/i.test(org))return [["Carlsen_Comics_Logo.webp","Carlsen Comics"],["SOLIBRO_Logo.png","SOLIBRO"],["MESOLT_Logo.jpg","MESOLT"],["WEFRA LIFE_Logo.jpg","WEFRA LIFE"],["Logo_KIT.svg.png","KIT"]];
+ if(/Gymnasium/i.test(org))return [["Gymnasium_Logo.png","Gymnasium Karlsbad"]];
+ if(/SRH/i.test(org))return [["SRH_Klinikum.jpg","SRH Klinikum"]];
+ if(/Scherer|MedX/i.test(org))return [["Scherer-Gruppe-Logo-final.png","Scherer Gruppe"],["MEDX-Brand-1080p.png","MedX"],["Haarfreiheit Logo dunkelbraun lila.webp","Haarfreiheit"]];
+ if(/convergo/i.test(org))return [["convergo-Logo-für-orange-BG.png","convergo"]];
+ if(/sgd|Studiengemeinschaft/i.test(org))return [["Logo_SGD.jpg","sgd"]];
+ if(/KIT|Universität Karlsruhe/i.test(org))return [["Logo_KIT.svg.png","KIT"]];
+ return [];
  };
  function logoVisual(file,name){
    const wrap=document.createElement("figure");wrap.className="career-logo";wrap.setAttribute("aria-label",name);
@@ -108,7 +113,7 @@
   const uni=data.education.find(e=>/Biologie/i.test(e.role));
   const sgd=data.education.find(e=>/Werbegrafik/i.test(e.role));
   function clear(){if(locked)return;selected=null;timeline.classList.remove("career-engaged");rows.forEach(row=>row.classList.remove("career-active"));}
-  function activate(row){clearTimeout(timer);selected=row;timeline.classList.add("career-engaged");rows.forEach(r=>r.classList.toggle("career-active",r===row));const holder=row.querySelector(".career-keyvisual");if(holder&&!holder.firstChild){const logos=JSON.parse(row.dataset.logos||"[]");for(const [file,name] of logos)holder.append(logoVisual(file,name));}}
+  function activate(row){clearTimeout(timer);selected=row;timeline.classList.add("career-engaged");rows.forEach(r=>r.classList.toggle("career-active",r===row));const holder=row.querySelector(".career-keyvisual");if(holder&&!holder.firstChild){const logos=JSON.parse(row.dataset.logos||"[]");holder.classList.toggle("career-logo-multiple",logos.length>2);for(const [file,name] of logos)holder.append(logoVisual(file,name));}}
   function schedule(){clearTimeout(timer);timer=setTimeout(clear,160);}
   function makeCard(e){const card=document.createElement("article");card.className="float-bubble";const body=document.createElement("div");body.className="blob-content";const meta=document.createElement("div");meta.className="project-meta";meta.textContent=e.org||"";const h=document.createElement("h3");h.textContent=e.role;body.append(meta,h);if(e.short){const p=document.createElement("p");p.textContent=e.short;body.append(p);}if(e.extra){const p=document.createElement("p");p.textContent=e.extra;body.append(p);}card.append(body);return card;}
   function add(e,card,category,kind="",imagePath=""){
