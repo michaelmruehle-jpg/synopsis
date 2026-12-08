@@ -56,6 +56,17 @@
  }
  function pause(){cancelAnimationFrame(raf);raf=0;channels.forEach(c=>c.videos.forEach(v=>v.pause()));}
  function rebuild(){dispose();resume();}
+ // A fixed viewport-sized surface is clipped to the actual career section.
+ let clipRaf=0;
+ function clipToSection(){
+   clipRaf=0;
+   const r=section.getBoundingClientRect(),vh=document.documentElement.clientHeight;
+   const top=Math.max(0,Math.min(vh,r.top)),bottom=Math.max(0,Math.min(vh,vh-r.bottom));
+   root.style.setProperty("--career-clip-top",top+"px");root.style.setProperty("--career-clip-bottom",bottom+"px");
+   root.style.visibility=r.bottom<=0||r.top>=vh?"hidden":"visible";
+ }
+ function scheduleClip(){if(!clipRaf)clipRaf=requestAnimationFrame(clipToSection);}
+ window.addEventListener("scroll",scheduleClip,{passive:true});window.addEventListener("resize",scheduleClip);window.visualViewport?.addEventListener("resize",scheduleClip);new ResizeObserver(scheduleClip).observe(section);clipToSection();
  const io=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible&&!document.hidden)resume();else pause();},{rootMargin:"150px 0px"});
  io.observe(section);
  mobile.addEventListener("change",rebuild);reduced.addEventListener("change",rebuild);

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("synopsis-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
-  <link rel="stylesheet" href="style.css?v=career-video-1" />
+  <link rel="stylesheet" href="style.css?v=career-fixed-2" />
 </head>
 <body>
 
@@ -191,10 +191,15 @@
       <div class="float-cluster" id="timelineCluster"></div>
 
       <section id="nachweise" aria-labelledby="credentialsHeading">
+        <svg class="credentials-divider" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C160 22 230 6 385 15 S650 36 790 23 S930 17 1000 20" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
         <h2 id="credentialsHeading">Abschlüsse, Zeugnisse und Auszeichnungen</h2>
         <div id="credentialsList" class="credentials-list"></div>
         <p>Originalunterlagen stelle ich bei Bedarf persönlich zur Verfügung.</p>
       </section>
+
+    </section>
+    <div class="copper-ribbon ribbon-alt contact-ribbon" aria-hidden="true"><div class="copper-reflection" data-copper-parallax="0.28"></div><div class="copper-sheen" data-copper-sheen="0.45"></div></div>
+    <section class="blob-row contact-scene" data-scene="profile" aria-label="Kontakt">
       <article class="organic-blob align-center scroll-focus" data-blob-seed="9" id="kontakt">
         <div class="blob-content">
           <div class="eyebrow">
@@ -236,6 +241,6 @@
   <script src="video-references.js?v=project-context-2"></script>
 <script>(()=>{const b=document.getElementById("themeToggle"),root=document.documentElement;function sync(){const light=root.dataset.theme==="light";b.setAttribute("aria-pressed",String(light));b.setAttribute("aria-label",light?"Dunklen Modus einschalten":"Hellen Modus einschalten");b.querySelector("span").textContent=light?"Dunkel":"Hell";}b.addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="light"?"dark":"light";try{localStorage.setItem("synopsis-theme",root.dataset.theme)}catch(e){}sync()});sync()})();</script>
 <script src="dialog-fit.js?v=1"></script>
-<script src="career-video.js?v=1"></script>
+<script src="career-video.js?v=2"></script>
 </body>
 </html>
