@@ -1233,3 +1233,21 @@ html[data-theme="light"] .work-caption::after{box-shadow:0 0 4px #49aaa966;}
 .fabry-viewport iframe{display:block;width:100%;min-width:1200px;height:100%;border:0;background:#fff;}
 .fabry-dialog>a{color:var(--copper-light);font-size:.82rem;text-align:right;}
 @media(max-width:750px){#scienceGallery .fabry-feature{grid-column:1/-1;}.fabry-dialog.work-lightbox{max-height:96dvh;}.fabry-viewport{height:60dvh;}}
+
+/* Fabry: separate centered feature and proportional, non-scrolling original stage. */
+.fabry-standalone{position:relative;isolation:isolate;width:min(100%,520px);margin:clamp(2rem,4vw,3.8rem) auto 1.5rem;}
+.fabry-ring{position:absolute;z-index:-1;pointer-events:none;left:-4%;right:-4%;top:0;bottom:22%;border:1px solid color-mix(in srgb,var(--copper-light) 75%,transparent);border-radius:49% 51% 47% 53% / 52% 47% 53% 48%;animation:streetRing 14s ease-in-out infinite alternate;}
+#scienceGallery .fabry-standalone .fabry-feature{display:flex;width:100%;margin:0 auto;padding:clamp(12px,3vw,26px);align-items:center;}
+#scienceGallery .fabry-standalone .fabry-feature .work-frame{width:100%;aspect-ratio:auto;overflow:visible;background:none;border:0;box-shadow:none;border-radius:0;animation:none;}
+#scienceGallery .fabry-standalone .fabry-feature .work-frame img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;filter:drop-shadow(0 10px 20px #0003);}
+#scienceGallery .fabry-feature .work-caption{padding:10px 0 0;}
+#scienceGallery .fabry-feature .work-caption::before,#scienceGallery .fabry-feature .work-caption::after{display:none;}
+.fabry-feature .work-caption strong{font-size:clamp(1.15rem,2vw,1.45rem);}
+.fabry-feature .fabry-action{border:1px solid color-mix(in srgb,var(--copper-light) 60%,transparent);border-radius:999px;padding:.45rem 1rem;margin:.75rem auto 0;width:fit-content;}
+.fabry-dialog.work-lightbox{box-sizing:border-box;height:96dvh;max-height:96dvh;width:min(96vw,1280px);overflow:hidden;}
+.fabry-dialog .fabry-viewport{position:relative;flex:1 1 0;min-height:0;height:auto;overflow:hidden;background:#fff;}
+.fabry-dialog .fabry-viewport iframe{position:absolute;display:block;width:1200px;height:1760px;min-width:0;max-width:none;transform-origin:top left;border:0;}
+.fabry-dialog>a{flex:none;}
+@media(max-height:520px){.fabry-dialog .fabry-intro{display:none;}.fabry-dialog[open]{gap:.3rem;}}
+@media(max-width:600px){.fabry-standalone{width:92%;}.fabry-ring{left:-2%;right:-2%;}.fabry-dialog .fabry-intro{font-size:.76rem;}.fabry-dialog>a{font-size:.73rem;}}
+@media(prefers-reduced-motion:reduce){.fabry-ring{animation:none;}}
