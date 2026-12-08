@@ -227,7 +227,7 @@ poster=" " autobuffer autoplay
    </div>
    <!-- m_editable region-id="editable-static-tag-U704-BP_infinity" template="index.html" data-type="html" data-ice-options="disableImageResize,link" -->
    <div class="clearfix grpelem" id="u704-25" data-muse-uid="U704" data-muse-type="txt_frame"><!-- content -->
-    <p id="u704-2">Titel Lorem ipsum</p>
+    <p id="u704-2">Morbus Fabry</p>
     <p id="u704-3">&nbsp;</p>
     <p id="u704-6"><span id="u704-4">Morbus Fabry</span> gehört zu den lysosomalen Speicherkrankheiten.</p>
     <p id="u704-8">Diesen Stoffwechselerkrankungen liegt eine Störung im Lysosom zugrunde, dem „Magen der Zelle“.</p>
@@ -287,6 +287,16 @@ poster=" " autobuffer autoplay
    <!-- /m_editable -->
    <div class="verticalspacer" data-offset-top="1673" data-content-above-spacer="1683" data-content-below-spacer="61"></div>
   </div>
+  <!-- Portfolio presentation mode: original layout and typography remain isolated. -->
+  <script>
+  if(new URLSearchParams(location.search).has("embed")){
+    document.documentElement.classList.add("fabry-embedded");
+    document.getElementById("u704-25").hidden=true;
+    const style=document.createElement("style");
+    style.textContent=".fabry-embedded,.fabry-embedded body{background:#000;overflow:hidden;} .fabry-embedded #u704-25{display:none!important;} .fabry-embedded #page{margin-top:-205px;}";
+    document.head.append(style);
+  }
+  </script>
   <!-- Other scripts -->
   <script type="text/javascript">
    window.Muse.assets.check=function(d){if(!window.Muse.assets.checked){window.Muse.assets.checked=!0;var b={},c=function(a,b){if(window.getComputedStyle){var c=window.getComputedStyle(a,null);return c&&c.getPropertyValue(b)||c&&c[b]||""}if(document.documentElement.currentStyle)return(c=a.currentStyle)&&c[b]||a.style&&a.style[b]||"";return""},a=function(a){if(a.match(/^rgb/))return a=a.replace(/\s+/g,"").match(/([\d\,]+)/gi)[0].split(","),(parseInt(a[0])<<16)+(parseInt(a[1])<<8)+parseInt(a[2]);if(a.match(/^\#/))return parseInt(a.substr(1),

@@ -187,7 +187,8 @@ const galleryGroups = [
  const fabryHeader=document.createElement("div");fabryHeader.className="fabry-header";
  const fabryTitle=document.createElement("h3");fabryTitle.id="fabryTitle";fabryTitle.textContent="Morbus Fabry · Interaktive Zellvisualisierung";
  const fabryClose=document.createElement("button");fabryClose.type="button";fabryClose.className="work-close";fabryClose.textContent="Schließen ×";fabryHeader.append(fabryTitle,fabryClose);
- const intro=document.createElement("p");intro.className="fabry-intro";intro.textContent="Interaktives Homepage-Tool für die Selbsthilfegruppe Morbus Fabry in Kooperation mit Shire und Sanofi. Historische Arbeitsprobe zur Visualisierung zellulärer Prozesse.";
+ const intro=document.createElement("p");intro.className="fabry-intro";intro.textContent="Interaktives Homepage-Tool für die Selbsthilfegruppe Morbus Fabry in Kooperation mit Shire und Sanofi.";
+ const explanation=document.createElement("p");explanation.className="fabry-intro";explanation.textContent="Morbus Fabry ist eine lysosomale Speicherkrankheit. Durch einen Mangel an Alpha-Galaktosidase A lagern sich Stoffwechselprodukte in den Zellen ab. Die Animation vergleicht gesunde und betroffene Zellprozesse.";
  const hint=document.createElement("p");hint.className="fabry-intro";hint.textContent="Mit der Maus über die nummerierten Bereiche fahren, um die Animationen zu entdecken.";
  const viewport=document.createElement("div");viewport.className="fabry-viewport";viewport.tabIndex=0;viewport.setAttribute("aria-label","Interaktive Originalanwendung");
  const iframe=document.createElement("iframe");iframe.title="Morbus Fabry – interaktive Originalanwendung";iframe.allow="autoplay";iframe.setAttribute("loading","eager");viewport.append(iframe);iframe.setAttribute("scrolling","no");
@@ -195,10 +196,10 @@ const galleryGroups = [
  const sidebar=document.createElement("aside");sidebar.className="fabry-sidebar";
  fabryHeader.removeChild(fabryClose);
  direct.className="fabry-direct";direct.textContent="Im neuen Tab öffnen ↗";
- sidebar.append(fabryHeader,intro,hint,direct);
+ sidebar.append(fabryHeader,intro,explanation,hint,direct);
  fabryDialog.append(fabryClose,sidebar,viewport);document.body.append(fabryDialog);
  let fabryTrigger=null;
- const fabrySize={width:1200,height:1760};
+ const fabrySize={width:1200,height:1440};
  function fitFabry(){
    if(!fabryDialog.open)return;
    const w=viewport.clientWidth,h=viewport.clientHeight;if(!w||!h)return;
@@ -208,7 +209,7 @@ const galleryGroups = [
  new ResizeObserver(fitFabry).observe(viewport);
  window.addEventListener("resize",fitFabry);
 
- function openFabry(trigger){fabryTrigger=trigger;iframe.src="assets/morbus/index.html";fabryDialog.showModal();fitFabry();fabryClose.focus();}
+ function openFabry(trigger){fabryTrigger=trigger;iframe.src="assets/morbus/index.html?embed=1";fabryDialog.showModal();fitFabry();fabryClose.focus();}
  fabryClose.addEventListener("click",()=>fabryDialog.close());
  fabryDialog.addEventListener("click",e=>{if(e.target===fabryDialog)fabryDialog.close();});
  fabryDialog.addEventListener("close",()=>{iframe.removeAttribute("src");fabryTrigger?.focus();});
