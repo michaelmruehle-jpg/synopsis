@@ -162,8 +162,8 @@
     minus.addEventListener("click",()=>setZoom(zoom-.5));plus.addEventListener("click",()=>setZoom(zoom+.5));reset.addEventListener("click",()=>setZoom(1));
     if(items.length)choose(Math.max(0,items.findIndex(c=>documentImages[c.id])));
   }
-  renderReferences(d.credentials);
-  fetch("assets/ref/index.json").then(r=>{if(!r.ok)throw Error("Nachweisregister");return r.json();}).then(items=>{const award=d.credentials.find(c=>c.title.includes("Bloody Cover"));if(award)items.push(award);renderReferences(items);}).catch(()=>{});
+  renderReferences(d.credentials.filter(c=>!c.title.includes("Bloody Cover")));
+  fetch("assets/ref/index.json").then(r=>{if(!r.ok)throw Error("Nachweisregister");return r.json();}).then(items=>{renderReferences(items.filter(c=>!c.title.includes("Bloody Cover")));}).catch(()=>{});
   const projects=document.getElementById("projectsGrid");
   const timeline=document.getElementById("timelineCluster");
   const careerCategories=["learning","brand","science","science","science","art"];

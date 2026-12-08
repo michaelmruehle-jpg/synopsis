@@ -14,7 +14,7 @@
  videos.forEach((v,i)=>{
    const card=document.createElement("button");card.type="button";card.className="work-piece video-reference";card.style.setProperty("--phase",(-i*3)+"s");card.setAttribute("aria-label",v.title+" abspielen");
    const thumb=document.createElement("span");thumb.className="work-frame";const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.alt="";img.src=v.youtube?"https://i.ytimg.com/vi/"+v.youtube+"/hqdefault.jpg":encodeURI(v.poster);img.addEventListener("error",()=>{img.remove();});thumb.append(img);
-   const play=document.createElement("span");play.className="video-play-icon";play.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M19 15l15 9-15 9z"/></svg>';thumb.append(play);
+   const play=document.createElement("span");play.className="cidp-play";play.setAttribute("aria-hidden","true");thumb.append(play);
    const caption=document.createElement("span");caption.className="work-caption";const strong=document.createElement("strong"),small=document.createElement("small");strong.textContent=v.title;small.textContent=v.description;caption.append(strong,small);card.append(thumb,caption);grid.append(card);
    card.addEventListener("click",()=>{
      title.textContent=v.title;detail.textContent=v.detail||"";detail.hidden=!v.detail;links.replaceChildren();links.hidden=!v.links?.length;for(const [label,url] of v.links||[]){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label+" ↗";a.style.cssText="display:inline-block;padding:.45rem .85rem;border:1px solid currentColor;border-radius:999px;color:var(--copper-light);text-decoration:none;font-size:.86rem;";links.append(a);}player.replaceChildren();

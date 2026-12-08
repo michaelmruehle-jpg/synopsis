@@ -39,13 +39,14 @@
  function drawLink(){
   if(active<0||detail.hidden)return;
   const r=section.getBoundingClientRect(),a=skills[active].getBoundingClientRect(),b=detail.getBoundingClientRect();
-  const x=a.left+a.width*.5-r.left,y=a.bottom-r.top-6,ex=b.left-r.left+Math.min(42,b.width*.12),ey=b.top-r.top+12;
+  const above=matchMedia("(max-width:750px)").matches&&detail.nextElementSibling===landscape;const x=a.left+a.width*.5-r.left,y=(above?a.top+6:a.bottom-6)-r.top,ex=b.left-r.left+Math.min(42,b.width*.12),ey=(above?b.bottom-12:b.top+12)-r.top;const dir=above?-1:1;
   line.setAttribute("viewBox","0 0 "+r.width+" "+r.height);
-  line.querySelector("path").setAttribute("d","M"+x+" "+y+" C"+x+" "+(y+70)+" "+ex+" "+(ey-65)+" "+ex+" "+ey);
+  line.querySelector("path").setAttribute("d","M"+x+" "+y+" C"+x+" "+(y+70*dir)+" "+ex+" "+(ey-65*dir)+" "+ex+" "+ey);
   for(const [cls,cx,cy] of [["start",x,y],["end",ex,ey]]){const dot=line.querySelector(".skill-link-"+cls);dot.setAttribute("cx",cx);dot.setAttribute("cy",cy);}
  }
+ function placeDetail(i){const above=matchMedia("(max-width:750px)").matches&&i<Math.ceil(skills.length/2);if(above)landscape.before(detail);else landscape.after(detail);}
  function show(i){
-  clearTimeout(hideTimer);active=i;
+  clearTimeout(hideTimer);active=i;placeDetail(i);
   const s=currentSkills()[i];
   skills.forEach((b,j)=>{b.setAttribute("aria-pressed",String(i===j));b.classList.toggle("focus-active",i===j);});
   section.classList.add("skill-engaged");detail.hidden=false;detail.replaceChildren();
@@ -62,7 +63,7 @@
  detail.addEventListener("pointerenter",()=>clearTimeout(hideTimer));detail.addEventListener("pointerleave",later);detail.addEventListener("focusin",()=>clearTimeout(hideTimer));detail.addEventListener("focusout",later);
  section.addEventListener("keydown",e=>{if(e.key==="Escape"){pinned=false;hide();}});
  document.addEventListener("pointerdown",e=>{if(!section.contains(e.target)){pinned=false;hide();}});
- addEventListener("resize",drawLink);addEventListener("scroll",()=>{if(active>=0)drawLink();},{passive:true});
+ addEventListener("resize",()=>{if(active>=0){placeDetail(active);requestAnimationFrame(drawLink);}});addEventListener("scroll",()=>{if(active>=0)drawLink();},{passive:true});
  hide();
  // Switch the same seven organic fields between disciplines and practical tools.
  const switcher=document.createElement("div");switcher.className="skill-switcher";switcher.setAttribute("role","group");switcher.setAttribute("aria-label","Ansicht der Kompetenzen");
@@ -91,9 +92,9 @@
  return [];
  };
  function logoVisual(file,name){
-   const wrap=document.createElement("figure");wrap.className="career-logo";wrap.setAttribute("aria-label",name);
+   const wrap=document.createElement("figure");wrap.className="career-logo career-logo-soft";wrap.setAttribute("aria-label",name);
    const img=document.createElement("img");img.alt=name;img.decoding="async";
-   img.addEventListener("load",()=>{try{const c=document.createElement("canvas");c.width=48;c.height=48;const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0,48,48);const p=ctx.getImageData(0,0,48,48).data;let edge=0,white=0,transparent=0;for(let y=0;y<48;y++)for(let x=0;x<48;x++){if(x!==0&&x!==47&&y!==0&&y!==47)continue;const i=(y*48+x)*4;edge++;if(p[i+3]<35)transparent++;else if(p[i]>235&&p[i+1]>235&&p[i+2]>235)white++;}if(transparent/edge<.15&&white/edge>.7)wrap.classList.add("career-logo-white");}catch(e){}});
+   img.addEventListener("load",()=>{try{const c=document.createElement("canvas");c.width=48;c.height=48;const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0,48,48);const p=ctx.getImageData(0,0,48,48).data;let edge=0,white=0,transparent=0;for(let y=0;y<48;y++)for(let x=0;x<48;x++){if(x!==0&&x!==47&&y!==0&&y!==47)continue;const i=(y*48+x)*4;edge++;if(p[i+3]<35)transparent++;else if(p[i]>235&&p[i+1]>235&&p[i+2]>235)white++;}if(transparent/edge<.15&&white/edge>.7){wrap.classList.add("career-logo-white");wrap.classList.remove("career-logo-soft");}}catch(e){}});
    img.src=encodeURI("assets/ref/"+file);wrap.append(img);return wrap;
  }
  const careerKeys=["learning","brand","science","print","science","art"];
@@ -106,6 +107,7 @@
   const makePath=(cls,stroke,width)=>{const p=document.createElementNS(ns,"path");p.setAttribute("class",cls);p.setAttribute("fill","none");p.setAttribute("stroke",stroke);p.setAttribute("stroke-width",width);svg.append(p);return p;};
   const fade=document.createElementNS(ns,"linearGradient");fade.id="freelanceFade";fade.setAttribute("gradientUnits","userSpaceOnUse");fade.innerHTML='<stop offset="0" stop-color="#d5a17b" stop-opacity=".65"/><stop offset=".72" stop-color="#d5a17b" stop-opacity=".4"/><stop offset="1" stop-color="#d5a17b" stop-opacity="0"/>';svg.querySelector("defs").append(fade);
   const endpoints=[0,1].map(()=>{const p=document.createElementNS(ns,"path");p.setAttribute("class","career-end-blob");p.setAttribute("d","M-8 -3 C-8 -8 -2 -10 3 -8 C9 -7 10 -1 7 4 C5 9 -2 9 -6 6 C-9 4 -10 0 -8 -3Z");svg.append(p);return p;});
+  const endDots=[0,1].map(()=>{const c=document.createElementNS(ns,"circle");c.setAttribute("class","career-end-dot");c.setAttribute("r","3.4");svg.append(c);return c;});
   const parallel=makePath("freelance-flow","url(#freelanceFade)",".8");
   const educationFlow=makePath("education-flow","#cfa17c",".85");educationFlow.setAttribute("opacity",".62");
   const rows=[];let selected=null,locked=false,timer,ascending=true;
@@ -155,6 +157,7 @@
    pts.push(junction);if(sgdRow)pts.push([spineX,point(sgdRow)[1]]);pts.sort((a,b)=>a[1]-b[1]);
    svg.setAttribute("viewBox","0 0 "+b.width+" "+b.height);
    svg.querySelector("path").setAttribute("d",curve([[pts[0][0],10],...pts,[pts.at(-1)[0],b.height-10]]));endpoints[0].setAttribute("transform","translate("+pts[0][0]+" 10)");endpoints[1].setAttribute("transform","translate("+pts.at(-1)[0]+" "+(b.height-10)+")");
+   endDots.forEach((c,i)=>{c.setAttribute("cx",i?pts.at(-1)[0]:pts[0][0]);c.setAttribute("cy",i?b.height-10:10);});
    const newestY=ascending?b.height:0,sign=ascending?1:-1,offset=mobile?-13:22;
    const future=pts.filter(p=>(p[1]-f[1])*sign>0).sort((a,b)=>(a[1]-b[1])*sign);
    const branch=[f,...future.map(([x,y])=>[x+offset,y]),[spineX+offset,newestY]];
