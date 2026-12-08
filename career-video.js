@@ -1,0 +1,63 @@
+/* Two independently crossfaded video channels, scoped to the career scene. */
+(() => {
+ const section=document.getElementById("stationen"),panel=section?.closest(".scene-panel");
+ if(!panel)return;
+ const root=document.createElement("div");root.className="career-video-background";root.setAttribute("aria-hidden","true");panel.prepend(root);panel.classList.add("career-video-panel");
+ const mobile=matchMedia("(max-width:750px)"),reduced=matchMedia("(prefers-reduced-motion: reduce)");
+ const sources=["assets/WaberFloaty1.mp4","assets/WaberFloaty2.mp4"];
+ let channels=[],visible=false,raf=0,epoch=0;
+ function dispose(){epoch++;cancelAnimationFrame(raf);raf=0;for(const c of channels)for(const v of c.videos){v.pause();v.removeAttribute("src");v.load();}channels=[];root.replaceChildren();}
+ function createChannel(src,index){
+   const el=document.createElement("div");el.className="career-video-side career-video-side-"+index;
+   const videos=[0,1].map(i=>{const v=document.createElement("video");v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload="metadata";v.disablePictureInPicture=true;v.tabIndex=-1;v.src=src;v.style.opacity=i?"0":"1";el.append(v);return v;});
+   root.append(el);return {el,videos,active:0,transition:null,started:false,index};
+ }
+ const smooth=x=>x*x*(3-2*x);
+ function play(v){return v.play().then(()=>true).catch(()=>false);}
+ function start(c){
+   if(c.started||!visible||reduced.matches)return;
+   const v=c.videos[0];if(v.readyState<2||!Number.isFinite(v.duration)||v.duration<=0)return;
+   c.started=true;
+   // Offset the second channel so both loop transitions rarely coincide.
+   if(c.index===1)v.currentTime=v.duration*.48;
+   play(v).then(ok=>{if(!ok)c.started=false;});
+ }
+ function tick(now){
+   raf=0;if(!visible||reduced.matches)return;
+   channels.forEach(c=>{
+     start(c);if(!c.started)return;
+     const a=c.videos[c.active],next=c.videos[1-c.active],d=a.duration;
+     if(!Number.isFinite(d)||d<=0)return;
+     const fade=Math.min(1.05,d*.26);
+     if(!c.transition&&a.currentTime>=d-fade&&next.readyState>=2){
+       next.currentTime=0;
+       const t={start:null,pending:true};c.transition=t;
+       play(next).then(ok=>{if(c.transition!==t)return;if(ok){t.start=performance.now();t.pending=false;}else c.transition=null;});
+     }
+     if(c.transition&&!c.transition.pending){
+       const p=Math.min(1,(now-c.transition.start)/(fade*1000)),mix=smooth(Math.max(0,p));
+       a.style.opacity=String(1-mix);next.style.opacity=String(mix);
+       c.el.style.setProperty("--career-loop-blur",(Math.sin(Math.PI*p)*17).toFixed(2)+"px");
+       if(p>=1){a.pause();a.currentTime=0;a.style.opacity="0";next.style.opacity="1";c.active=1-c.active;c.transition=null;c.el.style.setProperty("--career-loop-blur","0px");}
+     }else if(!c.transition){
+       const phase=a.currentTime/d;
+       const depth=mobile.matches?1.5:2+6*(.5+.5*Math.cos((phase+(c.index===1?.5:0))*Math.PI*2));
+       c.el.style.setProperty("--career-depth-blur",depth.toFixed(2)+"px");
+       if(a.ended){a.currentTime=0;play(a);}
+     }
+   });
+   raf=requestAnimationFrame(tick);
+ }
+ function resume(){
+   if(!visible||reduced.matches)return;
+   if(!channels.length){channels=[createChannel(sources[0],0)];if(!mobile.matches)channels.push(createChannel(sources[1],1));}
+   channels.forEach(c=>{if(c.started){play(c.videos[c.active]);if(c.transition&&!c.transition.pending){c.transition.start=performance.now();play(c.videos[1-c.active]);}}});
+   if(!raf)raf=requestAnimationFrame(tick);
+ }
+ function pause(){cancelAnimationFrame(raf);raf=0;channels.forEach(c=>c.videos.forEach(v=>v.pause()));}
+ function rebuild(){dispose();resume();}
+ const io=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible&&!document.hidden)resume();else pause();},{rootMargin:"150px 0px"});
+ io.observe(section);
+ mobile.addEventListener("change",rebuild);reduced.addEventListener("change",rebuild);
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();else resume();});
+})();

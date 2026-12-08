@@ -1421,3 +1421,23 @@ html[data-theme="light"] .work-lightbox::-webkit-scrollbar-thumb{background:#6a9
 .carlsen-new-montage img:first-child{grid-column:1/-1;height:clamp(125px,35vw,205px);}
 .carlsen-new-montage img:nth-child(n+2){height:clamp(70px,22vw,125px);}
 }
+
+/* Career: full-width, low-contrast moving backdrop, separate from the CV content. */
+.career-video-panel{--career-bg:#090707;}
+.career-video-panel::before{background:var(--career-bg);}
+.career-video-panel::after{display:none;}
+.career-video-background{position:absolute;inset:calc(-1 * var(--scene-top,0px)) calc(50% - 50vw) calc(-1 * var(--scene-bottom,0px));z-index:-1;pointer-events:none;overflow:hidden;background:var(--career-bg);clip-path:var(--scene-clip,none);}
+.career-video-background::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,var(--career-bg),transparent 6%,transparent 94%,var(--career-bg));}
+.career-video-side{position:absolute;top:0;bottom:0;width:58%;overflow:hidden;isolation:isolate;--career-loop-blur:0px;--career-depth-blur:0px;}
+.career-video-side-0{left:0;mask-image:linear-gradient(90deg,#000 0%,#000 26%,#000a 49%,transparent 88%);}
+.career-video-side-1{right:0;mask-image:linear-gradient(270deg,#000 0%,#000 26%,#000a 49%,transparent 88%);}
+.career-video-side video{position:sticky;top:0;display:block;width:100%;height:100vh;height:100dvh;object-fit:cover;filter:brightness(.34) saturate(.72) blur(calc(var(--career-loop-blur) + var(--career-depth-blur)));transform:scale(1.06);transform-origin:center;pointer-events:none;}
+.career-video-side video+video{margin-top:-100vh;margin-top:-100dvh;}
+.career-video-side::after{content:"";position:absolute;inset:0;background:#09070725;pointer-events:none;}
+html[data-theme="light"] .career-video-panel{--career-bg:#fff;}
+html[data-theme="light"] .career-video-side{opacity:.17;}
+html[data-theme="light"] .career-video-side video{filter:brightness(.95) saturate(.45) blur(calc(var(--career-loop-blur) + var(--career-depth-blur)));}
+html[data-theme="light"] .career-video-side::after{background:#ffffff55;}
+@media(max-width:750px){.career-video-side-0{width:100%;mask-image:linear-gradient(90deg,#0008,transparent 37%,transparent 63%,#0008);}.career-video-side-1{display:none;}.career-video-side video{filter:brightness(.27) saturate(.65) blur(calc(var(--career-loop-blur) + var(--career-depth-blur)));}}
+@media(prefers-reduced-motion:reduce){.career-video-background{display:none;}.career-video-panel::after{display:block;}}
+@media print{.career-video-background{display:none!important;}}
