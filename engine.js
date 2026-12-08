@@ -132,6 +132,7 @@ function animateBlobs(nowMs) {
   const t = reduceMotion ? 0 : nowMs * 0.00038;
 
   for (const b of blobInstances) {
+    if(b.svg.dataset.motionFar==="yes"&&b.svg.hasAttribute("viewBox"))continue;
     const w = b.svg.clientWidth || 600;
     const h = b.svg.clientHeight || 340;
     b.svg.setAttribute("viewBox", `0 0 ${w} ${h}`);

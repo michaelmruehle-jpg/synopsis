@@ -47,8 +47,24 @@
   for(const [cls,cx,cy] of [["start",x,y],["end",ex,ey]]){const dot=line.querySelector(".skill-link-"+cls);dot.setAttribute("cx",cx);dot.setAttribute("cy",cy);}
  }
  function placeDetail(i){const above=matchMedia("(max-width:750px)").matches&&i<Math.ceil(skills.length/2);if(above)landscape.before(detail);else landscape.after(detail);}
+ // Animate only the desktop detail box's occupied height; never move mobile touch targets.
+ const smoothDetails=matchMedia("(min-width:751px) and (hover:hover) and (prefers-reduced-motion:no-preference)");
+ let sizeMotion=null,linkMotion=0;
+ function clearDetailMotion(){if(sizeMotion){sizeMotion.cancel();sizeMotion=null;}cancelAnimationFrame(linkMotion);linkMotion=0;}
+ function followLink(){drawLink();if(sizeMotion)linkMotion=requestAnimationFrame(followLink);}
+ function morphDetail(from,to,closing=false){
+  if(!smoothDetails.matches||typeof detail.animate!=="function"||Math.abs(from.height-to.height)<2&&!closing)return false;
+  clearDetailMotion();
+  const frames=[from,to].map(v=>({height:v.height+"px",minHeight:"0px",paddingTop:v.pt+"px",paddingBottom:v.pb+"px",marginTop:v.mt+"px",marginBottom:v.mb+"px",overflow:"hidden",opacity:v.opacity}));
+  const motion=detail.animate(frames,{duration:closing?220:280,easing:"cubic-bezier(.22,.7,.25,1)"});
+  sizeMotion=motion;
+  motion.onfinish=()=>{if(sizeMotion!==motion)return;sizeMotion=null;if(closing&&active<0)detail.hidden=true;motion.cancel();drawLink();};
+  if(!closing)followLink();return true;
+ }
+ function detailMetrics(){const c=getComputedStyle(detail);return {height:detail.hidden?0:detail.getBoundingClientRect().height,pt:parseFloat(c.paddingTop)||0,pb:parseFloat(c.paddingBottom)||0,mt:parseFloat(c.marginTop)||0,mb:parseFloat(c.marginBottom)||0,opacity:1};}
+ const emptyMetrics={height:0,pt:0,pb:0,mt:0,mb:0,opacity:0};
  function show(i){
-  clearTimeout(hideTimer);active=i;placeDetail(i);
+  clearTimeout(hideTimer);if(active===i&&!detail.hidden)return;const from=detail.hidden?emptyMetrics:detailMetrics();clearDetailMotion();active=i;placeDetail(i);
   const s=currentSkills()[i];
   skills.forEach((b,j)=>{b.setAttribute("aria-pressed",String(i===j));b.classList.toggle("focus-active",i===j);});
   section.classList.add("skill-engaged");detail.hidden=false;detail.replaceChildren();
@@ -56,17 +72,17 @@
   h.append(icon(s.category),document.createTextNode(s.title));p.textContent=s.detail;copy.append(h,p);
   if(s.tools){const list=document.createElement("dl");list.className="software-detail-list";s.tools.forEach(([name,description])=>{const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=name;dd.textContent=description;list.append(dt,dd);});copy.append(list);}
   const a=document.createElement("a");a.href=s.category==="science"?"#wissenschaft":s.category==="art"?"#illustration":s.category==="brand"?"#designarbeiten":"#projekte";a.textContent="Arbeitsproben ansehen";copy.append(a);
-  detail.append(copy,visual(s.category));requestAnimationFrame(drawLink);
+  detail.append(copy,visual(s.category));if(smoothDetails.matches)morphDetail(from,detailMetrics());requestAnimationFrame(drawLink);
  }
- function hide(){if(pinned)return;active=-1;section.classList.remove("skill-engaged");detail.hidden=true;skills.forEach(b=>{b.classList.remove("focus-active");b.setAttribute("aria-pressed","false");});}
+ function hide(immediate=false){if(pinned)return;if(active<0&&!immediate)return;const from=detailMetrics();clearDetailMotion();active=-1;section.classList.remove("skill-engaged");skills.forEach(b=>{b.classList.remove("focus-active");b.setAttribute("aria-pressed","false");});if(immediate||!morphDetail(from,emptyMetrics,true))detail.hidden=true;}
  function later(){clearTimeout(hideTimer);hideTimer=setTimeout(hide,180);}
  // Clone to remove the previous selection handlers.
  skills.forEach((old,i)=>{const b=old.cloneNode(true);old.replaceWith(b);skills[i]=b;b.style.setProperty("--orb-tone",tones[i]);b.prepend(icon(data.skills[i].category));b.setAttribute("aria-pressed","false");b.addEventListener("pointerenter",e=>{if(e.pointerType!=="touch"){pinned=false;show(i);}});b.addEventListener("pointerleave",later);b.addEventListener("focus",()=>show(i));b.addEventListener("blur",later);b.addEventListener("click",()=>{if(pinned&&active===i){pinned=false;hide();}else{pinned=true;show(i);}});});
  detail.addEventListener("pointerenter",()=>clearTimeout(hideTimer));detail.addEventListener("pointerleave",later);detail.addEventListener("focusin",()=>clearTimeout(hideTimer));detail.addEventListener("focusout",later);
  section.addEventListener("keydown",e=>{if(e.key==="Escape"){pinned=false;hide();}});
  document.addEventListener("pointerdown",e=>{if(!section.contains(e.target)){pinned=false;hide();}});
- addEventListener("resize",()=>{if(active>=0){placeDetail(active);requestAnimationFrame(drawLink);}});addEventListener("scroll",()=>{if(active>=0)drawLink();},{passive:true});
- hide();
+ addEventListener("resize",()=>{clearDetailMotion();if(active>=0){placeDetail(active);requestAnimationFrame(drawLink);}else detail.hidden=true;});addEventListener("scroll",()=>{if(active>=0)drawLink();},{passive:true});
+ hide(true);
  // Switch the same seven organic fields between disciplines and practical tools.
  const switcher=document.createElement("div");switcher.className="skill-switcher";switcher.setAttribute("role","group");switcher.setAttribute("aria-label","Ansicht der Kompetenzen");
  const modes=[["skills","Kompetenzfelder"],["software","Software & Technologien"]];
@@ -74,7 +90,7 @@
  landscape.before(switcher);
  function setMode(key){
    if(mode===key)return;
-   clearTimeout(hideTimer);pinned=false;hide();mode=key;
+   clearTimeout(hideTimer);pinned=false;hide(true);mode=key;
    controls.forEach((b,i)=>b.setAttribute("aria-pressed",String(modes[i][0]===key)));
    const items=currentSkills();
    skills.forEach((b,i)=>{const s=items[i];b.querySelector("strong").textContent=s.title;b.querySelector("span").textContent=s.short;b.querySelector(".skill-line-icon")?.replaceWith(icon(s.category));});

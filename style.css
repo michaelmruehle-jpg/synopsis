@@ -1742,3 +1742,10 @@ html[data-theme="light"] .skull-particle.particle-white{color:#fff;box-shadow:0 
 @media(max-width:750px){#fokus .skull-visual{width:min(65%,220px);}#fokus .skull-visual .blob-keyvisual{max-height:180px;}}
 @media(prefers-reduced-motion:reduce){.skull-particles{display:none!important;}}
 @media print{.skull-particles{display:none!important;}}
+
+/* Stop decorative animations far outside the viewport; keep layout and content intact. */
+.media-outside,.media-outside::before,.media-outside::after{animation-play-state:paused!important;}
+.media-outside .workflow-spark,.media-outside .workflow-travel-orb,.media-outside .geeks-track,.media-outside .lipoid-crossfade,.media-outside .heart-overlay,.media-outside .heart-feature img,.heart-feature .media-outside>img{animation-play-state:paused!important;}
+/* Desktop detail height is animated by Web Animations, independently of existing bubble transforms. */
+@media(min-width:751px) and (hover:hover) and (prefers-reduced-motion:no-preference){#skillDetail{animation:none;overflow-anchor:none;}#kompetenzen{overflow-anchor:none;}}
+@media(prefers-reduced-motion:reduce){#skillDetail{animation:none!important;}}
