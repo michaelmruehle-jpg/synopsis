@@ -188,11 +188,15 @@ const galleryGroups = [
  const fabryTitle=document.createElement("h3");fabryTitle.id="fabryTitle";fabryTitle.textContent="Morbus Fabry · Interaktive Zellvisualisierung";
  const fabryClose=document.createElement("button");fabryClose.type="button";fabryClose.className="work-close";fabryClose.textContent="Schließen ×";fabryHeader.append(fabryTitle,fabryClose);
  const intro=document.createElement("p");intro.className="fabry-intro";intro.textContent="Interaktives Homepage-Tool für die Selbsthilfegruppe Morbus Fabry in Kooperation mit Shire und Sanofi. Historische Arbeitsprobe zur Visualisierung zellulärer Prozesse.";
- const hint=document.createElement("p");hint.className="fabry-intro";hint.textContent="Über die nummerierten Bereiche fahren, um Animationen zu erkunden. Die Originalansicht wird vollständig und proportional eingepasst. Am besten mit Maus oder Trackpad.";
+ const hint=document.createElement("p");hint.className="fabry-intro";hint.textContent="Mit der Maus über die nummerierten Bereiche fahren, um die Animationen zu entdecken.";
  const viewport=document.createElement("div");viewport.className="fabry-viewport";viewport.tabIndex=0;viewport.setAttribute("aria-label","Interaktive Originalanwendung");
  const iframe=document.createElement("iframe");iframe.title="Morbus Fabry – interaktive Originalanwendung";iframe.allow="autoplay";iframe.setAttribute("loading","eager");viewport.append(iframe);iframe.setAttribute("scrolling","no");
  const direct=document.createElement("a");direct.href="assets/morbus/index.html";direct.target="_blank";direct.rel="noopener noreferrer";direct.textContent="Originalanwendung in neuem Tab öffnen";
- fabryDialog.append(fabryHeader,intro,hint,viewport,direct);document.body.append(fabryDialog);
+ const sidebar=document.createElement("aside");sidebar.className="fabry-sidebar";
+ fabryHeader.removeChild(fabryClose);
+ direct.className="fabry-direct";direct.textContent="Im neuen Tab öffnen ↗";
+ sidebar.append(fabryHeader,intro,hint,direct);
+ fabryDialog.append(fabryClose,sidebar,viewport);document.body.append(fabryDialog);
  let fabryTrigger=null;
  const fabrySize={width:1200,height:1760};
  function fitFabry(){
@@ -208,7 +212,7 @@ const galleryGroups = [
  fabryClose.addEventListener("click",()=>fabryDialog.close());
  fabryDialog.addEventListener("click",e=>{if(e.target===fabryDialog)fabryDialog.close();});
  fabryDialog.addEventListener("close",()=>{iframe.removeAttribute("src");fabryTrigger?.focus();});
- iframe.addEventListener("load",()=>{try{const doc=iframe.contentDocument;if(!doc||!doc.getElementById("page"))return;doc.documentElement.style.overflow="hidden";doc.body.style.overflow="hidden";fitFabry();doc.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();fabryDialog.close();}});const video=doc.querySelector("video");if(video){video.muted=true;video.playsInline=true;video.play().catch(()=>{});}}catch(e){}});
+ iframe.addEventListener("load",()=>{try{const doc=iframe.contentDocument;if(!doc||!doc.getElementById("page"))return;doc.documentElement.style.overflow="hidden";doc.body.style.overflow="hidden";doc.documentElement.style.backgroundColor="#000";doc.body.style.backgroundColor="#000";fitFabry();doc.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();fabryDialog.close();}});const video=doc.querySelector("video");if(video){video.muted=true;video.playsInline=true;video.play().catch(()=>{});}}catch(e){}});
  function mount([id,cat,dir,files]){
   const root=document.getElementById(id);if(!root)return;
   const grid=document.createElement("div");grid.className="work-constellation";
