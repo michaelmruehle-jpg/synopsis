@@ -5,14 +5,16 @@
  const timeline=document.getElementById("timelineCluster");
  const ns="http://www.w3.org/2000/svg";
  const visuals={
- brand:"assets/design/HerbaGlow-NRG-Produkt-key-visual.jpg",
- science:"assets/wiss/Zellen morbus fabry.jpg",
+ brand:"assets/Scocial_mediaundJournal.png",
+ science:"assets/Wissenschaftsanalyse.png",
  motion:"assets/Impressione_Videroschnitt_Arbeitsplatz.jpg",
- art:"assets/illus/strangeness.jpg",
- web:null, learning:null, ai:null,
- print:"assets/design/Journal.jpg"
+ art:"assets/BuchundKunst.png",
+ web:"assets/UX_Wordpress.png",
+ learning:"assets/E-Learning.png",
+ ai:"assets/ComfyUI_KI.png",
+ print:"assets/Scocial_mediaundJournal.png"
  };
- const icons={
+  const icons={
  brand:'<rect x="4" y="5" width="16" height="14" rx="4"/><path d="M4 10h16M10 10v9"/>',
  science:'<ellipse cx="12" cy="12" rx="8" ry="5" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="8" ry="5" transform="rotate(-45 12 12)"/><circle cx="12" cy="12" r="1"/>',
  learning:'<path d="M12 19c-3-3-6-4-9-3V5c4-1 7 0 9 3 2-3 5-4 9-3v11c-3-1-6 0-9 3zM12 8v11"/>',
@@ -23,7 +25,7 @@
  };
  function icon(key){const el=document.createElementNS(ns,"svg");el.setAttribute("viewBox","0 0 24 24");el.setAttribute("class","skill-line-icon");el.setAttribute("aria-hidden","true");el.innerHTML=icons[key]||icons.brand;return el;}
  function visual(key,path){
-  const el=document.createElement("div");el.className="focus-visual";
+  const el=document.createElement("div");el.className="focus-visual"+(key==="motion"?"":" skill-cutout");
   if(path||visuals[key]){const img=document.createElement("img");img.src=encodeURI(path||visuals[key]);img.alt="";img.decoding="async";el.append(img);}
   else {el.classList.add("concept-visual");el.append(icon(key));const s=document.createElement("span");s.textContent=key==="learning"?"Lernwelten":key==="ai"?"Lokale KI":key==="web"?"Interface":"";el.append(s);}
   return el;
