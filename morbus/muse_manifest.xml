@@ -1,0 +1,38 @@
+<manifest alg="2" build="2015.2.1.352" opt="false" iceEnabled="true" iceMarkupVersion="2" iceEnabledOptions="link,responsive" exportTarget="other" domain="weihnachten.convergo.de" resolutions="1x" timestamp="1518010079244">
+  <folder name="css">
+    <file name="site_global.css" crc="3916556066"/>
+    <file name="master_master.css" crc="249571922" ref="index"/>
+    <file name="index.css" crc="520419220" ref="index"/>
+  </folder>
+  <folder name="fonts">
+    <file name="rotissansserifstd.woff" crc="152741027"/>
+    <file name="rotissansserifstd.eot" crc="3956192709"/>
+    <file name="rotissansserifstd.svg" crc="412498865"/>
+  </folder>
+  <folder name="assets">
+    <file name="basiszelle.mp4" crc="116092965" seo="true" mt="1517477909000"/>
+  </folder>
+  <folder name="scripts">
+    <file name="jquery-1.8.3.min.js" crc="169078940" ref="index"/>
+    <file name="museutils.js" crc="3851988764" ref="index"/>
+    <file name="whatinput.js" crc="86476730" ref="index"/>
+    <file name="museconfig.js" crc="4242129463" ref="index"/>
+    <file name="pie.js" crc="3831537696" ref="index"/>
+    <file name="jquery.watch.js" crc="3842844514" ref="index"/>
+    <file name="require.js" crc="4108833657" ref="index"/>
+  </folder>
+  <folder name="images">
+    <file name="lysosom.png" crc="166798125" seo="true" ref="index"/>
+    <file name="mouseovericon.png" crc="259054930" seo="true" ref="index"/>
+    <file name="blank.gif" crc="4208392903" ref="index"/>
+    <file name="gif-krank-3.gif" crc="470852854" seo="true" ref="index"/>
+    <file name="gif-gesund-4.gif" crc="4290268800" seo="true" ref="index"/>
+    <file name="gif-gesund-3.gif" crc="4268810963" seo="true" ref="index"/>
+    <file name="gif-gesund-2.gif" crc="475563958" seo="true" ref="index"/>
+    <file name="gif-gesund-1.gif" crc="3842627817" seo="true" ref="index"/>
+    <file name="gif-krank-4.gif" crc="3800612859" seo="true" ref="index"/>
+    <file name="gif-krank-2.gif" crc="3764892359" seo="true" ref="index"/>
+    <file name="gif-krank-1.gif" crc="320598100" seo="true" ref="index"/>
+  </folder>
+  <file name="index.html" crc="145097910" seo="true" mt="1518008256060" redirect="true"/>
+</manifest>
