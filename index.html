@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("synopsis-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
-  <link rel="stylesheet" href="style.css?v=ai-network-refine-2" />
+  <link rel="stylesheet" href="style.css?v=skull-motion-1" />
 </head>
 <body>
 
@@ -89,7 +89,7 @@
     <section class="blob-row" id="fokus" data-scene="profile">
 
       <article class="organic-blob align-center scroll-focus" data-blob-seed="2">
-        <div class="blob-content keyvisual-blob-layout"><img class="blob-keyvisual" src="assets/Copper%20Skull%20with%20Blooming%20Arisaema.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="keyvisual-blob-copy">
+        <div class="blob-content keyvisual-blob-layout"><div class="skull-visual" aria-hidden="true"><div class="skull-particles"></div><img class="blob-keyvisual" src="assets/Copper%20Skull%20with%20Blooming%20Arisaema.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><div class="keyvisual-blob-copy">
           <div class="eyebrow">
             <span class="morph-bullet" data-size="12"></span>
             <span>Über mich</span>
@@ -242,7 +242,7 @@
   <script src="engine.js?v=projects-editorial-1"></script>
   <script src="master.js?v=ai-scenes-1"></script>
   <script src="portfolio-gallery.js?v=sobi-crossfade-1"></script>
-  <script src="focus-design.js?v=skill-collages-1"></script>
+  <script src="focus-design.js?v=skill-collages-2"></script>
   <script src="book-showcase.js?v=solibro-titles-1"></script>
   <script src="video-references.js?v=portfolio-refinement-4"></script>
 <script>(()=>{const b=document.getElementById("themeToggle"),root=document.documentElement;function sync(){const light=root.dataset.theme==="light";b.setAttribute("aria-pressed",String(light));b.setAttribute("aria-label",light?"Dunklen Modus einschalten":"Hellen Modus einschalten");b.querySelector("span").textContent=light?"Dunkel":"Hell";}b.addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="light"?"dark":"light";try{localStorage.setItem("synopsis-theme",root.dataset.theme)}catch(e){}sync()});sync()})();</script>
@@ -251,5 +251,6 @@
 <script src="popup-image-edges.js?v=1"></script>
 <script>(()=>{const bar=document.querySelector("header.topbar");let queued=false;function sync(){queued=false;const y=window.scrollY;bar.classList.toggle("nav-compact",y>90||(bar.classList.contains("nav-compact")&&y>35));}window.addEventListener("scroll",()=>{if(!queued){queued=true;requestAnimationFrame(sync);}},{passive:true});sync();})();</script>
 <script src="ai-workflow.js?v=2"></script>
+<script src="skull-particles.js?v=1"></script>
 </body>
 </html>

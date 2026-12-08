@@ -7,7 +7,7 @@
  const visuals={
  brand:"assets/Scocial_mediaundJournal.png",
  science:"assets/Wissenschaftsanalyse.png",
- motion:"assets/Impressione_Videroschnitt_Arbeitsplatz.jpg",
+ motion:"assets/Copper Creative Workstation Setup.png",
  art:"assets/BuchundKunst.png",
  web:"assets/UX_Wordpress.png",
  learning:"assets/E-Learning.png",
@@ -25,7 +25,7 @@
  };
  function icon(key){const el=document.createElementNS(ns,"svg");el.setAttribute("viewBox","0 0 24 24");el.setAttribute("class","skill-line-icon");el.setAttribute("aria-hidden","true");el.innerHTML=icons[key]||icons.brand;return el;}
  function visual(key,path){
-  const el=document.createElement("div");el.className="focus-visual"+(key==="motion"?"":" skill-cutout");
+  const el=document.createElement("div");el.className="focus-visual"+(!path&&visuals[key]?.endsWith(".png")?" skill-cutout":"");
   if(path||visuals[key]){const img=document.createElement("img");img.src=encodeURI(path||visuals[key]);img.alt="";img.decoding="async";el.append(img);}
   else {el.classList.add("concept-visual");el.append(icon(key));const s=document.createElement("span");s.textContent=key==="learning"?"Lernwelten":key==="ai"?"Lokale KI":key==="web"?"Interface":"";el.append(s);}
   return el;

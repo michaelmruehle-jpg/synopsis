@@ -1719,3 +1719,26 @@ html[data-theme="light"] .workflow-node-copper .workflow-node-button{border-colo
 @keyframes workflowOrbBreath{from{opacity:.17;}to{opacity:.66;}}
 @media(max-width:750px){.ai-workflow{padding:.5rem .3rem;}.workflow-nodes{row-gap:20px;column-gap:12px;}.workflow-node-button{min-height:100px;}.workflow-node-copper .workflow-node-icon{width:76px;height:76px;}.workflow-node-copper .workflow-node-button{min-height:114px;}.workflow-node-icon{width:35px;height:35px;}.workflow-node-icon>svg,.workflow-node-icon>img.workflow-svg-icon{width:25px;height:25px;}}
 @media(prefers-reduced-motion:reduce){.workflow-travel-orb{display:none;animation:none;}}
+
+/* Skull: subtle radial emission, separate from the artwork and the copy. */
+#fokus .skull-visual{position:relative;isolation:isolate;container-type:inline-size;width:100%;min-width:0;justify-self:center;overflow:visible;}
+#fokus .skull-visual .blob-keyvisual{position:relative;z-index:1;width:100%;height:auto;}
+#fokus .keyvisual-blob-copy{position:relative;z-index:2;}
+.skull-particles{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:visible;mask-image:radial-gradient(ellipse 75% 73% at 50% 50%,#000 38%,#000b 70%,transparent 100%);/* allow particles to leave the silhouette */}
+.skull-particles{inset:-26% -24%;}
+.skull-particle{position:absolute;left:50%;top:52%;width:var(--size);height:var(--size);border-radius:50%;background:currentColor;box-shadow:0 0 5px currentColor,0 0 10px currentColor;filter:blur(var(--soft));opacity:0;animation:skullRadialDrift var(--life) linear var(--delay) infinite;animation-play-state:paused;}
+.particles-running .skull-particle{animation-play-state:running;}
+.skull-particle.particle-white{color:#fff7ec;}
+.skull-particle.particle-turquoise{color:#56d9de;}
+@keyframes skullRadialDrift{
+ 0%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.65);}
+ 24%{opacity:calc(var(--strength)*.9);}
+ 48%{opacity:var(--strength);}
+ 75%{opacity:calc(var(--strength)*.45);}
+ 100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.8);}
+}
+html[data-theme="light"] .skull-particle.particle-turquoise{color:#1b9ca4;}
+html[data-theme="light"] .skull-particle.particle-white{color:#fff;box-shadow:0 0 3px #4ba9ac66,0 0 7px #c3dfe2;}
+@media(max-width:750px){#fokus .skull-visual{width:min(65%,220px);}#fokus .skull-visual .blob-keyvisual{max-height:180px;}}
+@media(prefers-reduced-motion:reduce){.skull-particles{display:none!important;}}
+@media print{.skull-particles{display:none!important;}}
