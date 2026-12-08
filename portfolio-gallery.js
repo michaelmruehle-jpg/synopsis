@@ -180,9 +180,9 @@ const galleryGroups = [
 (() => {
  const dialog=document.createElement("dialog");dialog.className="work-lightbox";
  const close=document.createElement("button");close.type="button";close.textContent="Schließen ×";close.className="work-close";
- const large=document.createElement("img"),label=document.createElement("p");dialog.append(close,large,label);document.body.append(dialog);
+ const large=document.createElement("img"),label=document.createElement("p");const extra=document.createElement("div");extra.hidden=true;extra.style.cssText="max-width:70ch;margin:1rem auto 0;text-align:center;line-height:1.55;";dialog.append(close,large,label,extra);document.body.append(dialog);
  close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
- dialog.addEventListener("close",()=>large.removeAttribute("src"));
+ dialog.addEventListener("close",()=>{large.removeAttribute("src");extra.replaceChildren();extra.hidden=true;});
  const fabryDialog=document.createElement("dialog");fabryDialog.className="work-lightbox fabry-dialog";fabryDialog.setAttribute("aria-labelledby","fabryTitle");
  const fabryHeader=document.createElement("div");fabryHeader.className="fabry-header";
  const fabryTitle=document.createElement("h3");fabryTitle.id="fabryTitle";fabryTitle.textContent="Morbus Fabry · Interaktive Zellvisualisierung";
@@ -238,7 +238,7 @@ const galleryGroups = [
     if(/\.png$/i.test(file))img.addEventListener("load",()=>{try{const cv=document.createElement("canvas");cv.width=64;cv.height=64;const ctx=cv.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0,64,64);const pixels=ctx.getImageData(0,0,64,64).data;let transparent=0,edge=0;for(let j=0;j<4096;j++){if(j%64===0||j%64===63||j<64||j>=4032){edge++;if(pixels[j*4+3]<20)transparent++;}}if(transparent/edge>.88)card.classList.add("cutout");}catch(e){}},{once:true});
     const caption=document.createElement("span");caption.className="work-caption";const strong=document.createElement("strong");strong.textContent=title;const sub=document.createElement("small");sub.textContent=description;caption.append(strong,sub);if(isFabry){const partners=document.createElement("small");partners.textContent="In Kooperation mit Shire & Sanofi";const action=document.createElement("span");action.className="fabry-action";action.textContent="Interaktive Anwendung öffnen ↗";caption.append(partners,action);}card.append(frame,caption);
     if(isFabry){const feature=document.createElement("div");feature.className="fabry-standalone";const ring=document.createElement("span");ring.className="fabry-ring";ring.setAttribute("aria-hidden","true");feature.append(ring,card);root.append(feature);}else grid.append(card);
-    card.addEventListener("click",()=>{if(isFabry){openFabry(card);return;}if(isCidp){openCidp(card);return;}large.src=path;large.alt=title;label.textContent=title+" · "+description;dialog.showModal();});
+    card.addEventListener("click",()=>{if(isFabry){openFabry(card);return;}if(isCidp){openCidp(card);return;}large.src=path;large.alt=title;label.textContent=title+" · "+description;extra.replaceChildren();extra.hidden=true;if(file==="Infografik_Lebenskreislauf_Babesiose.jpg"){const p=document.createElement("p");p.textContent="Für die Website Zecken-Radar habe ich sämtliche Infografiken und Strukturgrafiken visualisiert. Die hier gezeigte Infografik zum Lebenszyklus der Babesien ist ein Beispiel aus diesem umfangreicheren Projekt zur Wissenschaftskommunikation.";const a=document.createElement("a");a.href="https://www.zecken-radar.de/tick-radar/";a.target="_blank";a.rel="noopener noreferrer";a.textContent="Zecken-Radar – weitere Infografiken ansehen ↗";a.style.cssText="display:inline-block;margin-top:.85rem;padding:.45rem 1rem;border:1px solid currentColor;border-radius:999px;color:var(--copper-light);text-decoration:none;font-size:.86rem;";extra.append(p,a);extra.hidden=false;}dialog.showModal();});
     card.addEventListener("pointerenter",()=>window.portfolioReflect?.(cat));card.addEventListener("focus",()=>window.portfolioReflect?.(cat));
   });
 
