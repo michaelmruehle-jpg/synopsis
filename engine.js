@@ -319,9 +319,9 @@ function renderVariant(variantKey) {
 function renderATS(v, orderedProjects) {
   const b = DATA.basics;
   document.getElementById("atsContent").innerHTML = `
-    <h1>${b.name}</h1>
+    <header class="ats-document-header"><div class="ats-header-text"><h1>${b.name}</h1>
     <div class="ats-role">${v.label}</div>
-    <div class="ats-contact">${b.location} | Mobil: ${b.phone} | E-Mail: ${b.email}</div>
+    <div class="ats-contact">${b.location} | Mobil: ${b.phone} | E-Mail: ${b.email}</div></div><img class="ats-signature-only ats-portrait" src="assets/Portrait_blicktoview.png" alt="" width="90" height="112" decoding="async"></header>
     <h2>Profil</h2>
     <p class="ats-entry">${v.atsSummary}</p>
     <h2>Kernkompetenzen</h2>
@@ -333,6 +333,7 @@ function renderATS(v, orderedProjects) {
     <h2>Ausbildung &amp; Studium</h2>
     ${DATA.education.map(e => `<div class="ats-entry"><strong>${e.period} | ${e.role}</strong> | ${e.org}<br/>${e.detail}</div>`).join("")}
     ${[...(DATA.earlyCareer || [])].reverse().map(e => `<div class="ats-entry"><strong>${e.period} | ${e.role}</strong> | ${e.org}<br/>${e.short}</div>`).join("")}
+    <footer class="ats-portfolio-footer"><div><strong>Digitales Portfolio</strong><br><a href="https://michaelmruehle-jpg.github.io/synopsis/">https://michaelmruehle-jpg.github.io/synopsis/</a></div><img class="ats-signature-only ats-qr" src="assets/portfolio-qr.svg" alt="QR-Code zum digitalen Portfolio" width="96" height="96"></footer>
   `;
 }
 
@@ -450,7 +451,9 @@ function togglePdf(force) {
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
-document.getElementById("togglePdfTop").addEventListener("click", () => togglePdf());
+function setATSStyle(style){const view=document.getElementById("atsView");view.dataset.atsStyle=style==="classic"?"classic":"signature";document.querySelectorAll("[data-ats-choice]").forEach(btn=>{if(btn.closest("#atsView"))btn.setAttribute("aria-pressed",String(btn.dataset.atsChoice===view.dataset.atsStyle));});}
+document.querySelectorAll("[data-ats-choice]").forEach(btn=>btn.addEventListener("click",()=>{setATSStyle(btn.dataset.atsChoice);if(!document.body.classList.contains("pdf-mode"))togglePdf(true);}));
+setATSStyle(new URLSearchParams(location.search).get("ats")==="classic"?"classic":"signature");
 document.getElementById("dockPdfBtn").addEventListener("click", () => togglePdf());
 document.getElementById("exitPdfBtn").addEventListener("click", () => togglePdf(false));
 

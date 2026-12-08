@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("synopsis-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
-  <link rel="stylesheet" href="style.css?v=soft-motion-1" />
+  <link rel="stylesheet" href="style.css?v=ats-signature-1" />
 </head>
 <body>
 
@@ -34,13 +34,10 @@
       <a href="#stationen" aria-label="Werdegang"><svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18M6 6h12M6 12h9M6 18h12"/><circle cx="6" cy="6" r="1.7" fill="currentColor"/><circle cx="6" cy="12" r="1.7" fill="currentColor"/><circle cx="6" cy="18" r="1.7" fill="currentColor"/></svg><span class="desktop-nav-label">Werdegang</span><span class="mobile-nav-label" aria-hidden="true">Vita</span></a>
       <a href="#kontakt" aria-label="Kontakt"><svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg><span class="desktop-nav-label">Kontakt</span><span class="mobile-nav-label" aria-hidden="true">Kontakt</span></a>
       
-      <button type="button" id="togglePdfTop" aria-label="ATS-PDF öffnen">
-        <span class="morph-bullet" data-size="9"></span>
-        <span class="desktop-nav-label">ATS-PDF</span><svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 12h6m-6 4h6"/></svg><span class="mobile-nav-label" aria-hidden="true">PDF</span>
-      </button>
+      
     </nav>
   </header>
-  <button type="button" id="themeToggle" class="floating-theme-toggle" aria-label="Hellen Modus einschalten" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><span>Hell</span></button>
+  <div class="view-dock" role="group" aria-label="Darstellungsoptionen"><button type="button" id="themeToggle" class="floating-theme-toggle" aria-label="Hellen Modus einschalten" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><span>Hell</span></button><button type="button" id="togglePdfTop" class="view-dock-pdf" data-ats-choice="classic" aria-label="ATS Classic öffnen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 12h6m-6 4h6"/></svg><span>Classic</span></button><button type="button" class="view-dock-pdf" data-ats-choice="signature" aria-label="ATS Signature öffnen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 12h6m-6 4h6"/></svg><span>Signature</span></button></div>
 
   <main id="top">
     <!-- HERO: TEXT-BLASE + PORTRAIT-BLASE -->
@@ -221,8 +218,8 @@
   </main>
 
   <!-- ATS-PDF ANSICHT -->
-  <section id="atsView" aria-label="ATS-Lebenslauf">
-    <div class="ats-actions">
+  <section id="atsView" data-ats-style="signature" aria-label="ATS-Lebenslauf">
+    <div class="ats-actions"><div class="ats-style-switch" role="group" aria-label="Lebenslaufgestaltung"><button type="button" class="ats-btn secondary" data-ats-choice="classic" aria-pressed="false">ATS Classic</button><button type="button" class="ats-btn secondary" data-ats-choice="signature" aria-pressed="true">ATS Signature</button></div>
       <button class="ats-btn" onclick="window.print()">Als PDF drucken / speichern</button>
       <button class="ats-btn secondary" id="exitPdfBtn">Zurück zur Web-Ansicht</button>
     </div>
@@ -239,7 +236,7 @@
   </div>
 
   <script src="data.js?v=software-4"></script>
-  <script src="engine.js?v=visible-blobs-1"></script>
+  <script src="engine.js?v=ats-signature-1"></script>
   <script src="master.js?v=ai-scenes-1"></script>
   <script src="portfolio-gallery.js?v=sobi-crossfade-1"></script>
   <script src="focus-design.js?v=soft-detail-1"></script>
