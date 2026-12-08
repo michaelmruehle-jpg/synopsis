@@ -22,8 +22,8 @@ const galleryGroups = [
       ],
       [
         "Mesolt Kolben.jpg",
-        "MESOLT Kolbenprüfanlage",
-        "Technische Infografik"
+        "MESOLT · Visualisierung & Marketing",
+        "Technische Visualisierung · Imagevideo"
       ],
       [
         "HerbaGlow-NRG-Produkt-key-visual.jpg",
@@ -67,11 +67,6 @@ const galleryGroups = [
     "science",
     "wiss",
     [
-      [
-        "CIDP-Effektbild-Infografik.jpg",
-        "CIDP",
-        "3D-Animation · Demyelinisierung · Takeda"
-      ],
       [
         "Parasiten-Poster-für-Laien.jpg",
         "Parasitenposter",
@@ -214,17 +209,17 @@ const galleryGroups = [
  fabryDialog.addEventListener("click",e=>{if(e.target===fabryDialog)fabryDialog.close();});
  fabryDialog.addEventListener("close",()=>{iframe.removeAttribute("src");fabryTrigger?.focus();});
  iframe.addEventListener("load",()=>{try{const doc=iframe.contentDocument;if(!doc||!doc.getElementById("page"))return;doc.documentElement.style.overflow="hidden";doc.body.style.overflow="hidden";doc.documentElement.style.backgroundColor="#000";doc.body.style.backgroundColor="#000";fitFabry();doc.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();fabryDialog.close();}});const video=doc.querySelector("video");if(video){video.muted=true;video.playsInline=true;video.play().catch(()=>{});}}catch(e){}});
- const cidpDialog=document.createElement("dialog");cidpDialog.className="work-lightbox cidp-dialog";cidpDialog.setAttribute("aria-labelledby","cidpTitle");
- const cidpClose=document.createElement("button");cidpClose.type="button";cidpClose.className="work-close";cidpClose.textContent="Schließen ×";
- const cidpTitle=document.createElement("h3");cidpTitle.id="cidpTitle";cidpTitle.textContent="CIDP · 3D-Visualisierung der Demyelinisierung";
- const cidpVideo=document.createElement("video");cidpVideo.controls=true;cidpVideo.playsInline=true;cidpVideo.preload="none";cidpVideo.setAttribute("aria-label","3D-Animation zur Demyelinisierung bei CIDP");
- const cidpText=document.createElement("p");cidpText.textContent="Kurze 3D-Modellierung und Animation zur Veranschaulichung der Demyelinisierung bei CIDP (chronisch inflammatorische demyelinisierende Polyneuropathie). Erstellt für eine Veranstaltung des Pharmaunternehmens Takeda zur Aufklärung über CIDP.";
- cidpDialog.append(cidpClose,cidpTitle,cidpVideo,cidpText);document.body.append(cidpDialog);
- let cidpTrigger=null;
- function openCidp(trigger){cidpTrigger=trigger;cidpVideo.src=encodeURI("assets/wiss/Beispiel CGI Animation.mp4");cidpDialog.showModal();cidpVideo.play().catch(()=>{});cidpClose.focus();}
- cidpClose.addEventListener("click",()=>cidpDialog.close());
- cidpDialog.addEventListener("click",e=>{if(e.target===cidpDialog)cidpDialog.close();});
- cidpDialog.addEventListener("close",()=>{cidpVideo.pause();cidpVideo.removeAttribute("src");cidpVideo.load();cidpTrigger?.focus();});
+ const mesoltDialog=document.createElement("dialog");mesoltDialog.className="work-lightbox cidp-dialog";mesoltDialog.setAttribute("aria-labelledby","mesoltTitle");
+ const mesoltClose=document.createElement("button");mesoltClose.type="button";mesoltClose.className="work-close";mesoltClose.textContent="Schließen ×";
+ const mesoltTitle=document.createElement("h3");mesoltTitle.id="mesoltTitle";mesoltTitle.textContent="MESOLT · Visualisierung & Marketing";
+ const mesoltVideo=document.createElement("video");mesoltVideo.controls=true;mesoltVideo.playsInline=true;mesoltVideo.preload="none";mesoltVideo.setAttribute("aria-label","Imagevideo einer Schüttgutzuführanlage");
+ const mesoltText=document.createElement("p");mesoltText.textContent="Seit vielen Jahren unterstütze ich die MESOLT Engineering GmbH bei der technischen Visualisierung sowie der Erstellung von Informationsvideos und Werbematerialien. Das gezeigte Imagevideo einer Schüttgutzuführanlage ist ein Beispiel dieser Zusammenarbeit.";
+ const mesoltLink=document.createElement("a");mesoltLink.href="https://www.mesolt.com/";mesoltLink.target="_blank";mesoltLink.rel="noopener noreferrer";mesoltLink.textContent="Zur Website von MESOLT Engineering ↗";mesoltLink.style.cssText="display:block;width:fit-content;margin:1rem auto 0;padding:.45rem 1rem;border:1px solid #a87d5c;border-radius:999px;color:#e5bc9b;text-decoration:none;font-size:.86rem;";mesoltDialog.append(mesoltClose,mesoltTitle,mesoltVideo,mesoltText,mesoltLink);document.body.append(mesoltDialog);
+ let mesoltTrigger=null;
+ function openMesolt(trigger){mesoltTrigger=trigger;mesoltVideo.src=encodeURI("assets/wiss/Imagevideo Schuettgutzufuehranlage_SChunk_fin_B_2302898_2.mp4");mesoltDialog.showModal();mesoltVideo.play().catch(()=>{});mesoltClose.focus();}
+ mesoltClose.addEventListener("click",()=>mesoltDialog.close());
+ mesoltDialog.addEventListener("click",e=>{if(e.target===mesoltDialog)mesoltDialog.close();});
+ mesoltDialog.addEventListener("close",()=>{mesoltVideo.pause();mesoltVideo.removeAttribute("src");mesoltVideo.load();mesoltTrigger?.focus();});
  function mount([id,cat,dir,files]){
   const root=document.getElementById(id);if(!root)return;
   const grid=document.createElement("div");grid.className="work-constellation";
@@ -232,13 +227,13 @@ const galleryGroups = [
   files.forEach(([file,title,description],i)=>{
     const path=encodeURI("assets/"+dir+"/"+file);
     const card=document.createElement("button");card.type="button";card.className="work-piece"+(file==="Buch-liquid_coveraward.png"?" award-piece":"");card.style.setProperty("--phase",(-i*2.7)+"s");
-    const isCidp=file==="CIDP-Effektbild-Infografik.jpg";if(isCidp){card.classList.add("cidp-feature");card.setAttribute("aria-label","CIDP – 3D-Animation abspielen");}
+    const isMesolt=file==="Mesolt Kolben.jpg";if(isMesolt){card.classList.add("cidp-feature");card.setAttribute("aria-label","MESOLT – Imagevideo abspielen");}
     const isFabry=file==="Morbus_keybild.png";if(isFabry){card.classList.add("fabry-feature");card.setAttribute("aria-label","Morbus Fabry – interaktive Anwendung öffnen");}
-    const frame=document.createElement("span");frame.className="work-frame";const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.alt=title;img.dataset.src=path;img.src=path;frame.append(img);if(isCidp){const play=document.createElement("span");play.className="cidp-play";play.setAttribute("aria-hidden","true");frame.append(play);}
+    const frame=document.createElement("span");frame.className="work-frame";const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.alt=title;img.dataset.src=path;img.src=path;frame.append(img);if(isMesolt){const play=document.createElement("span");play.className="cidp-play";play.setAttribute("aria-hidden","true");frame.append(play);}
     if(/\.png$/i.test(file))img.addEventListener("load",()=>{try{const cv=document.createElement("canvas");cv.width=64;cv.height=64;const ctx=cv.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0,64,64);const pixels=ctx.getImageData(0,0,64,64).data;let transparent=0,edge=0;for(let j=0;j<4096;j++){if(j%64===0||j%64===63||j<64||j>=4032){edge++;if(pixels[j*4+3]<20)transparent++;}}if(transparent/edge>.88)card.classList.add("cutout");}catch(e){}},{once:true});
     const caption=document.createElement("span");caption.className="work-caption";const strong=document.createElement("strong");strong.textContent=title;const sub=document.createElement("small");sub.textContent=description;caption.append(strong,sub);if(isFabry){const partners=document.createElement("small");partners.textContent="In Kooperation mit Shire & Sanofi";const action=document.createElement("span");action.className="fabry-action";action.textContent="Interaktive Anwendung öffnen ↗";caption.append(partners,action);}card.append(frame,caption);
     if(isFabry){const feature=document.createElement("div");feature.className="fabry-standalone";const ring=document.createElement("span");ring.className="fabry-ring";ring.setAttribute("aria-hidden","true");feature.append(ring,card);root.append(feature);}else grid.append(card);
-    card.addEventListener("click",()=>{if(isFabry){openFabry(card);return;}if(isCidp){openCidp(card);return;}large.src=path;large.alt=title;label.textContent=title+" · "+description;extra.replaceChildren();extra.hidden=true;if(file==="Infografik_Lebenskreislauf_Babesiose.jpg"){const p=document.createElement("p");p.textContent="Für die Website Zecken-Radar habe ich sämtliche Infografiken und Strukturgrafiken visualisiert. Die hier gezeigte Infografik zum Lebenszyklus der Babesien ist ein Beispiel aus diesem umfangreicheren Projekt zur Wissenschaftskommunikation.";const a=document.createElement("a");a.href="https://www.zecken-radar.de/tick-radar/";a.target="_blank";a.rel="noopener noreferrer";a.textContent="Zecken-Radar – weitere Infografiken ansehen ↗";a.style.cssText="display:inline-block;margin-top:.85rem;padding:.45rem 1rem;border:1px solid currentColor;border-radius:999px;color:var(--copper-light);text-decoration:none;font-size:.86rem;";extra.append(p,a);extra.hidden=false;}dialog.showModal();});
+    card.addEventListener("click",()=>{if(isFabry){openFabry(card);return;}if(isMesolt){openMesolt(card);return;}large.src=path;large.alt=title;label.textContent=title+" · "+description;extra.replaceChildren();extra.hidden=true;if(file==="Infografik_Lebenskreislauf_Babesiose.jpg"){const p=document.createElement("p");p.textContent="Für die Website Zecken-Radar habe ich sämtliche Infografiken und Strukturgrafiken visualisiert. Die hier gezeigte Infografik zum Lebenszyklus der Babesien ist ein Beispiel aus diesem umfangreicheren Projekt zur Wissenschaftskommunikation.";const a=document.createElement("a");a.href="https://www.zecken-radar.de/tick-radar/";a.target="_blank";a.rel="noopener noreferrer";a.textContent="Zecken-Radar – weitere Infografiken ansehen ↗";a.style.cssText="display:inline-block;margin-top:.85rem;padding:.45rem 1rem;border:1px solid currentColor;border-radius:999px;color:var(--copper-light);text-decoration:none;font-size:.86rem;";extra.append(p,a);extra.hidden=false;}dialog.showModal();});
     card.addEventListener("pointerenter",()=>window.portfolioReflect?.(cat));card.addEventListener("focus",()=>window.portfolioReflect?.(cat));
   });
 
