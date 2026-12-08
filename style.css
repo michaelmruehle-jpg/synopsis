@@ -1591,3 +1591,16 @@ body.pdf-mode .floating-theme-toggle{display:none!important;}
  .floating-theme-toggle#themeToggle svg{width:21px;height:21px;}
 }
 @media(prefers-reduced-motion:reduce){header.topbar .brand{transition:none;}}
+
+/* Editorial project introduction: workstation motif, mobile ornamental divider. */
+#projekte .split-header.projects-intro-with-visual{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.85fr);align-items:center;gap:clamp(1rem,3vw,2.5rem);}
+#projekte .projects-intro-with-visual .section-heading{min-width:0;margin:0;}
+.projects-intro-visual{display:flex;align-items:center;justify-content:center;min-width:0;}
+.projects-intro-visual img{display:block;width:100%;max-height:300px;object-fit:contain;filter:drop-shadow(0 8px 18px #0003);}
+@media(max-width:750px){
+ #projekte .split-header.projects-intro-with-visual{grid-template-columns:1fr;gap:1rem;}
+ .projects-intro-visual{gap:12px;width:100%;margin:.15rem 0;}
+ .projects-intro-visual img{width:clamp(64px,18vw,96px);max-height:78px;flex-shrink:0;}
+ .projects-intro-visual::before,.projects-intro-visual::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#b78461aa);}
+ .projects-intro-visual::after{transform:rotate(180deg);}
+}
