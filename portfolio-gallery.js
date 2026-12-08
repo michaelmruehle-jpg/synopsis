@@ -246,6 +246,26 @@ const galleryGroups = [
  galleryGroups.forEach(mount);
  const artRoot=document.getElementById("artGallery");
  if(artRoot){
+   const carlsenItems=[
+     ["CARLSEN_hakuchi-LOGO.png","Hakuchi – Logo"],
+     ["CARLSEN_techno-shjop.jpg","Comic-Arbeitsprobe"],
+     ["Carlsen_actia.png","Comic-Illustration"],
+     ["Carlsen_Geekslogo.png","Geeks – Logo"]
+   ];
+   const carlsen=document.createElement("button");carlsen.type="button";carlsen.className="carlsen-feature";carlsen.setAttribute("aria-label","Carlsen Comics – Projektübersicht öffnen");
+   const montage=document.createElement("span");montage.className="carlsen-montage";
+   for(const [file,alt] of carlsenItems){const img=document.createElement("img");img.src=encodeURI("assets/illus/"+file);img.alt=alt;img.loading="lazy";img.decoding="async";montage.append(img);}
+   const cc=document.createElement("span");cc.className="streetart-caption";cc.innerHTML="<strong>Carlsen Comics</strong><small>BANZAI! · Manga Preview · Geeks</small><span class='streetart-hint'>Comic-Projekte entdecken ↗</span>";carlsen.append(montage,cc);artRoot.append(carlsen);
+   const cd=document.createElement("dialog");cd.className="work-lightbox carlsen-dialog";cd.setAttribute("aria-labelledby","carlsenTitle");
+   const cb=document.createElement("button");cb.type="button";cb.className="work-close";cb.textContent="Schließen ×";
+   const ch=document.createElement("h3");ch.id="carlsenTitle";ch.textContent="Carlsen Verlag · Comic & Manga";
+   const cp=document.createElement("p");cp.textContent="Meine Zusammenarbeit mit dem Carlsen Verlag begann bereits während der Schulzeit mit Kurzcomics für das Manga-Magazin BANZAI!. Weitere Kurzcomics entstanden für die Manga Preview. Mit Geeks folgte ein eigenständiger Mini-Manga in der Chibi-Reihe von Carlsen.";
+   const cg=document.createElement("div");cg.className="carlsen-dialog-grid";
+   for(const [file,alt] of carlsenItems){const fig=document.createElement("figure");const im=document.createElement("img");im.alt=alt;im.dataset.src=encodeURI("assets/illus/"+file);const cap=document.createElement("figcaption");cap.textContent=alt;fig.append(im,cap);cg.append(fig);}
+   const links=document.createElement("div");links.className="carlsen-links";
+   for(const [label,url] of [["Geeks – Buchrecherche","https://www.lovelybooks.de/autor/Michael-R%C3%BChle/Chibi-Box-1-Geeks-939555660-w/"],["Chibi-Manga – Geschichte der Reihe","https://de.wikipedia.org/wiki/Chibi-Manga"]]){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label+" ↗";links.append(a);}
+   cd.append(cb,ch,cp,cg,links);document.body.append(cd);
+   carlsen.addEventListener("click",()=>{cg.querySelectorAll("img").forEach(im=>im.src=im.dataset.src);cd.showModal();cb.focus();});cb.addEventListener("click",()=>cd.close());cd.addEventListener("click",e=>{if(e.target===cd)cd.close();});cd.addEventListener("close",()=>carlsen.focus());
    const street=document.createElement("section");street.className="streetart-feature";street.setAttribute("aria-label","Street Art und Graffiti");
    const composition=document.createElement("button");composition.type="button";composition.className="streetart-composition";composition.setAttribute("aria-expanded","false");composition.setAttribute("aria-controls","streetartDetails");composition.setAttribute("aria-label","Street Art und Graffiti – Details anzeigen");
    const ring=document.createElement("span");ring.className="streetart-ring";ring.setAttribute("aria-hidden","true");composition.append(ring);
