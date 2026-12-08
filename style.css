@@ -1217,3 +1217,19 @@ html[data-theme="light"] .work-caption::after{box-shadow:0 0 4px #49aaa966;}
 @keyframes streetFloat{from{transform:translateY(-5px) scale(.95);}to{transform:translateY(7px) scale(1.06);}}
 @media(max-width:600px){.streetart-composition{grid-template-columns:minmax(0,.8fr) minmax(0,3fr) minmax(0,.8fr);gap:4px;}.streetart-ring{left:10%;right:10%;bottom:25%;}}
 @media(prefers-reduced-motion:reduce){.streetart-ring,.streetart-side{animation:none;}}
+
+/* Morbus Fabry: prominent interactive reference and isolated original export. */
+#scienceGallery .fabry-feature{grid-column:span 2;align-self:start;margin-top:0;cursor:pointer;--thread-back:30cqw;}
+#scienceGallery .fabry-feature .work-frame{aspect-ratio:1.65;border-radius:22% 26% 20% 27% / 24% 20% 25% 19%;max-width:none;}
+#scienceGallery .fabry-feature .work-frame img{object-fit:contain;}
+.fabry-action{display:block;color:var(--copper-light);font-size:.84rem;margin-top:.5rem;}
+.fabry-dialog.work-lightbox{width:min(96vw,1280px);max-width:96vw;max-height:94dvh;padding:clamp(.65rem,2vw,1.3rem);}
+.fabry-dialog[open]{display:flex;flex-direction:column;gap:.55rem;}
+.fabry-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex:none;}
+.fabry-header h3{font-size:clamp(1rem,2vw,1.4rem);font-weight:400;line-height:1.3;}
+.fabry-header .work-close{flex:none;white-space:nowrap;margin:0;}
+.fabry-dialog .fabry-intro{text-align:left;color:var(--text-muted);font-size:.86rem;line-height:1.45;flex:none;}
+.fabry-viewport{width:100%;height:min(68dvh,780px);min-height:180px;overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:10px;border:1px solid color-mix(in srgb,var(--copper-light) 35%,transparent);}
+.fabry-viewport iframe{display:block;width:100%;min-width:1200px;height:100%;border:0;background:#fff;}
+.fabry-dialog>a{color:var(--copper-light);font-size:.82rem;text-align:right;}
+@media(max-width:750px){#scienceGallery .fabry-feature{grid-column:1/-1;}.fabry-dialog.work-lightbox{max-height:96dvh;}.fabry-viewport{height:60dvh;}}
