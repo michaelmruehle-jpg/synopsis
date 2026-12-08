@@ -210,9 +210,9 @@ const galleryGroups = [
    }
    const caption=document.createElement("span");caption.className="streetart-caption";caption.innerHTML="<strong>Street Art &amp; Graffiti</strong><small>Freie Arbeiten · Mannheim &amp; Heidelberg</small><span class='streetart-hint'>Mehr erfahren +</span>";composition.append(caption);
    const info=document.createElement("div");info.id="streetartDetails";info.className="streetart-details";info.hidden=true;
-   const p=document.createElement("p");p.textContent="Graffiti und Street Art im Raum Mannheim und Heidelberg – als freie künstlerische Praxis, bei kleineren privaten Aufträgen und durch die regelmäßige Teilnahme am Burning LAA Festival in Mannheim.";
+   const p=document.createElement("p");p.textContent="Graffiti und Street Art im Raum Mannheim und Heidelberg – als freie künstlerische Praxis, bei kleineren privaten Aufträgen und durch die regelmäßige Teilnahme am Burning Love Hip Hop Jam in Mannheim.";
    const legal=document.createElement("p");legal.className="streetart-legal";legal.textContent="Alle Arbeiten entstehen legal auf freigegebenen Flächen oder mit Zustimmung der Eigentümer.";
-   info.append(p,legal);
+   const link=document.createElement("a");link.href="https://jam.majo.de/hiphop-projekte/";link.target="_blank";link.rel="noopener noreferrer";link.textContent="Burning Love Hip Hop Jam · Jugendarbeit Mobil Mannheim";link.style.color="var(--copper-light)";info.append(p,legal,link);
    composition.addEventListener("click",()=>{const open=info.hidden;info.hidden=!open;composition.setAttribute("aria-expanded",String(open));caption.querySelector(".streetart-hint").textContent=open?"Weniger anzeigen −":"Mehr erfahren +";});
    street.append(composition,info);artRoot.append(street);
  }
