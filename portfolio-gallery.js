@@ -200,6 +200,23 @@ const galleryGroups = [
 
  }
  galleryGroups.forEach(mount);
+ const artRoot=document.getElementById("artGallery");
+ if(artRoot){
+   const street=document.createElement("section");street.className="streetart-feature";street.setAttribute("aria-label","Street Art und Graffiti");
+   const composition=document.createElement("button");composition.type="button";composition.className="streetart-composition";composition.setAttribute("aria-expanded","false");composition.setAttribute("aria-controls","streetartDetails");composition.setAttribute("aria-label","Street Art und Graffiti – Details anzeigen");
+   const ring=document.createElement("span");ring.className="streetart-ring";ring.setAttribute("aria-hidden","true");composition.append(ring);
+   for(const [file,cls,alt] of [["grumpy1.png","streetart-side streetart-left","Grumpy"],["graffiti_streetart_kollage.png","streetart-main","Collage eigener Street-Art- und Graffiti-Arbeiten"],["agony.png","streetart-side streetart-right","Agony"]]){
+     const img=document.createElement("img");img.src=encodeURI("assets/illus/"+file);img.className=cls;img.alt=alt;img.loading="lazy";img.decoding="async";composition.append(img);
+   }
+   const caption=document.createElement("span");caption.className="streetart-caption";caption.innerHTML="<strong>Street Art &amp; Graffiti</strong><small>Freie Arbeiten · Mannheim &amp; Heidelberg</small><span class='streetart-hint'>Mehr erfahren +</span>";composition.append(caption);
+   const info=document.createElement("div");info.id="streetartDetails";info.className="streetart-details";info.hidden=true;
+   const p=document.createElement("p");p.textContent="Graffiti und Street Art im Raum Mannheim und Heidelberg – als freie künstlerische Praxis, bei kleineren privaten Aufträgen und durch die regelmäßige Teilnahme am Burning LAA Festival in Mannheim.";
+   const legal=document.createElement("p");legal.className="streetart-legal";legal.textContent="Alle Arbeiten entstehen legal auf freigegebenen Flächen oder mit Zustimmung der Eigentümer.";
+   info.append(p,legal);
+   composition.addEventListener("click",()=>{const open=info.hidden;info.hidden=!open;composition.setAttribute("aria-expanded",String(open));caption.querySelector(".streetart-hint").textContent=open?"Weniger anzeigen −":"Mehr erfahren +";});
+   street.append(composition,info);artRoot.append(street);
+ }
+
  function sync(){const key=document.querySelector("#variantDock button.active")?.dataset.variant||"default";const cats=window.PORTFOLIO_DATA.variants[key]?.categories||[];galleryGroups.forEach(([id,cat])=>{const section=document.getElementById(id)?.closest("section");if(section){section.hidden=key!=="default"&&!cats.includes(cat)&&!(cat==="brand"&&cats.includes("print"));const divider=section.previousElementSibling;if(divider?.classList.contains("copper-ribbon"))divider.hidden=section.hidden;}});}
  sync();document.getElementById("variantDock")?.addEventListener("click",sync);
 })();
