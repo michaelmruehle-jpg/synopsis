@@ -1337,3 +1337,17 @@ html[data-theme="light"] .work-caption::after{box-shadow:0 0 4px #49aaa966;}
 .ai-project-collage:hover{scale:1.07;}
 @media(max-width:700px){#projectsGrid .ai-project-feature{padding:1.8rem 1.4rem;}#projectsGrid .ai-project-layout{grid-template-columns:1fr;gap:.8rem;}.ai-project-collage{grid-row:1;width:min(75%,250px);max-height:200px;justify-self:center;}#projekte .projects-editorial{gap:.9rem;}}
 @media(prefers-reduced-motion:reduce){#projectsGrid .ai-project-feature,.ai-project-collage{animation:none;}.ai-project-collage{transition:none;}}
+
+/* Career section: decorative collage, organic end caps and authentic station logos. */
+#stationen .split-header.category-intro{display:grid;grid-template-columns:minmax(0,1fr) clamp(110px,22%,220px);align-items:center;}
+#stationen .split-header.category-intro .section-heading{margin:0;}
+.career-end-blob{fill:#b68059;stroke:#ffe0b6;stroke-width:.8;transform-box:fill-box;transform-origin:center;animation:careerEndPulse 5s ease-in-out infinite alternate;}
+@keyframes careerEndPulse{from{scale:.86 1.05;}to{scale:1.1 .91;}}
+html[data-theme="light"] .career-end-blob{fill:#85bfc0;stroke:#398f92;}
+.career-logo-holder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:min(88%,250px);}
+.career-logo-holder[hidden]{display:none!important;}
+.career-logo{margin:0;width:100%;display:grid;place-items:center;min-height:48px;}
+.career-logo img{display:block;width:auto;max-width:100%;max-height:105px;object-fit:contain;filter:drop-shadow(0 3px 8px #0002);}
+.career-logo-white{background:#fff;padding:clamp(12px,2vw,24px);box-sizing:border-box;border-radius:49% 51% 47% 53% / 52% 47% 53% 48%;animation:visualMorph 13s ease-in-out infinite alternate;}
+@media(max-width:750px){#stationen .split-header.category-intro{grid-template-columns:1fr;gap:.65rem;}#stationen .split-header.category-intro .section-heading{grid-row:2;}#stationen .category-collage{grid-row:1;width:min(42vw,155px);max-height:125px;}.career-logo-holder{width:min(85%,200px);}.career-logo img{max-height:75px;}.career-row.career-active .career-logo-holder:not([hidden]){display:flex;}}
+@media(prefers-reduced-motion:reduce){.career-end-blob,.career-logo-white{animation:none;}}

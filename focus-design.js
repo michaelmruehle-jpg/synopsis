@@ -78,7 +78,19 @@
    landscape.dataset.mode=key;
  }
  // Career layout: one row per station, with a central year marker.
- const careerVisuals=[null,"assets/design/Botox-Info_medX.png","assets/wiss/Zellen morbus fabry.jpg","assets/design/Journal.jpg","assets/wiss/Infografik_Lebenskreislauf_Babesiose.jpg","assets/illus/strangeness.jpg"];
+ const careerVisuals=[null,null,null,null,null,null];
+ const stationLogos=e=>{
+   const org=e.org||"";
+   if(/Scherer|MedX/i.test(org))return [["MEDX-Brand-1080p.png","MedX"],["Haarfreiheit Logo dunkelbraun lila.webp","Haarfreiheit"]];
+   if(/KIT|Universität Karlsruhe/i.test(org))return [["Logo_KIT.svg.png","KIT"]];
+   return [];
+ };
+ function logoVisual(file,name){
+   const wrap=document.createElement("figure");wrap.className="career-logo";wrap.setAttribute("aria-label",name);
+   const img=document.createElement("img");img.alt=name;img.decoding="async";
+   img.addEventListener("load",()=>{try{const c=document.createElement("canvas");c.width=48;c.height=48;const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0,48,48);const p=ctx.getImageData(0,0,48,48).data;let edge=0,white=0,transparent=0;for(let y=0;y<48;y++)for(let x=0;x<48;x++){if(x!==0&&x!==47&&y!==0&&y!==47)continue;const i=(y*48+x)*4;edge++;if(p[i+3]<35)transparent++;else if(p[i]>235&&p[i+1]>235&&p[i+2]>235)white++;}if(transparent/edge<.15&&white/edge>.7)wrap.classList.add("career-logo-white");}catch(e){}});
+   img.src=encodeURI("assets/ref/"+file);wrap.append(img);return wrap;
+ }
  const careerKeys=["learning","brand","science","print","science","art"];
  function buildCareer(){
   if(timeline.dataset.focusBuilt==="yes"&&timeline.querySelector(".career-row"))return;
@@ -88,6 +100,7 @@
   const svg=document.createElementNS(ns,"svg");svg.classList.add("career-flow");svg.setAttribute("aria-hidden","true");svg.innerHTML='<defs><linearGradient id="flowCopper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#885132"/><stop offset=".25" stop-color="#ffdfb6"/><stop offset=".5" stop-color="#af704d"/><stop offset=".75" stop-color="#ffe4c5"/><stop offset="1" stop-color="#925632"/></linearGradient></defs><path fill="none" stroke="url(#flowCopper)" stroke-width="1.5"/>';timeline.prepend(svg);
   const makePath=(cls,stroke,width)=>{const p=document.createElementNS(ns,"path");p.setAttribute("class",cls);p.setAttribute("fill","none");p.setAttribute("stroke",stroke);p.setAttribute("stroke-width",width);svg.append(p);return p;};
   const fade=document.createElementNS(ns,"linearGradient");fade.id="freelanceFade";fade.setAttribute("gradientUnits","userSpaceOnUse");fade.innerHTML='<stop offset="0" stop-color="#d5a17b" stop-opacity=".65"/><stop offset=".72" stop-color="#d5a17b" stop-opacity=".4"/><stop offset="1" stop-color="#d5a17b" stop-opacity="0"/>';svg.querySelector("defs").append(fade);
+  const endpoints=[0,1].map(()=>{const p=document.createElementNS(ns,"path");p.setAttribute("class","career-end-blob");p.setAttribute("d","M-8 -3 C-8 -8 -2 -10 3 -8 C9 -7 10 -1 7 4 C5 9 -2 9 -6 6 C-9 4 -10 0 -8 -3Z");svg.append(p);return p;});
   const parallel=makePath("freelance-flow","url(#freelanceFade)",".8");
   const educationFlow=makePath("education-flow","#cfa17c",".85");educationFlow.setAttribute("opacity",".62");
   const rows=[];let selected=null,locked=false,timer,ascending=true;
@@ -95,14 +108,14 @@
   const uni=data.education.find(e=>/Biologie/i.test(e.role));
   const sgd=data.education.find(e=>/Werbegrafik/i.test(e.role));
   function clear(){if(locked)return;selected=null;timeline.classList.remove("career-engaged");rows.forEach(row=>row.classList.remove("career-active"));}
-  function activate(row){clearTimeout(timer);selected=row;timeline.classList.add("career-engaged");rows.forEach(r=>r.classList.toggle("career-active",r===row));const holder=row.querySelector(".career-keyvisual");if(holder&&!holder.firstChild)holder.append(visual(row.dataset.category,row.dataset.visual||null));}
+  function activate(row){clearTimeout(timer);selected=row;timeline.classList.add("career-engaged");rows.forEach(r=>r.classList.toggle("career-active",r===row));const holder=row.querySelector(".career-keyvisual");if(holder&&!holder.firstChild){const logos=JSON.parse(row.dataset.logos||"[]");for(const [file,name] of logos)holder.append(logoVisual(file,name));}}
   function schedule(){clearTimeout(timer);timer=setTimeout(clear,160);}
   function makeCard(e){const card=document.createElement("article");card.className="float-bubble";const body=document.createElement("div");body.className="blob-content";const meta=document.createElement("div");meta.className="project-meta";meta.textContent=e.org||"";const h=document.createElement("h3");h.textContent=e.role;body.append(meta,h);if(e.short){const p=document.createElement("p");p.textContent=e.short;body.append(p);}if(e.extra){const p=document.createElement("p");p.textContent=e.extra;body.append(p);}card.append(body);return card;}
   function add(e,card,category,kind="",imagePath=""){
-   const row=document.createElement("div");row.className="career-row";row.dataset.kind=kind;row.dataset.category=category;row.dataset.visual=imagePath||"";
+   const row=document.createElement("div");row.className="career-row";row.dataset.kind=kind;row.dataset.category=category;row.dataset.visual=imagePath||"";row.dataset.logos=JSON.stringify(stationLogos(e));
    const marker=document.createElement("button");marker.type="button";marker.className="career-year";marker.textContent=e.period.replace("Seit 01/","Seit ").replace(" bis "," / ");marker.setAttribute("aria-label",e.period+" "+e.role);
    const meta=card.querySelector(".project-meta span:last-child");if(meta)meta.textContent=e.org;
-   const kv=document.createElement("div");kv.className="career-keyvisual";
+   const kv=document.createElement("div");kv.className="career-keyvisual career-logo-holder";if(!stationLogos(e).length)kv.hidden=true;
    row.append(card,marker,kv);rows.push(row);
    row.addEventListener("pointerenter",e=>{if(e.pointerType!=="touch"){locked=false;activate(row);}});row.addEventListener("pointerleave",schedule);
    row.addEventListener("focusin",()=>activate(row));row.addEventListener("focusout",schedule);
@@ -136,7 +149,7 @@
    const f=point(freeRow),junction=[spineX,f[1]];
    pts.push(junction);if(sgdRow)pts.push([spineX,point(sgdRow)[1]]);pts.sort((a,b)=>a[1]-b[1]);
    svg.setAttribute("viewBox","0 0 "+b.width+" "+b.height);
-   svg.querySelector("path").setAttribute("d",curve([[pts[0][0],0],...pts,[pts.at(-1)[0],b.height]]));
+   svg.querySelector("path").setAttribute("d",curve([[pts[0][0],10],...pts,[pts.at(-1)[0],b.height-10]]));endpoints[0].setAttribute("transform","translate("+pts[0][0]+" 10)");endpoints[1].setAttribute("transform","translate("+pts.at(-1)[0]+" "+(b.height-10)+")");
    const newestY=ascending?b.height:0,sign=ascending?1:-1,offset=mobile?-13:22;
    const future=pts.filter(p=>(p[1]-f[1])*sign>0).sort((a,b)=>(a[1]-b[1])*sign);
    const branch=[f,...future.map(([x,y])=>[x+offset,y]),[spineX+offset,newestY]];
