@@ -1251,3 +1251,35 @@ html[data-theme="light"] .work-caption::after{box-shadow:0 0 4px #49aaa966;}
 @media(max-height:520px){.fabry-dialog .fabry-intro{display:none;}.fabry-dialog[open]{gap:.3rem;}}
 @media(max-width:600px){.fabry-standalone{width:92%;}.fabry-ring{left:-2%;right:-2%;}.fabry-dialog .fabry-intro{font-size:.76rem;}.fabry-dialog>a{font-size:.73rem;}}
 @media(prefers-reduced-motion:reduce){.fabry-ring{animation:none;}}
+
+/* Fabry: black presentation stage with side information, stacked on portrait devices. */
+.fabry-dialog.work-lightbox,html[data-theme="light"] .fabry-dialog.work-lightbox{
+  color:#f1eeeb;background:#000;border-color:#51443a;
+  width:min(97vw,1440px);max-width:97vw;height:97dvh;max-height:97dvh;
+  padding:clamp(.65rem,1.6vw,1.4rem);overflow:hidden;
+}
+.fabry-dialog[open]{display:grid;grid-template-columns:minmax(0, .8fr) minmax(0,2fr);grid-template-rows:minmax(0,1fr);gap:clamp(12px,2vw,30px);align-items:stretch;}
+.fabry-dialog .fabry-sidebar{min-width:0;align-self:center;display:flex;flex-direction:column;gap:clamp(.65rem,1.5vw,1.2rem);padding:1rem 0 1rem clamp(.1rem,1.6vw,1.4rem);}
+.fabry-dialog .fabry-header{display:block;}
+.fabry-dialog .fabry-header h3{color:#f5eee7;font-size:clamp(1.25rem,2.4vw,2rem);line-height:1.2;}
+.fabry-dialog .fabry-intro{display:block;margin:0;color:#c5c1bd;font-size:clamp(.82rem,1.2vw,1rem);line-height:1.5;}
+.fabry-dialog .fabry-direct{align-self:flex-start;text-decoration:none!important;color:#e5bc9b;font-size:.86rem;border:1px solid #a87d5c;border-radius:999px;padding:.5rem .85rem;line-height:1.3;}
+.fabry-dialog .fabry-direct:hover,.fabry-dialog .fabry-direct:focus-visible{background:#312219;color:#fff;text-decoration:none;}
+.fabry-dialog>.work-close,html[data-theme="light"] .fabry-dialog>.work-close{position:absolute;top:.65rem;right:.65rem;z-index:5;margin:0;background:#171311;color:#f5eee7;border-color:#a87d5c;}
+.fabry-dialog .fabry-viewport{width:100%;height:100%;min-height:0;min-width:0;overflow:hidden;background:#000;border:0;border-radius:0;}
+.fabry-dialog .fabry-viewport iframe{background:#000;}
+@media (max-width:700px) and (orientation:portrait){
+  .fabry-dialog[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:.5rem;}
+  .fabry-dialog .fabry-sidebar{align-self:start;padding:0 0 .1rem;gap:.35rem;}
+  .fabry-dialog .fabry-header{padding-right:7rem;}
+  .fabry-dialog .fabry-header h3{font-size:clamp(1rem,4vw,1.3rem);}
+  .fabry-dialog .fabry-intro{font-size:.77rem;line-height:1.35;}
+  .fabry-dialog .fabry-direct{font-size:.73rem;padding:.3rem .6rem;}
+  .fabry-dialog>.work-close{font-size:.75rem;padding:.3rem .65rem;}
+}
+@media (max-height:480px) and (orientation:landscape){
+ .fabry-dialog .fabry-sidebar{gap:.35rem;padding:0;}
+ .fabry-dialog .fabry-header h3{font-size:1.05rem;}
+ .fabry-dialog .fabry-intro{font-size:.72rem;line-height:1.3;}
+ .fabry-dialog .fabry-direct{font-size:.72rem;padding:.3rem .6rem;}
+}
