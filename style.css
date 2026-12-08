@@ -1196,3 +1196,24 @@ html[data-theme="light"] .reference-paper{background:#fff;border-color:#c8dcd9;b
 html[data-theme="light"] .work-caption::before{background:linear-gradient(to bottom,transparent 0%,#86c2bf 28%,#27888c 100%);}
 html[data-theme="light"] .work-caption::after{box-shadow:0 0 4px #49aaa966;}
 @media(prefers-reduced-motion:reduce){.work-caption::after{animation:none!important;}}
+
+/* Street Art: freischwebendes Triptychon unter der Illustrationsgalerie */
+.streetart-feature{width:100%;max-width:880px;margin:clamp(2rem,4vw,3.8rem) auto 0;}
+.streetart-composition{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.7fr) minmax(0,1fr);align-items:center;gap:clamp(8px,2vw,24px);width:100%;padding:clamp(12px,2.5vw,25px) 0 0;background:none;border:0;color:var(--text-main);font:inherit;cursor:pointer;isolation:isolate;}
+.streetart-ring{position:absolute;z-index:-1;pointer-events:none;left:15%;right:15%;top:1%;bottom:18%;border:1px solid color-mix(in srgb,var(--copper-light) 70%,transparent);border-radius:49% 51% 47% 53% / 52% 47% 53% 48%;animation:streetRing 14s ease-in-out infinite alternate;}
+.streetart-composition img{display:block;width:100%;height:auto;object-fit:contain;pointer-events:none;}
+.streetart-main{grid-column:2;grid-row:1;max-height:480px;filter:drop-shadow(0 10px 24px #0003);}
+.streetart-side{grid-row:1;position:relative;z-index:1;filter:drop-shadow(0 12px 12px #0004);animation:streetFloat 8s ease-in-out infinite alternate;will-change:transform;}
+.streetart-left{grid-column:1;animation-delay:-2.3s;}
+.streetart-right{grid-column:3;animation-delay:-5.2s;}
+.streetart-caption{grid-column:1/-1;display:grid;justify-items:center;gap:3px;padding-top:.7rem;}
+.streetart-caption strong{font-weight:400;font-size:clamp(1.05rem,2vw,1.35rem);}
+.streetart-caption small,.streetart-hint{color:var(--text-muted);font-size:.87rem;}
+.streetart-hint{color:var(--copper-light);font-size:.78rem;margin-top:.35rem;}
+.streetart-details{max-width:64ch;margin:1.3rem auto 0;text-align:center;line-height:1.65;color:var(--text-muted);}
+.streetart-details[hidden]{display:none;}
+.streetart-legal{font-size:.84rem;margin-top:.65rem;color:var(--text-muted);}
+@keyframes streetRing{from{transform:rotate(-3deg) scale(.98,1.02);border-radius:49% 51% 47% 53% / 52% 47% 53% 48%;}to{transform:rotate(3deg) scale(1.03,.96);border-radius:54% 46% 52% 48% / 46% 54% 48% 52%;}}
+@keyframes streetFloat{from{transform:translateY(-5px) scale(.95);}to{transform:translateY(7px) scale(1.06);}}
+@media(max-width:600px){.streetart-composition{grid-template-columns:minmax(0,.8fr) minmax(0,3fr) minmax(0,.8fr);gap:4px;}.streetart-ring{left:10%;right:10%;bottom:25%;}}
+@media(prefers-reduced-motion:reduce){.streetart-ring,.streetart-side{animation:none;}}
