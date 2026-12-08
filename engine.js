@@ -249,7 +249,7 @@ function renderVariant(variantKey) {
   document.getElementById("heroHeadline").textContent = v.headline;
   document.getElementById("heroLead").textContent = v.lead;
   document.getElementById("uspText").textContent = v.usp;
-  document.getElementById("projectsIntro").textContent = v.projectsIntro;
+  document.getElementById("projectsIntro").textContent = "Die folgenden Galerien zeigen ausgewählte visuelle Arbeiten. Ergänzend dazu umfasst meine berufliche Praxis auch Projekte, die hier nicht als einzelne Arbeitsprobe abgebildet sind.";
 
   document.getElementById("heroTags").innerHTML = v.tags.map(t => `
     <li><a href="#kompetenzen" class="hero-skill-link"><span class="morph-bullet" data-size="10"></span><span>${t}</span></a></li>
@@ -262,25 +262,20 @@ function renderVariant(variantKey) {
   });
 
   const projectsGrid = document.getElementById("projectsGrid");
-  projectsGrid.innerHTML = orderedProjects.map((p, idx) => `
-    <article class="float-bubble scroll-focus" data-blob-seed="${10 + idx}">
-      <div class="blob-content">
-        <div class="project-meta">
-          <span class="morph-bullet" data-size="9" data-color="#ffd8b8"></span>
-          <span>${p.meta}</span>
+  const aiProject = DATA.projects.find(p => p.category === "ai");
+  projectsGrid.innerHTML = aiProject ? `
+    <article class="float-bubble ai-project-feature" data-blob-seed="11">
+      <div class="blob-content ai-project-layout">
+        <div class="ai-project-copy">
+          <div class="project-meta"><span class="morph-bullet" data-size="9"></span><span>Generative KI · Medienproduktion</span></div>
+          <h3>Generative Medienproduktion</h3>
+          <p>Ich betreue ein lokal betriebenes System für generative Bild- und Videoproduktion. Im Mittelpunkt stehen kontrollierbare, wiederverwendbare Workflows und ihre Integration in die gestalterische Praxis.</p>
+          <p>Mit ComfyUI, FLUX, Qwen Image und LTX entwickle ich Bild- und Videoworkflows, trainiere LoRAs und arbeite an konsistenten Charakteren und Avataren. Codex und Claude Code unterstützen mich bei der Entwicklung von Anwendungen und Automatisierungen.</p>
+          <p class="ai-project-note">Weitere Arbeitsproben aus der aktuellen Medienproduktion folgen nach Freigabe.</p>
         </div>
-        <h3>${p.title}</h3>
-        <p>${p.desc}</p>
-        <div class="bubble-extra">
-          <div class="bubble-extra-inner">
-            <p class="bubble-extra-text">${p.extra}</p>
-            ${p.image ? `<img class="bubble-preview-img" src="${p.image}" alt="${p.title}" />` : p.placeholder ? `<div class="project-placeholder">Arbeitsprobe folgt nach Freigabe</div>` : ""}
-          </div>
-        </div>
-        <span class="hover-hint">Fokus · Details</span>
+        <img class="ai-project-collage" src="assets/Kollage_Copper%20AI%20Workstation%20Collage.png" alt="Collage zur generativen Medienproduktion mit ComfyUI" loading="lazy" decoding="async">
       </div>
-    </article>
-  `).join("");
+    </article>` : "";
 
   const timelineCluster = document.getElementById("timelineCluster");
   timelineCluster.innerHTML = DATA.experience.map((s, idx) => `
@@ -302,7 +297,6 @@ function renderVariant(variantKey) {
     </article>
   `).join("");
 
-  bindClusterFocus(projectsGrid);
   bindClusterFocus(timelineCluster);
 
   const b = DATA.basics;

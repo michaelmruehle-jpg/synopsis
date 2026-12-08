@@ -1321,3 +1321,19 @@ html[data-theme="light"] .work-caption::after{box-shadow:0 0 4px #49aaa966;}
 .carlsen-links a{color:var(--copper-light);border:1px solid currentColor;border-radius:999px;padding:.45rem .8rem;text-decoration:none;font-size:.85rem;}
 @media(max-width:600px){.carlsen-montage{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}.carlsen-dialog-grid{grid-template-columns:1fr;}.carlsen-dialog-grid img{height:auto;max-height:55vh;}}
 @media(prefers-reduced-motion:reduce){.category-collage,.carlsen-montage::before{animation:none;}.category-collage,.carlsen-montage img{transition:none;}}
+
+/* Editorial project overview: only the generative production feature remains a bubble. */
+#projekte .projects-editorial{max-width:78ch;margin:0 0 2.4rem;display:grid;gap:1rem;}
+#projekte .projects-editorial p{margin:0;color:var(--text-muted);line-height:1.75;}
+#projekte .projects-editorial strong{font-weight:550;color:var(--text-main);}
+#projectsGrid{display:flex;justify-content:center;align-items:center;margin:2.4rem auto 3rem;width:100%;max-width:1050px;}
+#projectsGrid .ai-project-feature{flex:1 1 100%;width:100%;max-width:920px;margin:0;cursor:default;padding:clamp(2rem,4vw,4rem);animation:gentleFloat 18s ease-in-out infinite alternate;}
+#projectsGrid .ai-project-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,2.4rem);}
+#projectsGrid .ai-project-copy{min-width:0;}
+#projectsGrid .ai-project-copy h3{font-size:clamp(1.45rem,2.8vw,2.2rem);line-height:1.2;margin:.75rem 0 1rem;}
+#projectsGrid .ai-project-copy p{font-size:clamp(.91rem,1.15vw,1.03rem);line-height:1.65;margin:.75rem 0;}
+#projectsGrid .ai-project-copy .ai-project-note{font-size:.83rem;color:var(--text-muted);}
+.ai-project-collage{display:block;width:100%;max-height:300px;object-fit:contain;filter:drop-shadow(0 8px 18px #0003);animation:categoryBreathe 8s ease-in-out infinite;transition:scale .35s ease;}
+.ai-project-collage:hover{scale:1.07;}
+@media(max-width:700px){#projectsGrid .ai-project-feature{padding:1.8rem 1.4rem;}#projectsGrid .ai-project-layout{grid-template-columns:1fr;gap:.8rem;}.ai-project-collage{grid-row:1;width:min(75%,250px);max-height:200px;justify-self:center;}#projekte .projects-editorial{gap:.9rem;}}
+@media(prefers-reduced-motion:reduce){#projectsGrid .ai-project-feature,.ai-project-collage{animation:none;}.ai-project-collage{transition:none;}}

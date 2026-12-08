@@ -33,12 +33,12 @@ const galleryGroups = [
       [
         "Journal.jpg",
         "Alpha1-Journal",
-        "Editorial"
+        "Editorial · Mitgliederjournal"
       ],
       [
         "Rollup-Starsem-Innoderm.jpg",
         "Starstem & Innoderm",
-        "Forschungsmarketing"
+        "EU-Forschungsprojekte · Roll-ups"
       ],
       [
         "Botox-Info_medX.png",
