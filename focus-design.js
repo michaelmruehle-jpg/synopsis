@@ -91,10 +91,10 @@
  if(/KIT|Universität Karlsruhe/i.test(org))return [["Logo_KIT.svg.png","KIT"]];
  return [];
  };
- function logoVisual(file,name){
-   const wrap=document.createElement("figure");wrap.className="career-logo career-logo-soft";wrap.setAttribute("aria-label",name);
-   const img=document.createElement("img");img.alt=name;img.decoding="async";
-   img.addEventListener("load",()=>{try{const c=document.createElement("canvas");c.width=48;c.height=48;const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0,48,48);const p=ctx.getImageData(0,0,48,48).data;let edge=0,white=0,transparent=0;for(let y=0;y<48;y++)for(let x=0;x<48;x++){if(x!==0&&x!==47&&y!==0&&y!==47)continue;const i=(y*48+x)*4;edge++;if(p[i+3]<35)transparent++;else if(p[i]>235&&p[i+1]>235&&p[i+2]>235)white++;}if(transparent/edge<.15&&white/edge>.7){wrap.classList.add("career-logo-white");wrap.classList.remove("career-logo-soft");}}catch(e){}});
+ function logoVisual(file,name,grouped=false){
+   const wrap=document.createElement("figure");wrap.className=grouped?"career-logo":"career-logo career-logo-soft";wrap.setAttribute("aria-label",name);
+   const img=document.createElement("img");img.alt=name;img.decoding="async";if(/^(SOLIBRO_Logo\.png|MESOLT_Logo\.jpg|WEFRA LIFE_Logo\.jpg)$/i.test(file))img.classList.add("career-logo-rounded");
+   img.addEventListener("load",()=>{try{const c=document.createElement("canvas");c.width=48;c.height=48;const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0,48,48);const p=ctx.getImageData(0,0,48,48).data;let edge=0,white=0,transparent=0;for(let y=0;y<48;y++)for(let x=0;x<48;x++){if(x!==0&&x!==47&&y!==0&&y!==47)continue;const i=(y*48+x)*4;edge++;if(p[i+3]<35)transparent++;else if(p[i]>235&&p[i+1]>235&&p[i+2]>235)white++;}if(transparent/edge<.15&&white/edge>.7){if(!grouped){wrap.classList.add("career-logo-white");wrap.classList.remove("career-logo-soft");}img.classList.add("career-logo-rounded");}else if(transparent/edge>.15&&!/^(SOLIBRO_Logo\.png|MESOLT_Logo\.jpg|WEFRA LIFE_Logo\.jpg)$/i.test(file)){img.classList.remove("career-logo-rounded");}}catch(e){}});
    img.src=encodeURI("assets/ref/"+file);wrap.append(img);return wrap;
  }
  const careerKeys=["learning","brand","science","print","science","art"];
@@ -115,7 +115,7 @@
   const uni=data.education.find(e=>/Biologie/i.test(e.role));
   const sgd=data.education.find(e=>/Werbegrafik/i.test(e.role));
   function clear(){if(locked)return;selected=null;timeline.classList.remove("career-engaged");rows.forEach(row=>row.classList.remove("career-active"));}
-  function activate(row){clearTimeout(timer);selected=row;timeline.classList.add("career-engaged");rows.forEach(r=>r.classList.toggle("career-active",r===row));const holder=row.querySelector(".career-keyvisual");if(holder&&!holder.firstChild){const logos=JSON.parse(row.dataset.logos||"[]");holder.classList.toggle("career-logo-multiple",logos.length>2);for(const [file,name] of logos)holder.append(logoVisual(file,name));}}
+  function activate(row){clearTimeout(timer);selected=row;timeline.classList.add("career-engaged");rows.forEach(r=>r.classList.toggle("career-active",r===row));const holder=row.querySelector(".career-keyvisual");if(holder&&!holder.firstChild){const logos=JSON.parse(row.dataset.logos||"[]");holder.classList.toggle("career-logo-multiple",logos.length>1);for(const [file,name] of logos)holder.append(logoVisual(file,name,logos.length>1));}}
   function schedule(){clearTimeout(timer);timer=setTimeout(clear,160);}
   function makeCard(e){const card=document.createElement("article");card.className="float-bubble";const body=document.createElement("div");body.className="blob-content";const meta=document.createElement("div");meta.className="project-meta";meta.textContent=e.org||"";const h=document.createElement("h3");h.textContent=e.role;body.append(meta,h);if(e.short){const p=document.createElement("p");p.textContent=e.short;body.append(p);}if(e.extra){const p=document.createElement("p");p.textContent=e.extra;body.append(p);}card.append(body);return card;}
   function add(e,card,category,kind="",imagePath=""){

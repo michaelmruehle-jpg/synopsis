@@ -60,15 +60,21 @@
  let clipRaf=0;
  function clipToSection(){
    clipRaf=0;
-   const r=section.getBoundingClientRect(),vh=document.documentElement.clientHeight;
-   const top=Math.max(0,Math.min(vh,r.top)),bottom=Math.max(0,Math.min(vh,vh-r.bottom));
-   root.style.setProperty("--career-clip-top",top+"px");root.style.setProperty("--career-clip-bottom",bottom+"px");
-   root.style.visibility=r.bottom<=0||r.top>=vh?"hidden":"visible";
+   const r=panel.getBoundingClientRect(),vh=root.clientHeight||document.documentElement.clientHeight;
+   const profile=panel.careerEdgeProfile;
+   const topOffset=profile?.top||0;
+   const origin=r.top-topOffset;
+   const upper=profile?.upper||[0,0],lower=profile?.lower||[r.height,r.height];
+   const coords=arr=>arr.map((y,i)=>(i/(arr.length-1)*100).toFixed(4)+"% "+(origin+y).toFixed(2)+"px");
+   // The video stays fixed; only its clipping polygon follows the ribbon.
+   root.style.setProperty("--career-fixed-clip","polygon("+coords(upper).concat(coords(lower).reverse()).join(",")+")");
+   const first=origin+Math.min(...upper),last=origin+Math.max(...lower);
+   root.style.visibility=last<=0||first>=vh?"hidden":"visible";
  }
  function scheduleClip(){if(!clipRaf)clipRaf=requestAnimationFrame(clipToSection);}
- window.addEventListener("scroll",scheduleClip,{passive:true});window.addEventListener("resize",scheduleClip);window.visualViewport?.addEventListener("resize",scheduleClip);new ResizeObserver(scheduleClip).observe(section);clipToSection();
- const io=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible&&!document.hidden)resume();else pause();},{rootMargin:"150px 0px"});
- io.observe(section);
+ window.addEventListener("scroll",scheduleClip,{passive:true});window.addEventListener("resize",scheduleClip);window.visualViewport?.addEventListener("resize",scheduleClip);new ResizeObserver(scheduleClip).observe(panel);panel.addEventListener("sceneedgeschange",scheduleClip);clipToSection();
+ const io=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible&&!document.hidden)resume();else pause();},{rootMargin:"400px 0px"});
+ io.observe(panel);
  mobile.addEventListener("change",rebuild);reduced.addEventListener("change",rebuild);
  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();else resume();});
 })();

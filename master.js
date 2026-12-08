@@ -68,6 +68,9 @@
       const lower=after?profileFor(next).map(v=>(after.top-rect.top+top+v*after.height)+.75):[total,total];
       const coords=(arr)=>arr.map((y,i)=>(i/(arr.length-1)*100).toFixed(4)+"% "+Math.max(0,Math.min(total,y)).toFixed(2)+"px");
       p.style.setProperty("--scene-clip","polygon("+coords(upper).concat(coords(lower).reverse()).join(",")+")");
+      // Share the sampled ribbon silhouette with viewport-fixed media layers.
+      p.careerEdgeProfile={top,upper,lower,total};
+      p.dispatchEvent(new Event("sceneedgeschange"));
     });
   }
   let edgeQueued=false;
