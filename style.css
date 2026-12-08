@@ -1560,3 +1560,8 @@ html[data-theme="light"] .career-logo-multiple::before{background:#ffffffa8;bord
 @media(max-width:750px){.bird-stage{height:min(58dvh,440px);}.bird-stage>.bird-subject{width:85%;}}
 @media(hover:none){.depth-stage>.depth-background{filter:blur(3px);}.depth-stage>.depth-subject,.journal-stage.depth-stage>.journal-fan img{filter:none;}.journal-stage.depth-stage:not(:has(.journal-fan img:hover,.journal-fan:focus-visible))>.journal-fan img{filter:none;}}
 @media(prefers-reduced-motion:reduce){.depth-stage>.depth-background,.depth-stage>.depth-subject,.journal-stage.depth-stage>.journal-fan img{transition:none;}}
+
+/* MedX brochure: preserve the original transparent silhouette. */
+#designarbeiten .medx-brochure .work-frame{border-radius:0!important;}
+#designarbeiten .medx-brochure .work-frame img{width:82%;height:82%;object-fit:contain;filter:none;}
+.medx-reference-link{display:inline-block;padding:.45rem 1rem;border:1px solid currentColor;border-radius:999px;color:var(--copper-light);text-decoration:none;font-size:.86rem;}
