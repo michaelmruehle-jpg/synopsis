@@ -20,10 +20,10 @@
   // Each interval between actual copper dividers owns its own full-bleed texture.
   const main=document.querySelector("main");
   const presets=["dark-splat-2024.jpg","BG-abstract-splat.jpg",null,"splat_alternative.jpg","BG-abstract-splat.jpg",null];
-  const panels=[];let panel=null;
+  const panels=[];let panel=null,presetIndex=0;
   [...main.children].forEach(child=>{
     if(child.classList.contains("copper-ribbon")){panel=null;return;}
-    if(!panel){panel=document.createElement("div");panel.className="scene-panel";const src=presets[panels.length%presets.length];if(src)panel.style.setProperty("--panel-image",'url("'+encodeURI("assets/"+src)+'")');else panel.classList.add("scene-solid");main.insertBefore(panel,child);panels.push(panel);}
+    if(!panel){panel=document.createElement("div");panel.className="scene-panel";const special=child.id==="ki-medienproduktion"||child.id==="designarbeiten";const src=presets[(special?Math.max(0,presetIndex-1):presetIndex++)%presets.length];if(src)panel.style.setProperty("--panel-image",'url("'+encodeURI("assets/"+src)+'")');else panel.classList.add("scene-solid");main.insertBefore(panel,child);panels.push(panel);}
     panel.append(child);
   });
   if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches){

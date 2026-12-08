@@ -1694,3 +1694,28 @@ html[data-theme="light"] .workflow-tooltip{background:#fffffff7;color:#203b3a;bo
 html[data-theme="light"] .workflow-tooltip strong{color:#176e73;}
 @media(max-width:750px){.ai-workflow{padding:1rem .75rem;}.workflow-nodes{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px;padding-inline:8px;}.workflow-node{grid-column:auto;grid-row:auto;}.workflow-node-button{min-height:115px;padding:10px 5px;}.workflow-node-icon{width:48px;height:48px;}.workflow-node-button strong{font-size:.85rem;}.workflow-node-button small{font-size:.66rem;}.workflow-slot{min-height:65px;}.workflow-heading{margin-bottom:1.4rem;}}
 @media(prefers-reduced-motion:reduce){.workflow-spark{animation:none;display:none;}.workflow-node-button{transition:none;}}
+
+/* Refined open network: generous copper artwork, delicate technical symbols. */
+.ai-workflow{border:0;border-radius:0;background:none!important;max-width:1100px;margin:clamp(1.7rem,4vw,3rem) auto;padding:clamp(.5rem,2vw,1.4rem);}
+.ai-production-section{padding-block:clamp(1.2rem,3vw,2.4rem);}
+.workflow-nodes{row-gap:clamp(18px,3.4vw,38px);column-gap:clamp(10px,1.8vw,22px);}
+.workflow-node-button{min-height:110px;padding:8px 6px;gap:4px;}
+.workflow-node-icon{width:42px;height:42px;margin-bottom:2px;}
+.workflow-node-icon>svg{width:28px;height:28px;stroke-width:.7;}
+.workflow-node-icon>img.workflow-svg-icon{width:30px;height:30px;object-fit:contain;filter:none;opacity:.76;}
+.workflow-badge-icon{width:19px;height:19px;padding:1px;right:-6px;background:none;border-radius:0;}
+.workflow-node-copper .workflow-node-icon{width:clamp(72px,9vw,112px);height:clamp(72px,9vw,112px);}
+.workflow-node-copper .workflow-node-button{background:none;border-color:transparent;border-radius:0;box-shadow:none;padding-block:0;min-height:126px;}
+html[data-theme="light"] .workflow-node-copper .workflow-node-button{border-color:transparent;}
+.workflow-node-copper .workflow-node-button strong,.workflow-node-copper .workflow-node-button small{position:relative;text-shadow:0 0 7px var(--bg-obsidian),0 0 4px var(--bg-obsidian);}
+.workflow-node-copper .workflow-node-button::before{content:"";position:absolute;inset:auto 0 0;height:45%;background:radial-gradient(ellipse,var(--bg-obsidian) 10%,transparent 73%);opacity:.88;z-index:-1;pointer-events:none;}
+.workflow-node-copper.workflow-active .workflow-node-button,.workflow-node-copper .workflow-node-button:focus-visible{border-color:transparent;box-shadow:none;}
+.workflow-node-copper.workflow-active .workflow-copper-icon{filter:drop-shadow(0 0 9px #e3b18a55);}
+.workflow-node-copper .workflow-node-button:focus-visible{outline:1px dashed var(--net-glow);outline-offset:3px;}
+.workflow-slot{min-height:65px;margin-top:6px;}
+.workflow-slot svg{width:17px;height:17px;stroke-width:.7;}
+.workflow-heading{margin-bottom:1.55rem;}
+.workflow-travel-orb{fill:var(--net-glow);stroke:none;opacity:.42;animation:workflowOrbBreath 3.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center;}
+@keyframes workflowOrbBreath{from{opacity:.17;}to{opacity:.66;}}
+@media(max-width:750px){.ai-workflow{padding:.5rem .3rem;}.workflow-nodes{row-gap:20px;column-gap:12px;}.workflow-node-button{min-height:100px;}.workflow-node-copper .workflow-node-icon{width:76px;height:76px;}.workflow-node-copper .workflow-node-button{min-height:114px;}.workflow-node-icon{width:35px;height:35px;}.workflow-node-icon>svg,.workflow-node-icon>img.workflow-svg-icon{width:25px;height:25px;}}
+@media(prefers-reduced-motion:reduce){.workflow-travel-orb{display:none;animation:none;}}
