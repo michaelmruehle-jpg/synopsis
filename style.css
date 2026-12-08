@@ -1453,3 +1453,31 @@ html[data-theme="light"] .career-video-side::after{background:#ffffff55;}
 .contact-scene{padding:clamp(2rem,5vw,4rem) 0;align-items:center;}
 html[data-theme="light"] .credentials-divider{color:#b78461;filter:none;}
 @media(max-width:750px){.career-video-side-0{width:100%;}.career-video-side video{object-position:center;}.contact-scene{padding:1.75rem 0;}}
+
+/* Decorative botanical key visuals share the original organic text backdrop. */
+#fokus .organic-blob:has(.keyvisual-blob-layout),#kontakt:has(.keyvisual-blob-layout){width:min(100%,1020px);box-sizing:border-box;padding:clamp(2.5rem,5vw,4.2rem) clamp(2rem,4vw,4rem);}
+.keyvisual-blob-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);align-items:center;gap:clamp(1rem,3vw,2.7rem);}
+.blob-keyvisual{display:block;width:100%;max-height:300px;object-fit:contain;filter:drop-shadow(0 10px 24px #0004);}
+.keyvisual-blob-copy{min-width:0;}
+.keyvisual-blob-copy .blob-bullets{overflow-wrap:anywhere;}
+/* Flagship project above the regular communications design gallery. */
+.haarfrei-feature{display:block;position:relative;isolation:isolate;width:min(100%,880px);margin:1rem auto 3rem;padding:clamp(1rem,3vw,2.5rem);border:0;background:none;color:var(--text-main);font:inherit;cursor:pointer;}
+.haarfrei-feature::before{content:"";position:absolute;inset:0;z-index:-1;border:1px solid #b7846166;background:radial-gradient(ellipse at center,#a36b3820,transparent 72%);border-radius:29% 24% 26% 20% / 23% 29% 24% 27%;animation:visualMorph 16s ease-in-out infinite alternate;}
+.haarfrei-composition{position:relative;display:grid;place-items:center;min-height:180px;padding:3% 12%;}
+.haarfrei-main{display:block;width:100%;max-height:480px;object-fit:contain;transition:scale .45s ease;filter:drop-shadow(0 12px 24px #0004);}
+.haarfrei-feature:hover .haarfrei-main{scale:1.025;}
+.haarfrei-icon{position:absolute;width:clamp(55px,17%,130px);height:auto;max-height:135px;object-fit:contain;filter:drop-shadow(0 6px 12px #0005);animation:gentleFloat 12s ease-in-out infinite alternate;pointer-events:none;}
+.haarfrei-icon-a{left:1%;top:5%;}.haarfrei-icon-b{right:1%;bottom:6%;animation-delay:-4s;}.haarfrei-icon-c{right:2%;top:4%;animation-delay:-7s;}.haarfrei-icon-d{left:2%;bottom:4%;animation-delay:-9s;}
+.haarfrei-caption{display:grid;gap:.35rem;text-align:center;padding:1rem 0 .4rem;}
+.haarfrei-caption strong{font-size:clamp(1.25rem,2.5vw,1.85rem);font-weight:450;}
+.haarfrei-caption small,.haarfrei-caption>span{font-size:.85rem;color:var(--text-muted);}
+.haarfrei-caption>span{color:var(--copper-light);}
+.haarfrei-dialog{width:min(94vw,1100px);}
+.haarfrei-popup-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,2.5rem);padding:.5rem;}
+.haarfrei-popup-layout>img{max-height:75dvh;width:100%;object-fit:contain;margin:0;}
+.haarfrei-popup-copy h3{font-size:clamp(1.3rem,2.5vw,1.9rem);line-height:1.25;margin:.6rem 0 1rem;}
+.haarfrei-popup-copy p{text-align:left;line-height:1.6;margin:.7rem 0;}
+.haarfrei-links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem;}
+.haarfrei-links a{border:1px solid currentColor;border-radius:999px;color:var(--copper-light);font-size:.85rem;padding:.45rem .8rem;text-decoration:none;}
+@media(max-width:750px){#fokus .organic-blob:has(.keyvisual-blob-layout),#kontakt:has(.keyvisual-blob-layout){padding:2.6rem 1.8rem;}.keyvisual-blob-layout{grid-template-columns:1fr;gap:.8rem;}.blob-keyvisual{width:min(65%,220px);max-height:180px;justify-self:center;}.haarfrei-popup-layout{grid-template-columns:1fr;gap:1rem;}.haarfrei-popup-layout>img{max-height:43dvh;}.haarfrei-icon{width:20%;max-height:90px;}.haarfrei-feature{margin-bottom:2rem;}}
+@media(prefers-reduced-motion:reduce){.haarfrei-icon,.haarfrei-feature::before{animation:none;}.haarfrei-main{transition:none;}}

@@ -249,6 +249,32 @@ const galleryGroups = [
 
  }
  galleryGroups.forEach(mount);
+ const designRoot=document.getElementById("designGallery");
+ if(designRoot){
+   const feature=document.createElement("button");feature.type="button";feature.className="haarfrei-feature";feature.setAttribute("aria-label","Haarfreiheit – Social Media und Homepages: Projekt öffnen");
+   const composition=document.createElement("span");composition.className="haarfrei-composition";
+   const assets=[
+     ["assets/design/Haarfreiheit_Kollage_social_media.png","Haarfreiheit – Social-Media- und Website-Collage","haarfrei-main"],
+     ["assets/Copper Instagram and TikTok Icons-1.png","","haarfrei-icon haarfrei-icon-a"],
+     ["assets/Brushed Copper Instagram and TikTok Icons-2.png","","haarfrei-icon haarfrei-icon-b"],
+     ["assets/Brushed Copper YouTube Play Button.png","","haarfrei-icon haarfrei-icon-c"],
+     ["assets/Glossy Copper WordPress Emblem.png","","haarfrei-icon haarfrei-icon-d"]
+   ];
+   for(const [src,alt,cls] of assets){const im=document.createElement("img");im.className=cls;im.src=encodeURI(src);im.alt=alt;im.loading="lazy";im.decoding="async";composition.append(im);}
+   const caption=document.createElement("span");caption.className="haarfrei-caption";caption.innerHTML="<strong>Haarfreiheit · Social Media und Homepages</strong><small>Digitales Marketing · Kampagnen · WordPress</small><span>Projekt entdecken ↗</span>";
+   feature.append(composition,caption);designRoot.prepend(feature);
+   const popup=document.createElement("dialog");popup.className="work-lightbox haarfrei-dialog";popup.setAttribute("aria-labelledby","haarfreiTitle");
+   const close=document.createElement("button");close.type="button";close.className="work-close";close.textContent="Schließen ×";
+   const layout=document.createElement("div");layout.className="haarfrei-popup-layout";
+   const visual=document.createElement("img");visual.alt=assets[0][1];visual.decoding="async";
+   const copy=document.createElement("div");copy.className="haarfrei-popup-copy";
+   copy.innerHTML='<div class="eyebrow">Digitales Marketing · Scherer GmbH</div><h3 id="haarfreiTitle">Haarfreiheit · Social Media und Homepages</h3><p>Für Haarfreiheit war ich an der visuellen Inszenierung und Umsetzung der Social-Media-Kommunikation auf Instagram, TikTok und YouTube beteiligt. Dazu gehörten Werbekampagnen, Aktionsmotive und informative Postings.</p><p>Parallel arbeitete ich an der Erstellung und Weiterentwicklung der WordPress-Homepage und optimierte Inhalte und Gestaltung für aktuelle Aktionen sowie neue Technologien im Bereich der dauerhaften Haarentfernung.</p>';
+   const links=document.createElement("div");links.className="haarfrei-links";
+   for(const [label,url] of [["Instagram – Haarfreiheit","https://www.instagram.com/haarfreiheit/"],["YouTube – Haarfreiheit","https://www.youtube.com/channel/UC9OZVPg5LYMXJp_wVP43aug"],["TikTok – Haarfreiheit","https://www.tiktok.com/@haarfreiheit"],["haarfreiheit.net","https://www.haarfreiheit.net/"]]){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label+" ↗";links.append(a);}
+   copy.append(links);layout.append(visual,copy);popup.append(close,layout);document.body.append(popup);
+   feature.addEventListener("click",()=>{visual.src=assets[0][0];popup.showModal();close.focus();});close.addEventListener("click",()=>popup.close());popup.addEventListener("click",e=>{if(e.target===popup)popup.close();});popup.addEventListener("close",()=>feature.focus());
+ }
+
  const artRoot=document.getElementById("artGallery");
  if(artRoot){
    const carlsen=document.createElement("button");carlsen.type="button";carlsen.className="carlsen-feature";carlsen.setAttribute("aria-label","Carlsen Comics – Projektübersicht öffnen");
