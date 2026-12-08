@@ -78,9 +78,9 @@ const galleryGroups = [
         "Wissenschaftsvermittlung für Laien"
       ],
       [
-        "Zellen morbus fabry.jpg",
+        "Morbus_keybild.png",
         "Morbus Fabry",
-        "Zellvisualisierung"
+        "Interaktives Homepage-Tool · Selbsthilfegruppe Morbus Fabry"
       ],
       [
         "Infografik_Lebenskreislauf_Babesiose.jpg",
@@ -183,6 +183,22 @@ const galleryGroups = [
  const large=document.createElement("img"),label=document.createElement("p");dialog.append(close,large,label);document.body.append(dialog);
  close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
  dialog.addEventListener("close",()=>large.removeAttribute("src"));
+ const fabryDialog=document.createElement("dialog");fabryDialog.className="work-lightbox fabry-dialog";fabryDialog.setAttribute("aria-labelledby","fabryTitle");
+ const fabryHeader=document.createElement("div");fabryHeader.className="fabry-header";
+ const fabryTitle=document.createElement("h3");fabryTitle.id="fabryTitle";fabryTitle.textContent="Morbus Fabry · Interaktive Zellvisualisierung";
+ const fabryClose=document.createElement("button");fabryClose.type="button";fabryClose.className="work-close";fabryClose.textContent="Schließen ×";fabryHeader.append(fabryTitle,fabryClose);
+ const intro=document.createElement("p");intro.className="fabry-intro";intro.textContent="Interaktives Homepage-Tool für die Selbsthilfegruppe Morbus Fabry in Kooperation mit Shire und Sanofi. Historische Arbeitsprobe zur Visualisierung zellulärer Prozesse.";
+ const hint=document.createElement("p");hint.className="fabry-intro";hint.textContent="Über die nummerierten Bereiche fahren, um Animationen zu erkunden. Die Originalansicht lässt sich scrollen; am besten mit Maus oder Trackpad.";
+ const viewport=document.createElement("div");viewport.className="fabry-viewport";viewport.tabIndex=0;viewport.setAttribute("aria-label","Interaktive Originalanwendung, scrollbarer Bereich");
+ const iframe=document.createElement("iframe");iframe.title="Morbus Fabry – interaktive Originalanwendung";iframe.allow="autoplay";iframe.setAttribute("loading","eager");viewport.append(iframe);
+ const direct=document.createElement("a");direct.href="assets/morbus/index.html";direct.target="_blank";direct.rel="noopener noreferrer";direct.textContent="Originalanwendung in neuem Tab öffnen";
+ fabryDialog.append(fabryHeader,intro,hint,viewport,direct);document.body.append(fabryDialog);
+ let fabryTrigger=null;
+ function openFabry(trigger){fabryTrigger=trigger;iframe.src="assets/morbus/index.html";fabryDialog.showModal();fabryClose.focus();}
+ fabryClose.addEventListener("click",()=>fabryDialog.close());
+ fabryDialog.addEventListener("click",e=>{if(e.target===fabryDialog)fabryDialog.close();});
+ fabryDialog.addEventListener("close",()=>{iframe.removeAttribute("src");fabryTrigger?.focus();});
+ iframe.addEventListener("load",()=>{try{const doc=iframe.contentDocument;if(!doc||!doc.getElementById("page"))return;doc.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();fabryDialog.close();}});const video=doc.querySelector("video");if(video){video.muted=true;video.playsInline=true;video.play().catch(()=>{});}}catch(e){}});
  function mount([id,cat,dir,files]){
   const root=document.getElementById(id);if(!root)return;
   const grid=document.createElement("div");grid.className="work-constellation";
@@ -190,11 +206,12 @@ const galleryGroups = [
   files.forEach(([file,title,description],i)=>{
     const path=encodeURI("assets/"+dir+"/"+file);
     const card=document.createElement("button");card.type="button";card.className="work-piece"+(file==="Buch-liquid_coveraward.png"?" award-piece":"");card.style.setProperty("--phase",(-i*2.7)+"s");
+    const isFabry=file==="Morbus_keybild.png";if(isFabry){card.classList.add("fabry-feature");card.setAttribute("aria-label","Morbus Fabry – interaktive Anwendung öffnen");}
     const frame=document.createElement("span");frame.className="work-frame";const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.alt=title;img.dataset.src=path;img.src=path;frame.append(img);
     if(/\.png$/i.test(file))img.addEventListener("load",()=>{try{const cv=document.createElement("canvas");cv.width=64;cv.height=64;const ctx=cv.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0,64,64);const pixels=ctx.getImageData(0,0,64,64).data;let transparent=0,edge=0;for(let j=0;j<4096;j++){if(j%64===0||j%64===63||j<64||j>=4032){edge++;if(pixels[j*4+3]<20)transparent++;}}if(transparent/edge>.88)card.classList.add("cutout");}catch(e){}},{once:true});
-    const caption=document.createElement("span");caption.className="work-caption";const strong=document.createElement("strong");strong.textContent=title;const sub=document.createElement("small");sub.textContent=description;caption.append(strong,sub);card.append(frame,caption);
+    const caption=document.createElement("span");caption.className="work-caption";const strong=document.createElement("strong");strong.textContent=title;const sub=document.createElement("small");sub.textContent=description;caption.append(strong,sub);if(isFabry){const partners=document.createElement("small");partners.textContent="In Kooperation mit Shire & Sanofi";const action=document.createElement("span");action.className="fabry-action";action.textContent="Interaktive Anwendung öffnen ↗";caption.append(partners,action);}card.append(frame,caption);
     grid.append(card);
-    card.addEventListener("click",()=>{large.src=path;large.alt=title;label.textContent=title+" · "+description;dialog.showModal();});
+    card.addEventListener("click",()=>{if(isFabry){openFabry(card);return;}large.src=path;large.alt=title;label.textContent=title+" · "+description;dialog.showModal();});
     card.addEventListener("pointerenter",()=>window.portfolioReflect?.(cat));card.addEventListener("focus",()=>window.portfolioReflect?.(cat));
   });
 
