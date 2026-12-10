@@ -130,6 +130,23 @@
   const parallel=makePath("freelance-flow","url(#freelanceFade)",".8");
   const educationFlow=makePath("education-flow","#cfa17c",".85");educationFlow.setAttribute("opacity",".62");
   const rows=[];let selected=null,locked=false,timer,ascending=true;
+  const compact=matchMedia("(max-width:750px), (hover:none)");
+  const dialog=document.createElement("dialog");dialog.className="career-detail-dialog";dialog.setAttribute("aria-label","Details zur beruflichen Station");document.body.append(dialog);
+  let returnFocus=null;
+  dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+  dialog.addEventListener("close",()=>{returnFocus?.focus({preventScroll:true});});
+  function openStation(e,row){
+    returnFocus=row.querySelector(".career-year");
+    const content=document.createElement("div");content.className="career-detail-content";
+    const close=document.createElement("button");close.type="button";close.className="career-detail-close";close.textContent="×";close.setAttribute("aria-label","Details schließen");close.addEventListener("click",()=>dialog.close());
+    const period=document.createElement("div");period.className="eyebrow";period.textContent=e.period;
+    const h=document.createElement("h2");h.textContent=e.role;
+    const org=document.createElement("p");org.className="career-detail-org";org.textContent=e.org||"";
+    content.append(close,period,h,org);
+    for(const value of [e.short,e.extra])if(value){const p=document.createElement("p");p.textContent=value;content.append(p);}
+    const logos=stationLogos(e);if(logos.length){const holder=document.createElement("div");holder.className="career-logo-holder"+(logos.length>1?" career-logo-multiple":"");for(const [file,name] of logos)holder.append(logoVisual(file,name,logos.length>1));content.append(holder);}
+    dialog.replaceChildren(content);if(!dialog.open)dialog.showModal();close.focus();
+  }
   const entry=data.experience.find(e=>/seit 2004/i.test(e.period));
   const uni=data.education.find(e=>/Biologie/i.test(e.role));
   const sgd=data.education.find(e=>/Werbegrafik/i.test(e.role));
@@ -142,10 +159,10 @@
    const marker=document.createElement("button");marker.type="button";marker.className="career-year";marker.textContent=e.period.replace("Seit 01/","Seit ").replace(" bis "," / ");marker.setAttribute("aria-label",e.period+" "+e.role);
    const meta=card.querySelector(".project-meta span:last-child");if(meta)meta.textContent=e.org;
    const kv=document.createElement("div");kv.className="career-keyvisual career-logo-holder";if(!stationLogos(e).length)kv.hidden=true;
-   row.append(card,marker,kv);rows.push(row);
-   row.addEventListener("pointerenter",e=>{if(e.pointerType!=="touch"){locked=false;activate(row);}});row.addEventListener("pointerleave",schedule);
-   row.addEventListener("focusin",()=>activate(row));row.addEventListener("focusout",schedule);
-   row.addEventListener("click",()=>{if(locked&&selected===row){locked=false;clear();}else{locked=true;activate(row);}});
+   card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label",e.role+" – Details");card.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&!card.dataset.reflectionBound){ev.preventDefault();card.click();}});row.append(card,marker,kv);rows.push(row);
+   row.addEventListener("pointerenter",e=>{if(!compact.matches&&e.pointerType!=="touch"){locked=false;activate(row);}});row.addEventListener("pointerleave",schedule);
+   row.addEventListener("focusin",()=>{if(!compact.matches)activate(row);});row.addEventListener("focusout",schedule);
+   row.addEventListener("click",()=>{if(compact.matches){openStation(e,row);return;}if(locked&&selected===row){locked=false;clear();}else{locked=true;activate(row);}});
   }
   const [school,civil]=data.earlyCareer;
   add(school,makeCard(school),"learning","early");
