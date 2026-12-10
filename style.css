@@ -1795,3 +1795,7 @@ body.pdf-mode .view-dock{display:none!important;}
  #atsView .ats-contact{font-size:9pt;}
  #atsView .ats-portfolio-footer{font-size:9pt;}
 }
+
+/* Reduce spacing around curved copper separators only. */
+.copper-ribbon.ribbon-alt{margin-block:clamp(1rem,2.5vw,2.25rem);}
+@media(max-width:750px){.copper-ribbon.ribbon-alt{margin-block:1.25rem;}}
