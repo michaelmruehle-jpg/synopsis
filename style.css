@@ -1914,3 +1914,22 @@ html[data-theme="light"] .science-origin{border-color:#559da166;background:#559d
 @media(max-width:750px){.workflow-person{grid-template-rows:75px auto}.workflow-action{min-height:90px}.workflow-action svg{width:28px;height:28px}}
 @media(prefers-reduced-motion:reduce){.workflow-action svg{animation:none}}
 .curved-link-arrow{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.3em;margin-left:.2em;color:inherit;flex:none}
+
+/* Theme-aware media actions with quiet photographic depth. */
+.workflow-action{position:relative;isolation:isolate;overflow:hidden}
+.workflow-external.workflow-action{background:linear-gradient(145deg,#69442e,#38251d);border-color:#c8986d88}
+html[data-theme="light"] .workflow-external.workflow-action{background:linear-gradient(145deg,#367d77,#24534f);border-color:#80b6af}
+.workflow-action::before{content:"";position:absolute;inset:0;z-index:-1;background-position:center;background-size:cover;opacity:.13;filter:sepia(.75) brightness(.65) blur(2px);animation:workflowMediaDepth 9s ease-in-out infinite alternate;pointer-events:none}
+.workflow-video-action::before{background-image:url("assets/voresta/Teamgross.png")}
+.workflow-external.workflow-action::before{background-image:url("assets/voresta/Begehung9.png")}
+html[data-theme="light"] .workflow-external.workflow-action::before{filter:grayscale(.7) brightness(.65) blur(2px)}
+.workflow-action svg{animation:workflowIconPulse 3.8s ease-in-out infinite;transform-origin:center}
+@keyframes workflowIconPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.09);opacity:1}}
+@keyframes workflowMediaDepth{0%{opacity:.08;filter:sepia(.75) brightness(.65) blur(3px)}100%{opacity:.23;filter:sepia(.75) brightness(.65) blur(.4px)}}
+.book-intro-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,24%);gap:clamp(16px,4vw,48px);align-items:center}
+.book-publisher{display:block;width:100%;max-width:210px;justify-self:center;transition:transform .25s}
+.book-publisher img{display:block;width:100%;height:auto;max-height:125px;object-fit:contain}
+.book-publisher:hover,.book-publisher:focus-visible{transform:scale(1.05)}
+@media(min-width:751px){.book-stage{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;gap:clamp(12px,2vw,24px)}.book-stage .book-piece{width:100%;min-width:0;max-width:none}.book-stage .book-award .book-object{width:112%;margin-left:-6%;aspect-ratio:.74}}
+@media(max-width:750px){.book-intro-layout{grid-template-columns:minmax(0,1fr) minmax(65px,25%);gap:12px}.workflow-action::before{animation:none;filter:none;opacity:.12}}
+@media(prefers-reduced-motion:reduce){.workflow-action svg,.workflow-action::before{animation:none}}
