@@ -31,7 +31,11 @@
         "Welche Erfahrung hat Michael mit Berufliches Kurzprofil?",
         "Was kannst du über Berufliches Kurzprofil erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "fokus",
+        "label": "Zum Profil"
+      }
     },
     {
       "id": "laufbahn",
@@ -60,7 +64,11 @@
         "Welche Erfahrung hat Michael mit Berufliche Stationen?",
         "Was kannst du über Berufliche Stationen erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "stationen",
+        "label": "Zum Werdegang"
+      }
     },
     {
       "id": "vorest",
@@ -88,7 +96,11 @@
         "Welche Erfahrung hat Michael mit VOREST AG?",
         "Was kannst du über VOREST AG erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "stationen",
+        "label": "Zum Werdegang"
+      }
     },
     {
       "id": "scherer",
@@ -116,7 +128,11 @@
         "Welche Erfahrung hat Michael mit Scherer und MedX?",
         "Was kannst du über Scherer und MedX erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "stationen",
+        "label": "Zum Werdegang"
+      }
     },
     {
       "id": "convergo",
@@ -144,7 +160,11 @@
         "Welche Erfahrung hat Michael mit convergo?",
         "Was kannst du über convergo erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "stationen",
+        "label": "Zum Werdegang"
+      }
     },
     {
       "id": "volontariat",
@@ -173,7 +193,11 @@
         "Welche Erfahrung hat Michael mit PR-Volontariat?",
         "Was kannst du über PR-Volontariat erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "stationen",
+        "label": "Zum Werdegang"
+      }
     },
     {
       "id": "freelance",
@@ -202,7 +226,11 @@
         "Welche Erfahrung hat Michael mit Freiberufliche Tätigkeit?",
         "Was kannst du über Freiberufliche Tätigkeit erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "stationen",
+        "label": "Zum Werdegang"
+      }
     },
     {
       "id": "biologie",
@@ -233,7 +261,11 @@
         "Welche Erfahrung hat Michael mit Diplom Biologie?",
         "Was kannst du über Diplom Biologie erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "nachweise",
+        "label": "Zu Abschlüssen und Nachweisen"
+      }
     },
     {
       "id": "promotion",
@@ -260,7 +292,11 @@
         "Welche Erfahrung hat Michael mit Wissenschaftliche Tätigkeit am KIT?",
         "Was kannst du über Wissenschaftliche Tätigkeit am KIT erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "stationen",
+        "label": "Zum Werdegang"
+      }
     },
     {
       "id": "sgd",
@@ -287,7 +323,11 @@
         "Welche Erfahrung hat Michael mit Werbegrafik und Design?",
         "Was kannst du über Werbegrafik und Design erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "nachweise",
+        "label": "Zu Abschlüssen und Nachweisen"
+      }
     },
     {
       "id": "schule",
@@ -309,7 +349,11 @@
         "Welche Erfahrung hat Michael mit Schule und Zivildienst?",
         "Was kannst du über Schule und Zivildienst erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "stationen",
+        "label": "Zum Werdegang"
+      }
     },
     {
       "id": "elearning",
@@ -339,7 +383,11 @@
         "Welche Erfahrung hat Michael mit E-Learning?",
         "Was kannst du über E-Learning erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "kompetenzen",
+        "label": "Zu den Kompetenzen"
+      }
     },
     {
       "id": "szenarien",
@@ -369,7 +417,11 @@
         "Welche Erfahrung hat Michael mit Szenariobasiertes Lernen?",
         "Was kannst du über Szenariobasiertes Lernen erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "kompetenzen",
+        "label": "Zu den Kompetenzen"
+      }
     },
     {
       "id": "iso",
@@ -399,7 +451,11 @@
         "Welche Erfahrung hat Michael mit ISO-Normen vermitteln?",
         "Was kannst du über ISO-Normen vermitteln erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "kompetenzen",
+        "label": "Zu den Kompetenzen"
+      }
     },
     {
       "id": "schulung",
@@ -429,7 +485,11 @@
         "Welche Erfahrung hat Michael mit Schulung und Weiterbildung?",
         "Was kannst du über Schulung und Weiterbildung erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "kompetenzen",
+        "label": "Zu den Kompetenzen"
+      }
     },
     {
       "id": "ki",
@@ -460,7 +520,11 @@
         "Welche Erfahrung hat Michael mit Generative KI und Infrastruktur?",
         "Was kannst du über Generative KI und Infrastruktur erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "ki-medienproduktion",
+        "label": "Zu KI und Medienproduktion"
+      }
     },
     {
       "id": "vibecoding",
@@ -491,7 +555,11 @@
         "Welche Erfahrung hat Michael mit KI-assistierte Entwicklung?",
         "Was kannst du über KI-assistierte Entwicklung erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "ki-medienproduktion",
+        "label": "Zu KI und Medienproduktion"
+      }
     },
     {
       "id": "avatare",
@@ -520,7 +588,11 @@
         "Welche Erfahrung hat Michael mit Avatare und Charakterkonsistenz?",
         "Was kannst du über Avatare und Charakterkonsistenz erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "ki-medienproduktion",
+        "label": "Zu KI und Medienproduktion"
+      }
     },
     {
       "id": "design",
@@ -550,7 +622,11 @@
         "Welche Erfahrung hat Michael mit Kommunikationsdesign?",
         "Was kannst du über Kommunikationsdesign erzählen?"
       ],
-      "review": "historische Angabe – Aktualität prüfen"
+      "review": "historische Angabe – Aktualität prüfen",
+      "navigation": {
+        "id": "designarbeiten",
+        "label": "Zu den Designarbeiten"
+      }
     },
     {
       "id": "branding",
@@ -581,7 +657,11 @@
         "Welche Erfahrung hat Michael mit Corporate Design und Branding?",
         "Was kannst du über Corporate Design und Branding erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "designarbeiten",
+        "label": "Zu den Designarbeiten"
+      }
     },
     {
       "id": "marketing",
@@ -611,7 +691,11 @@
         "Welche Erfahrung hat Michael mit Visuelles Marketing?",
         "Was kannst du über Visuelles Marketing erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "designarbeiten",
+        "label": "Zu den Designarbeiten"
+      }
     },
     {
       "id": "social",
@@ -642,7 +726,11 @@
         "Welche Erfahrung hat Michael mit Social Media?",
         "Was kannst du über Social Media erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "designarbeiten",
+        "label": "Zu den Designarbeiten"
+      }
     },
     {
       "id": "web",
@@ -673,7 +761,11 @@
         "Welche Erfahrung hat Michael mit WordPress und Webdesign?",
         "Was kannst du über WordPress und Webdesign erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "kompetenzen",
+        "label": "Zu den Kompetenzen"
+      }
     },
     {
       "id": "ux",
@@ -701,7 +793,11 @@
         "Welche Erfahrung hat Michael mit Interface und UX?",
         "Was kannst du über Interface und UX erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "kompetenzen",
+        "label": "Zu den Kompetenzen"
+      }
     },
     {
       "id": "motion",
@@ -732,7 +828,11 @@
         "Welche Erfahrung hat Michael mit Video und Motion Design?",
         "Was kannst du über Video und Motion Design erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "videoReferences",
+        "label": "Zu den Filmreferenzen"
+      }
     },
     {
       "id": "cgi",
@@ -762,7 +862,11 @@
         "Welche Erfahrung hat Michael mit 3D und CGI?",
         "Was kannst du über 3D und CGI erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "videoReferences",
+        "label": "Zu den Filmreferenzen"
+      }
     },
     {
       "id": "illustration",
@@ -792,7 +896,11 @@
         "Welche Erfahrung hat Michael mit Illustration und Charakterdesign?",
         "Was kannst du über Illustration und Charakterdesign erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "illustration",
+        "label": "Zu Illustration und Kunst"
+      }
     },
     {
       "id": "science",
@@ -822,7 +930,11 @@
         "Welche Erfahrung hat Michael mit Wissenschaftskommunikation?",
         "Was kannst du über Wissenschaftskommunikation erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "wissenschaft",
+        "label": "Zur Wissenschaftskommunikation"
+      }
     },
     {
       "id": "print",
@@ -855,7 +967,11 @@
         "Welche Erfahrung hat Michael mit Print und Druckproduktion?",
         "Was kannst du über Print und Druckproduktion erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "designarbeiten",
+        "label": "Zu den Designarbeiten"
+      }
     },
     {
       "id": "editorial",
@@ -886,7 +1002,11 @@
         "Welche Erfahrung hat Michael mit Editorial und Buchcover?",
         "Was kannst du über Editorial und Buchcover erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "designarbeiten",
+        "label": "Zu den Designarbeiten"
+      }
     },
     {
       "id": "adobe",
@@ -914,7 +1034,11 @@
         "Welche Erfahrung hat Michael mit Adobe Creative Cloud?",
         "Was kannst du über Adobe Creative Cloud erzählen?"
       ],
-      "review": "historische Angabe – Aktualität prüfen"
+      "review": "historische Angabe – Aktualität prüfen",
+      "navigation": {
+        "id": "kompetenzen",
+        "label": "Zu den Kompetenzen"
+      }
     },
     {
       "id": "videosoftware",
@@ -944,7 +1068,11 @@
         "Welche Erfahrung hat Michael mit Video- und Animationssoftware?",
         "Was kannst du über Video- und Animationssoftware erzählen?"
       ],
-      "review": "historische Angabe – Aktualität prüfen"
+      "review": "historische Angabe – Aktualität prüfen",
+      "navigation": {
+        "id": "kompetenzen",
+        "label": "Zu den Kompetenzen"
+      }
     },
     {
       "id": "projekt",
@@ -974,7 +1102,11 @@
         "Welche Erfahrung hat Michael mit Projektmanagement?",
         "Was kannst du über Projektmanagement erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "kompetenzen",
+        "label": "Zu den Kompetenzen"
+      }
     },
     {
       "id": "arbeitsweise",
@@ -1000,7 +1132,11 @@
         "Welche Erfahrung hat Michael mit Struktur und Qualität?",
         "Was kannst du über Struktur und Qualität erzählen?"
       ],
-      "review": "historische Angabe – Aktualität prüfen"
+      "review": "historische Angabe – Aktualität prüfen",
+      "navigation": {
+        "id": "kompetenzen",
+        "label": "Zu den Kompetenzen"
+      }
     },
     {
       "id": "referenzen",
@@ -1030,7 +1166,11 @@
         "Welche Erfahrung hat Michael mit Kunden und Auftraggeber?",
         "Was kannst du über Kunden und Auftraggeber erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "projekte",
+        "label": "Zu Arbeitsproben und Projekten"
+      }
     },
     {
       "id": "marken",
@@ -1063,7 +1203,11 @@
         "Welche Erfahrung hat Michael mit Marken und Webportale?",
         "Was kannst du über Marken und Webportale erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "designarbeiten",
+        "label": "Zu den Designarbeiten"
+      }
     },
     {
       "id": "filmreferenzen",
@@ -1094,7 +1238,11 @@
         "Welche Erfahrung hat Michael mit Medizinische und technische Filme?",
         "Was kannst du über Medizinische und technische Filme erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "videoReferences",
+        "label": "Zu den Filmreferenzen"
+      }
     },
     {
       "id": "preis",
@@ -1124,7 +1272,11 @@
         "Welche Erfahrung hat Michael mit Bloody Cover 2023?",
         "Was kannst du über Bloody Cover 2023 erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "nachweise",
+        "label": "Zu Abschlüssen und Nachweisen"
+      }
     },
     {
       "id": "forschungsgrafik",
@@ -1152,7 +1304,11 @@
         "Welche Erfahrung hat Michael mit EU-Forschungsprojekte?",
         "Was kannst du über EU-Forschungsprojekte erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "wissenschaft",
+        "label": "Zur Wissenschaftskommunikation"
+      }
     },
     {
       "id": "portfolio",
@@ -1181,7 +1337,11 @@
         "Welche Erfahrung hat Michael mit Portfolio und Freigaben?",
         "Was kannst du über Portfolio und Freigaben erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "projekte",
+        "label": "Zu Arbeitsproben und Projekten"
+      }
     },
     {
       "id": "streetart",
@@ -1211,7 +1371,11 @@
         "Welche Erfahrung hat Michael mit Street-Art und freie Kunst?",
         "Was kannst du über Street-Art und freie Kunst erzählen?"
       ],
-      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+      "review": "Stand 2026-12-10; bei Änderungen pflegen",
+      "navigation": {
+        "id": "illustration",
+        "label": "Zu Illustration und Kunst"
+      }
     },
     {
       "id": "region",
@@ -1326,7 +1490,11 @@
       "example_questions": [
         "berufliche Mobilität"
       ],
-      "review": "Bei Änderungen pflegen; Alter aus Geburtsmonat und Jahr berechnen"
+      "review": "Bei Änderungen pflegen; Alter aus Geburtsmonat und Jahr berechnen",
+      "navigation": {
+        "id": "kontakt",
+        "label": "Zum Kontakt"
+      }
     }
   ]
 }
