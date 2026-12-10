@@ -1933,3 +1933,12 @@ html[data-theme="light"] .workflow-external.workflow-action::before{filter:grays
 @media(min-width:751px){.book-stage{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;gap:clamp(12px,2vw,24px)}.book-stage .book-piece{width:100%;min-width:0;max-width:none}.book-stage .book-award .book-object{width:112%;margin-left:-6%;aspect-ratio:.74}}
 @media(max-width:750px){.book-intro-layout{grid-template-columns:minmax(0,1fr) minmax(65px,25%);gap:12px}.workflow-action::before{animation:none;filter:none;opacity:.12}}
 @media(prefers-reduced-motion:reduce){.workflow-action svg,.workflow-action::before{animation:none}}
+
+/* Publisher badge and oversized award collage without changing book grid. */
+.book-publisher{position:relative;isolation:isolate;padding:clamp(8px,1.5vw,18px);box-sizing:border-box}
+.book-publisher::before{content:"";position:absolute;inset:0;z-index:-1;border:1px solid #b98a666e;background:#b98a660d;border-radius:43% 35% 40% 32% / 38% 46% 35% 42%;animation:publisherContour 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes publisherContour{to{border-radius:35% 44% 32% 43% / 46% 34% 45% 36%}}
+html[data-theme="light"] .book-publisher::before{border-color:#559da166;background:#559da10b}
+@media(min-width:751px){.book-stage .book-award{position:relative;z-index:2;overflow:visible}.book-stage .book-award .book-object{width:100%;margin-left:0;aspect-ratio:.65;overflow:visible}.book-stage .book-award .book-object img{transform:scale(1.85);transform-origin:50% 62%;position:relative;pointer-events:none}.book-stage .book-award .book-caption{position:relative;z-index:3}.book-stage .book-award:hover .book-object,.book-stage .book-award:focus-visible .book-object{transform:rotate(0) scale(1.04)}}
+@media(max-width:750px){.book-stage .book-award .book-object img{transform:scale(1.18);transform-origin:center}}
+@media(prefers-reduced-motion:reduce){.book-publisher::before{animation:none}}
