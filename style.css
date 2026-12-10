@@ -1903,3 +1903,14 @@ html[data-theme="light"] .science-origin{border-color:#559da166;background:#559d
 .hero-layout #mediaBlobWrap .portrait-view{opacity:1!important;animation:none;transform:none;object-position:center 15%}
 .hero-layout .profile-signature{grid-area:signature;width:min(85%,160px);justify-self:end;margin-top:.15rem}
 }
+
+/* Larger scenario cast and central brand; distinct playable actions. */
+@media(min-width:751px){.workflow-person{grid-template-rows:clamp(100px,12vw,165px) auto}.workflow-person img{width:125%;max-width:none;justify-self:center}.workflow-people{gap:0;margin-top:3px}.workflow-brewery{grid-column:2/4;grid-row:2;align-self:center;justify-self:center;width:75%;z-index:2}.workflow-brewery-logo{width:min(100%,260px);max-height:190px}}
+.workflow-action{min-height:105px;border:1px solid #c8986d88;border-radius:26px 19px 28px 22px;background:linear-gradient(145deg,#70452d,#36231c);color:#fff3e7;gap:7px;box-shadow:0 6px 22px #0003;transition:transform .25s,box-shadow .25s}
+.workflow-action:hover,.workflow-action:focus-visible{transform:translateY(-3px);box-shadow:0 8px 26px #bc865344;color:white}
+.workflow-action svg{width:36px;height:36px;stroke:#fff;opacity:1;color:#fff;animation:workflowPlayFloat 3s ease-in-out infinite}
+.workflow-external.workflow-action{background:linear-gradient(145deg,#305e53,#193c35);border-color:#8eb7a188}
+@keyframes workflowPlayFloat{50%{transform:translateY(-4px) rotate(-3deg)}}
+@media(max-width:750px){.workflow-person{grid-template-rows:75px auto}.workflow-action{min-height:90px}.workflow-action svg{width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){.workflow-action svg{animation:none}}
+.curved-link-arrow{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.3em;margin-left:.2em;color:inherit;flex:none}
