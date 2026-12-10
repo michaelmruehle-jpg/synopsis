@@ -1948,3 +1948,11 @@ html[data-theme="light"] .book-publisher::before{border-color:#559da166;backgrou
 .video-grid>.video-reference:nth-child(-n+2){--thread-back:27.17cqw}
 .video-grid>.video-reference:nth-child(-n+2) .work-frame{aspect-ratio:1.84}
 .video-grid>.video-reference:nth-child(-n+2) .work-frame>img{object-fit:cover;object-position:center}
+
+/* Crop the publisher artwork itself, rather than framing a rectangle. */
+.book-publisher{padding:0;overflow:hidden;border:1px solid #b98a6680;border-radius:28% 25% 27% 24% / 48% 46% 49% 45%;animation:publisherContourSoft 9s ease-in-out infinite alternate}
+.book-publisher::before{display:none}
+.book-publisher img{width:100%;height:auto;max-height:none;object-fit:contain}
+@keyframes publisherContourSoft{to{border-radius:24% 29% 23% 28% / 45% 49% 46% 48%}}
+html[data-theme="light"] .book-publisher{border-color:#559da180}
+@media(prefers-reduced-motion:reduce){.book-publisher{animation:none}}
