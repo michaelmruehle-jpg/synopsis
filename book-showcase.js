@@ -5,7 +5,7 @@
   [
     "Liquid",
     "Herbert Genzmer",
-    "assets/design/Buch-liquid_coveraward.png",
+    "assets/design/Liquid-Thriller-Award-Still-Life.png",
     true,
     "Thriller",
     "Liquid"
