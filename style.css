@@ -1801,3 +1801,25 @@ body.pdf-mode .view-dock{display:none!important;}
 @media(max-width:750px){.copper-ribbon.ribbon-alt{margin-block:1.25rem;}}
 
 .reference-list-arrow svg{width:1.15em;height:1.15em;display:block}
+
+/* Larger editorial key visuals, scoped to the five requested sections. */
+@media(min-width:751px){
+#fokus .keyvisual-blob-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+#fokus .skull-visual{width:115%}
+#fokus .skull-visual .blob-keyvisual{max-height:390px}
+#ki-medienproduktion .ai-project-layout{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+#ki-medienproduktion .ai-project-collage{width:112%;max-height:410px;justify-self:center}
+#wissenschaft .category-intro,#illustration .category-intro{grid-template-columns:minmax(0,1fr) clamp(220px,34%,390px)}
+#wissenschaft .category-collage,#illustration .category-collage{max-height:330px}
+#stationen .split-header.category-intro{grid-template-columns:minmax(0,1fr) clamp(260px,43%,480px)}
+#stationen .category-collage{max-height:420px}
+}
+@media(max-width:750px){
+#fokus .skull-visual{width:min(78%,270px)}
+#fokus .skull-visual .blob-keyvisual{max-height:240px}
+#ki-medienproduktion .ai-project-collage{width:min(90%,310px);max-height:260px}
+#wissenschaft .category-collage,#illustration .category-collage{width:min(72vw,260px);max-height:230px}
+#stationen .category-collage{width:min(83vw,320px);max-height:280px}
+.career-video-side video{transform:none;filter:brightness(.30) saturate(.65)}
+html[data-theme="light"] .career-video-side video{filter:brightness(.91) saturate(.53)}
+}
