@@ -281,8 +281,8 @@
         "Forschung",
         "akademische Lehre"
       ],
-      "answer": "Von 2011 bis 2012 war Michael Promotionsstudent am Botanischen Institut I des KIT. Er sammelte Erfahrungen in Forschung und akademischer Lehre und bereitete Lehrmaterialien und Bestimmungsübungen auf. Die Promotion wurde nicht abgeschlossen.",
-      "source": "pdf",
+      "answer": "Von 2011 bis 2012 war Michael Promotionsstudent am Botanischen Institut I des KIT. Er sammelte Erfahrungen in Forschung und akademischer Lehre und bereitete Lehrmaterialien und Bestimmungsübungen auf. Die Promotion wurde nicht abgeschlossen. Während Diplomarbeit und begonnener Promotion untersuchte er Blattstrukturen und Resistenzmechanismen von Weinreben mittels Mikroskopie, fotografischer Dokumentation und 3D-Modellierung. Er visualisierte eigene und fremde Forschungsergebnisse für Publikationen und Poster, auch später über Werkverträge. Zur botanischen Lehre trug er als studentische Hilfskraft bei Bestimmungsübungen sowie mit didaktischen Zeichnungen pflanzlicher Zellstrukturen für Professor Seyfried bei.",
+      "source": "pdf+Selbstauskunft",
       "related": [
         "biologie",
         "science",
@@ -294,8 +294,8 @@
       ],
       "review": "Stand 2026-12-10; bei Änderungen pflegen",
       "navigation": {
-        "id": "stationen",
-        "label": "Zum Werdegang"
+        "id": "wissenschaft",
+        "label": "Von der Forschung zur Gestaltung"
       }
     },
     {
@@ -916,8 +916,8 @@
         "Pharma",
         "Life Sciences"
       ],
-      "answer": "Michael verbindet seine biologische Ausbildung mit visueller Kommunikation. Er bereitet medizinische, biologische und technische Inhalte als Infografiken, Illustrationen und Erklärmedien verständlich auf.",
-      "source": "pdf+anschreiben",
+      "answer": "Michael verbindet seine biologische Ausbildung mit visueller Kommunikation. Er bereitet medizinische, biologische und technische Inhalte als Infografiken, Illustrationen und Erklärmedien verständlich auf. Die Verbindung entstand bereits am Botanischen Institut I des KIT durch visuelle Resistenzforschung an Weinreben, Forschungsgrafiken und didaktische Visualisierungen für die botanische Lehre.",
+      "source": "pdf+anschreiben+Selbstauskunft",
       "related": [
         "convergo",
         "motion",
