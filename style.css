@@ -1956,3 +1956,15 @@ html[data-theme="light"] .book-publisher::before{border-color:#559da166;backgrou
 @keyframes publisherContourSoft{to{border-radius:24% 29% 23% 28% / 45% 49% 46% 48%}}
 html[data-theme="light"] .book-publisher{border-color:#559da180}
 @media(prefers-reduced-motion:reduce){.book-publisher{animation:none}}
+
+/* Inline scenario impressions, consistent fine-line icon proportions. */
+.workflow-mini-scenes{position:relative;isolation:isolate;width:100%;aspect-ratio:1.9;margin-top:8px;overflow:hidden;border:1px solid #c8986d70;border-radius:43% 36% 42% 34% / 46% 43% 47% 40%;background:var(--net-surface);animation:miniSceneContour 10s ease-in-out infinite alternate}
+.workflow-mini-scenes img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1);transition:opacity .8s ease,transform 3s ease-out}
+.workflow-mini-scenes img.mini-visible{opacity:1;transform:scale(1.035)}
+@keyframes miniSceneContour{to{border-radius:36% 44% 34% 43% / 40% 47% 42% 46%}}
+.workflow-node-icon>svg,.workflow-node-icon>img.workflow-svg-icon{width:30px;height:30px;opacity:.85}
+.workflow-node-icon>svg{stroke-width:1.15}
+.workflow-action .curved-link-arrow{width:24px;height:24px;animation:none;stroke-width:1.15}
+.workflow-external.workflow-action{min-height:72px}
+@media(max-width:750px){.workflow-node-icon>svg,.workflow-node-icon>img.workflow-svg-icon{width:25px;height:25px}.workflow-mini-scenes{animation:none}.workflow-mini-scenes img{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.workflow-mini-scenes{animation:none}.workflow-mini-scenes img{transition:none;transform:none!important}}
