@@ -1,5 +1,5 @@
 {
-  "version": "1.1",
+  "version": "1.2",
   "as_of": "2026-12-10",
   "language": "de",
   "subject": "Michael Rühle",
@@ -1495,6 +1495,98 @@
         "id": "kontakt",
         "label": "Zum Kontakt"
       }
+    },
+    {
+      "id": "alleinstellung",
+      "title": "Interdisziplinäres Profil",
+      "triggers": [
+        "alleinstellungsmerkmal",
+        "was unterscheidet",
+        "was macht michael besonders",
+        "besonderheit"
+      ],
+      "semantic": [
+        "Naturwissenschaft und Design",
+        "interdisziplinäres Profil"
+      ],
+      "answer": "Michael verbindet seine Ausbildung als Diplom-Biologe mit langjähriger Erfahrung im Kommunikationsdesign, visueller Didaktik und KI-gestützter Medienproduktion. Dadurch kann er komplexe fachliche Inhalte sowohl inhaltlich erschließen als auch visuell vermitteln.",
+      "navigation": {
+        "id": "fokus",
+        "label": "Zum Profil"
+      },
+      "category": "Berufliche Perspektive",
+      "source": "Vorhandenes Profil und bestätigte Angaben; keine neuen persönlichen Zusagen",
+      "related": [
+        "profil",
+        "mobilitaet"
+      ]
+    },
+    {
+      "id": "kontaktaufnahme",
+      "title": "Kontakt und berufliche Anfragen",
+      "triggers": [
+        "kontakt",
+        "kontaktieren",
+        "erreichen",
+        "bewerbungsgespräch",
+        "kennenlernen",
+        "zusammenarbeiten"
+      ],
+      "semantic": [
+        "Kontaktaufnahme",
+        "berufliche Anfrage"
+      ],
+      "answer": "Für konkrete berufliche Anfragen oder ein persönliches Kennenlernen nutzen Sie bitte den Kontaktbereich der Homepage. Konditionen und mögliche Zusammenarbeit lassen sich direkt mit Michael besprechen.",
+      "navigation": {
+        "id": "kontakt",
+        "label": "Zum Kontakt"
+      },
+      "category": "Berufliche Perspektive",
+      "source": "Vorhandenes Profil und bestätigte Angaben; keine neuen persönlichen Zusagen",
+      "related": [
+        "profil",
+        "mobilitaet"
+      ]
+    },
+    {
+      "id": "konditionen",
+      "title": "Verfügbarkeit und Rahmenbedingungen",
+      "triggers": [
+        "kündigungsfrist",
+        "gehaltsvorstellung",
+        "gehalt",
+        "verfügbarkeit",
+        "ab wann verfügbar",
+        "remote",
+        "homeoffice",
+        "hybridarbeit",
+        "arbeitsmodell",
+        "sprachkenntnisse",
+        "englisch",
+        "führungsverantwortung",
+        "teamleitung",
+        "branchenwechsel",
+        "wunschposition"
+      ],
+      "semantic": [
+        "Verfügbarkeit",
+        "Arbeitsmodell",
+        "Gehalt",
+        "Sprachkenntnisse",
+        "Führungsverantwortung",
+        "berufliche Wünsche"
+      ],
+      "answer": "Dazu liegen ChatPot keine ausreichend bestätigten aktuellen Angaben vor. Bitte klären Sie die konkreten Rahmenbedingungen direkt mit Michael.",
+      "navigation": {
+        "id": "kontakt",
+        "label": "Zum Kontakt"
+      },
+      "category": "Berufliche Perspektive",
+      "source": "Vorhandenes Profil und bestätigte Angaben; keine neuen persönlichen Zusagen",
+      "related": [
+        "profil",
+        "mobilitaet"
+      ]
     }
   ]
 }
