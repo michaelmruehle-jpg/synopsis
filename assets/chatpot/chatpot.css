@@ -63,3 +63,7 @@ html[data-theme=light] #cp-log,html[data-theme=light] #cp-input{scrollbar-color:
 @media(max-width:600px),(pointer:coarse){#cp-log:has(.cp-bot:last-child)+#cp-live::before{left:29px;width:32px;height:30px}}
 
 #cp-send svg,#cp-log .cp-jump svg{width:16px;height:16px;vertical-align:-3px;margin-left:3px;display:inline-block}
+
+/* Local frosted halo: extend beyond the open panel, without blocking the page. */
+#chatpot.cp-open::before{inset:-100px;backdrop-filter:blur(19px);-webkit-backdrop-filter:blur(19px);background:rgba(35,20,12,.10);mask-image:radial-gradient(ellipse closest-side,#000 65%,rgba(0,0,0,.85) 78%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse closest-side,#000 65%,rgba(0,0,0,.85) 78%,transparent 100%);border-radius:100px;pointer-events:none}
+@media(max-width:600px),(pointer:coarse){#chatpot.cp-open::before{inset:-55px;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}}
