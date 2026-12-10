@@ -1861,3 +1861,27 @@ html[data-theme="light"] .career-detail-org{color:#176e73}
 .science-origin-copy a{color:inherit;text-underline-offset:3px}
 @media(hover:hover) and (pointer:fine){.science-origin:not([open]):hover>.science-origin-copy{display:block}.science-origin:not([open]):hover::details-content{content-visibility:visible;height:auto;overflow:visible}}
 html[data-theme="light"] .science-origin{border-color:#559da166;background:#559da10b}
+
+/* Voresta: secondary media layer, never obscuring the process network. */
+.workflow-impressions{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.workflow-impressions img{position:absolute;width:72%;height:62%;left:14%;top:19%;object-fit:cover;border-radius:43% 57% 52% 48% / 49% 38% 62% 51%;mask-image:radial-gradient(ellipse,#000 22%,#000b 48%,transparent 73%);filter:brightness(.65) saturate(.75);opacity:0;transition:opacity 2.4s ease}
+.workflow-impressions img.impression-visible{opacity:.23}
+.workflow-brewery{grid-column:2;grid-row:3;align-self:center;justify-self:center;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;color:var(--text-muted);font-size:.68rem;text-decoration:none;position:relative}
+.workflow-brewery-logo{width:min(100%,150px);max-height:125px;object-fit:contain;filter:drop-shadow(0 3px 12px #0004);transition:transform .3s}
+.workflow-brewery:hover .workflow-brewery-logo{transform:scale(1.05)}
+.workflow-people{display:flex;justify-content:center;gap:3px;margin-top:8px;position:relative}
+.workflow-person{position:relative;display:grid;grid-template-rows:clamp(48px,7vw,85px) auto;grid-template-columns:1fr;flex:1;min-width:0;padding:0;border:0;background:none;color:var(--text-main);font:inherit;cursor:pointer;align-items:end}
+.workflow-person img{grid-row:1;grid-column:1;width:100%;height:100%;object-fit:contain;object-position:center bottom;transition:opacity .2s,transform .28s}
+.workflow-person .person-happy{opacity:0}
+.workflow-person>span:not(.person-info){grid-row:2;font-size:.62rem;line-height:1.15;text-align:center}
+.workflow-person:is(:hover,:focus-visible,.person-open) .person-neutral{opacity:0}
+.workflow-person:is(:hover,:focus-visible,.person-open) .person-happy{opacity:1;transform:scale(1.12)}
+.person-info{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:170px;max-width:70vw;padding:10px;border:1px solid #b7846188;border-radius:16px;background:var(--bg-obsidian);color:var(--text-main);font-size:.73rem;line-height:1.4;text-align:left;box-shadow:0 6px 24px #0005;z-index:20}
+.workflow-person:is(:hover,:focus-visible,.person-open) .person-info{display:block}
+.workflow-node:has(.workflow-person:is(:hover,:focus-visible,.person-open)){z-index:10}
+.workflow-external{text-decoration:none;box-sizing:border-box}
+.workflow-external:hover{border-style:solid;color:var(--text-main)}
+.workflow-media-dialog img{display:block;max-width:100%;max-height:65dvh;object-fit:contain;margin:0 auto 1rem}
+@media(max-width:750px),(hover:none){.workflow-impressions{display:none}.workflow-person{grid-template-rows:55px auto}.workflow-person .person-info{left:0;transform:none;width:145px}.workflow-person:last-child .person-info{left:auto;right:0}.workflow-person:not(.person-open):not(:focus-visible) .person-info{display:none}}
+@media(max-width:750px){.workflow-brewery{grid-column:1/-1;grid-row:auto;order:20;margin:6px auto}.workflow-brewery-logo{max-height:100px}}
+@media(prefers-reduced-motion:reduce){.workflow-impressions img,.workflow-person img,.workflow-brewery-logo{transition:none}}
