@@ -1885,3 +1885,21 @@ html[data-theme="light"] .science-origin{border-color:#559da166;background:#559d
 @media(max-width:750px),(hover:none){.workflow-impressions{display:none}.workflow-person{grid-template-rows:55px auto}.workflow-person .person-info{left:0;transform:none;width:145px}.workflow-person:last-child .person-info{left:auto;right:0}.workflow-person:not(.person-open):not(:focus-visible) .person-info{display:none}}
 @media(max-width:750px){.workflow-brewery{grid-column:1/-1;grid-row:auto;order:20;margin:6px auto}.workflow-brewery-logo{max-height:100px}}
 @media(prefers-reduced-motion:reduce){.workflow-impressions img,.workflow-person img,.workflow-brewery-logo{transition:none}}
+
+/* Mobile editorial hero: full-width headline, portrait beside copy. */
+@media(max-width:750px){
+.hero-layout{display:block;margin-bottom:2.5rem}
+.hero-layout>.organic-blob{width:100%;max-width:none;padding:1.6rem .65rem}
+.hero-layout>.organic-blob>.blob-content{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);grid-template-areas:"eyebrow eyebrow" "headline headline" "portrait lead" "portrait tags" "portrait signature";column-gap:clamp(10px,3vw,22px);row-gap:.65rem;align-items:start}
+.hero-layout .eyebrow{grid-area:eyebrow;margin-bottom:0}
+#heroHeadline{grid-area:headline;margin-bottom:.35rem}
+#heroLead{grid-area:lead;font-size:clamp(.84rem,2.9vw,1rem);line-height:1.5;margin:0}
+#heroTags{grid-area:tags;display:flex;flex-direction:column;gap:.45rem;margin:0}
+#heroTags li{font-size:clamp(.72rem,2.55vw,.88rem);line-height:1.3}
+#heroTags .hero-skill-link{gap:.35rem}
+.hero-layout .portrait-signature-group:empty{display:none}
+.hero-layout #mediaBlobWrap{grid-area:portrait;width:100%;max-width:220px;aspect-ratio:3/5;align-self:start;margin-top:.3rem;cursor:default;transform:none!important;pointer-events:none}
+.hero-layout #mediaBlobWrap .portrait-left{opacity:0!important}
+.hero-layout #mediaBlobWrap .portrait-view{opacity:1!important;animation:none;transform:none;object-position:center 15%}
+.hero-layout .profile-signature{grid-area:signature;width:min(85%,160px);justify-self:end;margin-top:.15rem}
+}
