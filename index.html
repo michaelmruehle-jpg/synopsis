@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("synopsis-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
-  <link rel="stylesheet" href="style.css?v=workflow-refine-2" />
+  <link rel="stylesheet" href="style.css?v=media-books-1" />
   <link rel="stylesheet" href="assets/chatpot/chatpot.css?v=11" />
 </head>
 <body>
@@ -144,10 +144,9 @@
       <h2>Kommunikationsdesign</h2>
       <p class="lead">Key Visuals, Buchcover, Fachjournale, Broschüren und digitale Gestaltung.</p>
       <div id="designGallery"></div>
-      <div class="book-showcase" id="bookShowcase">
-        <div class="eyebrow">Editorial · SOLIBRO Verlag</div>
+      <div class="book-showcase" id="bookShowcase"><div class="book-intro-layout"><div><div class="eyebrow">Editorial · SOLIBRO Verlag</div>
         <h3>Buchcover und Buchgestaltung</h3>
-        <p class="lead">Seit vielen Jahren gestalte ich Buchcover für unterschiedliche Genres. Mich interessiert die Verbindung von Typografie, Bildidee und inhaltlicher Zuspitzung. Für das Cover des Thrillers „liquid“ erhielt ich 2023 den Bloody Cover Award.</p>
+        <p class="lead">Seit vielen Jahren gestalte ich Buchcover für unterschiedliche Genres. Mich interessiert die Verbindung von Typografie, Bildidee und inhaltlicher Zuspitzung. Für das Cover des Thrillers „liquid“ erhielt ich 2023 den Bloody Cover Award.</p></div><a class="book-publisher" href="https://www.solibro.de/" target="_blank" rel="noopener noreferrer" aria-label="SOLIBRO Verlag – Website öffnen"><img src="assets/ref/SOLIBRO_Logo.png" alt="SOLIBRO Verlag" loading="lazy" decoding="async"></a></div>
       </div>
     </section>
     <!-- VOLLFLÄCHIGES HORIZONTALES KUPFERBAND 2 -->
@@ -242,14 +241,14 @@
   <script src="master.js?v=chatpot-icons-1"></script>
   <script src="portfolio-gallery.js?v=urokosmos-1"></script>
   <script src="focus-design.js?v=career-compact-1"></script>
-  <script src="book-showcase.js?v=solibro-titles-1"></script>
+  <script src="book-showcase.js?v=media-books-1"></script>
   <script src="video-references.js?v=portfolio-refinement-4"></script>
 <script>(()=>{const b=document.getElementById("themeToggle"),root=document.documentElement;function sync(){const light=root.dataset.theme==="light";b.setAttribute("aria-pressed",String(light));b.setAttribute("aria-label",light?"Dunklen Modus einschalten":"Hellen Modus einschalten");b.querySelector("span").textContent=light?"Dunkel":"Hell";}b.addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="light"?"dark":"light";try{localStorage.setItem("synopsis-theme",root.dataset.theme)}catch(e){}sync()});sync()})();</script>
 <script src="dialog-fit.js?v=1"></script>
 <script src="career-video.js?v=career-wave-4"></script>
 <script src="popup-image-edges.js?v=1"></script>
 <script>(()=>{const bar=document.querySelector("header.topbar");let queued=false;function sync(){queued=false;const y=window.scrollY;bar.classList.toggle("nav-compact",y>90||(bar.classList.contains("nav-compact")&&y>35));}window.addEventListener("scroll",()=>{if(!queued){queued=true;requestAnimationFrame(sync);}},{passive:true});sync();})();</script>
-<script src="ai-workflow.js?v=workflow-refine-2"></script>
+<script src="ai-workflow.js?v=media-books-1"></script>
 <script src="skull-particles.js?v=1"></script>
 <script src="soft-motion.js?v=1"></script>
 <script src="assets/chatpot/chatpot.js?v=8" defer></script>
