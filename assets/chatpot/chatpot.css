@@ -48,3 +48,9 @@ html[data-theme=light] #cp-log,html[data-theme=light] #cp-input{scrollbar-color:
 @media (min-width: 601px) and (pointer: fine){#chatpot{left:clamp(28px,2.4vw,46px);bottom:max(32px,env(safe-area-inset-bottom))}#cp-panel{width:min(420px,calc(100vw - 64px));max-height:min(640px,calc(100dvh - 64px))}}
 
 #cp-log .cp-jump{display:table;margin-top:12px;padding:5px 11px;border:1px solid #663a25;border-radius:999px;background:#28170f;color:#ffe0c5;font-size:12px;text-decoration:none;white-space:normal}#cp-log .cp-jump:hover,#cp-log .cp-jump:focus-visible{background:#51301e;color:#fff;outline:1px solid #fff0d9;outline-offset:2px}
+
+/* Crop ribbon edges and point the latest answer toward the mascot. */
+#cp-panel header{background-size:175% 190%}
+#chatpot[data-ai=online] #cp-send{background-size:180% 195%}
+#cp-log .cp-bot:last-child{position:relative;margin-bottom:12px}
+#cp-log .cp-bot:last-child::after{content:"";position:absolute;left:15px;bottom:-12px;width:24px;height:15px;background:#edbd9b;clip-path:polygon(0 0,100% 0,25% 100%);pointer-events:none}
