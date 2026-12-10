@@ -43,3 +43,6 @@ html[data-theme=light] #cp-log,html[data-theme=light] #cp-input{scrollbar-color:
 #chatpot[data-ai=offline] #cp-send{background:#080808;color:#fff;border-color:#777}
 #chatpot[data-ai=offline] #cp-info-wrap{opacity:.65}
 #chatpot #cp-send:hover{filter:brightness(1.12)}
+
+/* Desktop inset: give the floating assistant more breathing room. */
+@media (min-width: 601px) and (pointer: fine){#chatpot{left:clamp(28px,2.4vw,46px);bottom:max(32px,env(safe-area-inset-bottom))}#cp-panel{width:min(420px,calc(100vw - 64px));max-height:min(640px,calc(100dvh - 64px))}}
