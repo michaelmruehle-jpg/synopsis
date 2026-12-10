@@ -1968,3 +1968,11 @@ html[data-theme="light"] .book-publisher{border-color:#559da180}
 .workflow-external.workflow-action{min-height:72px}
 @media(max-width:750px){.workflow-node-icon>svg,.workflow-node-icon>img.workflow-svg-icon{width:25px;height:25px}.workflow-mini-scenes{animation:none}.workflow-mini-scenes img{transform:none!important}}
 @media(prefers-reduced-motion:reduce){.workflow-mini-scenes{animation:none}.workflow-mini-scenes img{transition:none;transform:none!important}}
+
+/* Skills introduction: transparent editorial still life. */
+.skills-intro-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,36%);align-items:center;gap:clamp(12px,3vw,40px)}
+.skills-intro-copy{min-width:0}
+.skills-intro-visual{display:block;width:100%;max-width:380px;max-height:250px;object-fit:contain;justify-self:end;pointer-events:none}
+@media(min-width:751px){.skills-intro-layout{margin-bottom:-1rem}}
+@media(max-width:750px){.skills-intro-layout{grid-template-columns:minmax(0,1fr) minmax(0,34%);gap:10px}.skills-intro-visual{max-height:150px}.skills-intro-copy .lead{margin-bottom:0}}
+@media(max-width:360px){.skills-intro-layout{grid-template-columns:minmax(0,1fr) minmax(0,30%)}}
