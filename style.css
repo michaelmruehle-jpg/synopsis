@@ -1799,3 +1799,5 @@ body.pdf-mode .view-dock{display:none!important;}
 /* Reduce spacing around curved copper separators only. */
 .copper-ribbon.ribbon-alt{margin-block:clamp(1rem,2.5vw,2.25rem);}
 @media(max-width:750px){.copper-ribbon.ribbon-alt{margin-block:1.25rem;}}
+
+.reference-list-arrow svg{width:1.15em;height:1.15em;display:block}
