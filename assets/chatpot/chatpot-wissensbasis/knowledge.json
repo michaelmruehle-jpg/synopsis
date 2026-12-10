@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "as_of": "2026-12-10",
   "language": "de",
   "subject": "Michael Rühle",
@@ -1216,24 +1216,117 @@
     {
       "id": "region",
       "category": "Persönliches",
-      "title": "Region",
+      "title": "Wohnregion und Standort",
       "triggers": [
         "raum karlsruhe",
         "wohnregion",
-        "standort"
+        "standort",
+        "wohnort",
+        "wo wohnt",
+        "wo lebt",
+        "woher kommt"
       ],
       "semantic": [
-        "Region",
-        "Karlsruhe"
+        "Wohnort",
+        "Wohnregion",
+        "Karlsruhe",
+        "Wo wohnt Michael?"
       ],
-      "answer": "Michael ist im Raum Karlsruhe verortet.",
+      "answer": "Michael Rühle wohnt im Raum Karlsruhe.",
       "source": "pdf",
-      "related": [],
+      "related": [
+        "mobilitaet"
+      ],
       "example_questions": [
         "Welche Erfahrung hat Michael mit Region?",
         "Was kannst du über Region erzählen?"
       ],
       "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "alter",
+      "title": "Alter und Geburtsjahr",
+      "triggers": [
+        "alter",
+        "wie alt",
+        "geboren",
+        "geburtsjahr",
+        "geburtsmonat",
+        "geburtstag",
+        "jahrgang"
+      ],
+      "semantic": [
+        "Alter",
+        "Geburtsjahr",
+        "Geburtsmonat",
+        "Wie alt ist Michael?"
+      ],
+      "answer": "Michael Rühle wurde im August 1985 geboren und ist derzeit {{AGE}} Jahre alt.",
+      "related": [
+        "region"
+      ],
+      "category": "Persönliches",
+      "source": "Persönliche Angaben von Michael Rühle",
+      "example_questions": [
+        "Wie alt ist Michael?"
+      ],
+      "review": "Bei Änderungen pflegen; Alter aus Geburtsmonat und Jahr berechnen"
+    },
+    {
+      "id": "familienstand",
+      "title": "Familienstand",
+      "triggers": [
+        "familienstand",
+        "ledig",
+        "verheiratet",
+        "ehe"
+      ],
+      "semantic": [
+        "Familienstand",
+        "ledig",
+        "verheiratet"
+      ],
+      "answer": "Michael Rühle ist ledig.",
+      "related": [
+        "mobilitaet"
+      ],
+      "category": "Persönliches",
+      "source": "Persönliche Angaben von Michael Rühle",
+      "example_questions": [
+        "verheiratet"
+      ],
+      "review": "Bei Änderungen pflegen; Alter aus Geburtsmonat und Jahr berechnen"
+    },
+    {
+      "id": "mobilitaet",
+      "title": "Berufliche Mobilität und räumliche Flexibilität",
+      "triggers": [
+        "umziehen",
+        "umzug",
+        "umzugsbereit",
+        "umzugsbereitschaft",
+        "räumlich flexibel",
+        "mobilität",
+        "ortsgebunden",
+        "standortwechsel",
+        "örtlich flexibel"
+      ],
+      "semantic": [
+        "Umzugsbereitschaft",
+        "räumliche Flexibilität",
+        "Standortwechsel",
+        "berufliche Mobilität"
+      ],
+      "answer": "Michael ist räumlich flexibel und grundsätzlich bereit, für eine passende berufliche Perspektive umzuziehen. Ein Arbeitsplatz außerhalb des Raums Karlsruhe kommt für ihn daher ebenfalls infrage.",
+      "related": [
+        "region"
+      ],
+      "category": "Persönliches",
+      "source": "Persönliche Angaben von Michael Rühle",
+      "example_questions": [
+        "berufliche Mobilität"
+      ],
+      "review": "Bei Änderungen pflegen; Alter aus Geburtsmonat und Jahr berechnen"
     }
   ]
 }
