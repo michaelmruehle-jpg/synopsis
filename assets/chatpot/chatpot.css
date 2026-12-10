@@ -25,3 +25,9 @@ html[data-theme=light] #cp-log,html[data-theme=light] #cp-input{scrollbar-color:
 #cp-info-wrap:hover #cp-note,#cp-info-wrap:focus-within #cp-note,#cp-info-wrap.cp-info-open #cp-note{visibility:visible;opacity:1}
 #cp-info-wrap{display:flex;align-items:center}
 @media(pointer:coarse){#cp-launch{width:64px;height:64px}#cp-launch img{width:64px;height:64px}#cp-launch:hover{width:64px}#cp-launch span{display:none}}
+
+/* Copper ribbon header — shared portfolio artwork */
+#cp-panel header{color:#160c07;background:linear-gradient(90deg,rgba(255,218,183,.48),rgba(255,218,183,.22)),url("../Kupferband_gerade.png") center/auto 220% no-repeat,#d69a72;border-bottom:1px solid #a56a46;text-shadow:0 1px 2px #ffe2c488}
+#cp-panel header small,#cp-panel header #cp-close{color:#160c07}
+#cp-panel header strong{font-weight:650}
+@media(hover:hover) and (pointer:fine){#cp-avatar{cursor:default}}
