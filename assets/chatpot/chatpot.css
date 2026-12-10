@@ -32,3 +32,14 @@ html[data-theme=light] #cp-log,html[data-theme=light] #cp-input{scrollbar-color:
 #cp-panel header small{font-size:13px;font-weight:500}
 #cp-panel header strong{font-weight:650;font-size:20px}
 @media(hover:hover) and (pointer:fine){#cp-avatar{cursor:default}}
+
+/* Original copper ribbon: wider horizontal crop, no flat overlay. */
+#cp-panel header{background:#70351d url("../Kupferband_gerade.png") 68% center/165% 140% no-repeat;padding-left:37px;position:relative}
+#cp-panel .cp-heading{position:relative}
+#cp-panel .cp-heading-dot{position:absolute;left:-23px;top:8px;width:10px;height:10px;background:#fff2e4;box-shadow:0 0 6px #fff8;border-radius:48% 52% 45% 55%;animation:cp-heading-morph 4s ease-in-out infinite}
+@keyframes cp-heading-morph{50%{border-radius:65% 35% 58% 42% / 42% 60% 40% 58%;transform:scale(.88,1.12)}}
+#chatpot #cp-send{color:#fff;background:#40352f;border-color:#79665a}
+#chatpot[data-ai=online] #cp-send{color:#fff;background:#70351d url("../Kupferband_gerade.png") 76% center/165% 145% no-repeat;border-color:#a66a45;text-shadow:0 1px 3px #000}
+#chatpot[data-ai=offline] #cp-send{background:#080808;color:#fff;border-color:#777}
+#chatpot[data-ai=offline] #cp-info-wrap{opacity:.65}
+#chatpot #cp-send:hover{filter:brightness(1.12)}
