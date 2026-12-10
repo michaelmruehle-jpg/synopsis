@@ -67,3 +67,8 @@ html[data-theme=light] #cp-log,html[data-theme=light] #cp-input{scrollbar-color:
 /* Local frosted halo: extend beyond the open panel, without blocking the page. */
 #chatpot.cp-open::before{inset:-100px;backdrop-filter:blur(19px);-webkit-backdrop-filter:blur(19px);background:rgba(35,20,12,.10);mask-image:radial-gradient(ellipse closest-side,#000 65%,rgba(0,0,0,.85) 78%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse closest-side,#000 65%,rgba(0,0,0,.85) 78%,transparent 100%);border-radius:100px;pointer-events:none}
 @media(max-width:600px),(pointer:coarse){#chatpot.cp-open::before{inset:-55px;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}}
+
+#cp-invitation{position:absolute;left:8px;bottom:calc(100% + 13px);width:max-content;max-width:min(205px,calc(100vw - 48px));padding:9px 13px;border:1px solid #c38b65;background:#edbd9b;color:#352219!important;border-radius:19px 22px 18px 12px;font-size:12px!important;line-height:1.4;text-align:left;box-shadow:0 5px 18px #0003;opacity:0;visibility:hidden;transform:translateY(5px) scale(.96);transition:opacity .32s,transform .32s,visibility .32s;pointer-events:none}
+#cp-invitation::after{content:"";position:absolute;left:23px;top:100%;width:13px;height:10px;background:#edbd9b;clip-path:polygon(0 0,100% 0,25% 100%)}
+#chatpot.cp-inviting:not(.cp-open) #cp-invitation{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+@media(pointer:coarse){#chatpot.cp-inviting #cp-launch img.cp-bounce{animation:cp-pop .25s ease-in-out}}
