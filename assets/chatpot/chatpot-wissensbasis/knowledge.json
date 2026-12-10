@@ -1,0 +1,1239 @@
+{
+  "version": "1.0",
+  "as_of": "2026-12-10",
+  "language": "de",
+  "subject": "Michael Rühle",
+  "blocks": [
+    {
+      "id": "profil",
+      "category": "Profil",
+      "title": "Berufliches Kurzprofil",
+      "triggers": [
+        "wer ist michael",
+        "berufliches profil",
+        "kurzprofil"
+      ],
+      "semantic": [
+        "Werdegang",
+        "Expertise",
+        "Überblick"
+      ],
+      "answer": "Michael Rühle ist Kommunikationsdesigner und Diplom-Biologe. Seit 2012 arbeitet er in der visuellen Kommunikation und Medienproduktion. Sein aktueller Schwerpunkt verbindet E-Learning, visuelle Didaktik und KI-gestützte Medienproduktion.",
+      "source": "pdf",
+      "related": [
+        "laufbahn",
+        "biologie",
+        "design",
+        "elearning",
+        "ki"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Berufliches Kurzprofil?",
+        "Was kannst du über Berufliches Kurzprofil erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "laufbahn",
+      "category": "Werdegang",
+      "title": "Berufliche Stationen",
+      "triggers": [
+        "beruflicher werdegang",
+        "lebenslauf",
+        "berufliche stationen"
+      ],
+      "semantic": [
+        "Karriere",
+        "Berufserfahrung"
+      ],
+      "answer": "Michael arbeitete von 2012 bis 2021 bei convergo in der Wissenschaftskommunikation, von 2021 bis 2025 bei Scherer im visuellen Marketing und seit Januar 2026 bei VOREST im E-Learning. Parallel ist er seit 2004 freischaffend als Illustrator und Grafiker tätig.",
+      "source": "pdf",
+      "related": [
+        "profil",
+        "biologie",
+        "design",
+        "elearning",
+        "ki",
+        "vorest"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Berufliche Stationen?",
+        "Was kannst du über Berufliche Stationen erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "vorest",
+      "category": "Werdegang",
+      "title": "VOREST AG",
+      "triggers": [
+        "vorest",
+        "aktueller arbeitgeber"
+      ],
+      "semantic": [
+        "aktuelle Tätigkeit",
+        "Lernmedien"
+      ],
+      "answer": "Seit Januar 2026 arbeitet Michael bei der VOREST AG im Bereich E-Learning, Video, Grafik und Animation. Er entwickelt interaktive Lernformate für ISO-Normen und betreut lokale KI-Produktionsabläufe für Bilder, Videos und Avatare.",
+      "source": "pdf",
+      "related": [
+        "laufbahn",
+        "scherer",
+        "convergo",
+        "freelance",
+        "elearning",
+        "szenarien"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit VOREST AG?",
+        "Was kannst du über VOREST AG erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "scherer",
+      "category": "Werdegang",
+      "title": "Scherer und MedX",
+      "triggers": [
+        "scherer",
+        "medx"
+      ],
+      "semantic": [
+        "früherer Arbeitgeber",
+        "Marketingteam"
+      ],
+      "answer": "Von 2021 bis 2025 arbeitete Michael bei der Scherer GmbH einschließlich MedX im visuellen Marketing. Seine Aufgaben umfassten Markenaufbau, Kampagnen, Webdesign, Druckproduktion, Video-Postproduktion und die Abstimmung mit externen Dienstleistern.",
+      "source": "pdf",
+      "related": [
+        "laufbahn",
+        "vorest",
+        "convergo",
+        "freelance",
+        "branding",
+        "marketing"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Scherer und MedX?",
+        "Was kannst du über Scherer und MedX erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "convergo",
+      "category": "Werdegang",
+      "title": "convergo",
+      "triggers": [
+        "convergo",
+        "wissenschaftsagentur"
+      ],
+      "semantic": [
+        "PR-Agentur",
+        "Pharmakommunikation"
+      ],
+      "answer": "Michael begann 2012 bei convergo mit einem PR-Volontariat und arbeitete dort ab Juni 2014 bis 2021 als Grafiker. Er gestaltete wissenschaftliche Infografiken, Editorials, CI-Layouts und Erkläranimationen für Medizin, Pharma und Life Sciences.",
+      "source": "pdf",
+      "related": [
+        "laufbahn",
+        "vorest",
+        "scherer",
+        "freelance",
+        "science",
+        "motion"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit convergo?",
+        "Was kannst du über convergo erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "volontariat",
+      "category": "Werdegang",
+      "title": "PR-Volontariat",
+      "triggers": [
+        "pr-volontariat",
+        "mitgliederjournal",
+        "studienauswertung"
+      ],
+      "semantic": [
+        "Recherche",
+        "Redaktion",
+        "Grafikworkshops"
+      ],
+      "answer": "Während seines PR-Volontariats von 2012 bis 2014 verantwortete Michael ein Mitgliederjournal. Dazu gehörten wissenschaftliche Recherche, Studienauswertung, Layout, Infografiken und interne Grafikworkshops.",
+      "source": "pdf",
+      "related": [
+        "convergo",
+        "science",
+        "motion",
+        "cgi",
+        "editorial"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit PR-Volontariat?",
+        "Was kannst du über PR-Volontariat erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "freelance",
+      "category": "Werdegang",
+      "title": "Freiberufliche Tätigkeit",
+      "triggers": [
+        "freiberuflich",
+        "freischaffend",
+        "freelancer"
+      ],
+      "semantic": [
+        "Auftragsarbeiten",
+        "Selbstständigkeit"
+      ],
+      "answer": "Seit 2004 arbeitet Michael freischaffend als Illustrator und Grafiker. Seine Aufträge umfassen Buchcover, Charakterillustrationen, Corporate Design und Animation für Unternehmen, Verlage, Institute und Privatkunden.",
+      "source": "pdf+anschreiben",
+      "related": [
+        "laufbahn",
+        "vorest",
+        "scherer",
+        "convergo",
+        "illustration",
+        "editorial"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Freiberufliche Tätigkeit?",
+        "Was kannst du über Freiberufliche Tätigkeit erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "biologie",
+      "category": "Ausbildung",
+      "title": "Diplom Biologie",
+      "triggers": [
+        "diplom-biologe",
+        "biologiestudium",
+        "diplomnote"
+      ],
+      "semantic": [
+        "Naturwissenschaft",
+        "Genetik",
+        "Mikrobiologie",
+        "Botanik"
+      ],
+      "answer": "Michael studierte von 2006 bis 2011 Biologie am KIT mit Schwerpunkten in Genetik, Mikrobiologie und Botanik. Er schloss sein Diplom mit Auszeichnung und der Note 1,0 ab.",
+      "source": "pdf",
+      "related": [
+        "profil",
+        "laufbahn",
+        "design",
+        "elearning",
+        "ki",
+        "promotion"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Diplom Biologie?",
+        "Was kannst du über Diplom Biologie erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "promotion",
+      "category": "Ausbildung",
+      "title": "Wissenschaftliche Tätigkeit am KIT",
+      "triggers": [
+        "promotion",
+        "doktortitel",
+        "promotionsstudent"
+      ],
+      "semantic": [
+        "Botanisches Institut",
+        "Forschung",
+        "akademische Lehre"
+      ],
+      "answer": "Von 2011 bis 2012 war Michael Promotionsstudent am Botanischen Institut I des KIT. Er sammelte Erfahrungen in Forschung und akademischer Lehre und bereitete Lehrmaterialien und Bestimmungsübungen auf. Die Promotion wurde nicht abgeschlossen.",
+      "source": "pdf",
+      "related": [
+        "biologie",
+        "science",
+        "iso"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Wissenschaftliche Tätigkeit am KIT?",
+        "Was kannst du über Wissenschaftliche Tätigkeit am KIT erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "sgd",
+      "category": "Ausbildung",
+      "title": "Werbegrafik und Design",
+      "triggers": [
+        "sgd",
+        "fernstudium",
+        "designausbildung"
+      ],
+      "semantic": [
+        "Typografie",
+        "Druckvorstufe",
+        "Qualifikation"
+      ],
+      "answer": "Michael absolvierte 2013 bis 2014 berufsbegleitend ein Fernstudium in Werbegrafik und Design bei der sgd mit der Gesamtnote sehr gut. Inhalte waren Zeichnen, Typografie, Illustration, Grafikdesign und digitale Druckvorstufe.",
+      "source": "pdf",
+      "related": [
+        "design",
+        "print",
+        "adobe"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Werbegrafik und Design?",
+        "Was kannst du über Werbegrafik und Design erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "schule",
+      "category": "Ausbildung",
+      "title": "Schule und Zivildienst",
+      "triggers": [
+        "abitur",
+        "zivildienst",
+        "gymnasium karlsbad"
+      ],
+      "semantic": [
+        "Schulbildung",
+        "Klinikum"
+      ],
+      "answer": "Michael legte 2005 sein Abitur am Gymnasium Karlsbad am Schelmenbusch ab. Anschließend leistete er bis 2006 Zivildienst am SRH Klinikum Karlsbad-Langensteinbach.",
+      "source": "pdf",
+      "related": [],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Schule und Zivildienst?",
+        "Was kannst du über Schule und Zivildienst erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "elearning",
+      "category": "Didaktik",
+      "title": "E-Learning",
+      "triggers": [
+        "e-learning",
+        "elearning",
+        "digitale lernformate"
+      ],
+      "semantic": [
+        "Selbststudium",
+        "Lernmedien",
+        "Onlinekurse"
+      ],
+      "answer": "Michael entwickelt digitale Lernmedien, die komplexe fachliche Inhalte verständlich und visuell zugänglich machen. Er verbindet interaktive Oberflächen, audiovisuelle Erklärungen und praxisnahe Situationen für das eigenständige Lernen.",
+      "source": "pdf+ergänzung",
+      "related": [
+        "profil",
+        "laufbahn",
+        "biologie",
+        "design",
+        "ki",
+        "vorest"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit E-Learning?",
+        "Was kannst du über E-Learning erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "szenarien",
+      "category": "Didaktik",
+      "title": "Szenariobasiertes Lernen",
+      "triggers": [
+        "szenariobasiertes lernen",
+        "szenariovideos",
+        "lernwelten"
+      ],
+      "semantic": [
+        "fiktive Situationen",
+        "Charaktere",
+        "Praxisbeispiele"
+      ],
+      "answer": "Michael entwickelt Lernwelten mit fiktiven, praxisnahen Situationen und wiederkehrenden Charakteren. Generierte Bilder und Videos machen abstrakte Anforderungen anhand konkreter Situationen nachvollziehbar und unterstützen interaktive Lernaufgaben.",
+      "source": "pdf+ergänzung",
+      "related": [
+        "vorest",
+        "elearning",
+        "iso",
+        "ki",
+        "vibecoding",
+        "avatare"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Szenariobasiertes Lernen?",
+        "Was kannst du über Szenariobasiertes Lernen erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "iso",
+      "category": "Didaktik",
+      "title": "ISO-Normen vermitteln",
+      "triggers": [
+        "iso-normen",
+        "qualitätsmanagement",
+        "umweltmanagement"
+      ],
+      "semantic": [
+        "Normen",
+        "Anforderungen",
+        "Schulungsinhalte"
+      ],
+      "answer": "Bei VOREST gestaltet Michael Lernmedien zu ISO-Normen im Qualitäts- und Umweltmanagement. Sein Beitrag liegt in der didaktischen und medialen Übersetzung komplexer Anforderungen, nicht in einer hier belegten Auditorenqualifikation.",
+      "source": "pdf+ergänzung",
+      "related": [
+        "vorest",
+        "elearning",
+        "szenarien",
+        "ki",
+        "vibecoding",
+        "avatare"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit ISO-Normen vermitteln?",
+        "Was kannst du über ISO-Normen vermitteln erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "schulung",
+      "category": "Didaktik",
+      "title": "Schulung und Weiterbildung",
+      "triggers": [
+        "schulungsmaterial",
+        "weiterbildung",
+        "präsenzschulung"
+      ],
+      "semantic": [
+        "Fortbildung",
+        "Präsentation",
+        "Training"
+      ],
+      "answer": "Michael war bereits bei Scherer an Schulungs- und Weiterbildungsmaterialien beteiligt. Heute verbindet er visuelle Lernmaterialien, Bilder und Videos für Schulungsveranstaltungen und selbstständiges E-Learning.",
+      "source": "ergänzung",
+      "related": [
+        "vorest",
+        "elearning",
+        "szenarien",
+        "iso",
+        "ki",
+        "vibecoding"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Schulung und Weiterbildung?",
+        "Was kannst du über Schulung und Weiterbildung erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "ki",
+      "category": "KI",
+      "title": "Generative KI und Infrastruktur",
+      "triggers": [
+        "generative ki",
+        "ki-infrastruktur",
+        "lokale ki",
+        "comfyui"
+      ],
+      "semantic": [
+        "Bildgenerierung",
+        "Videogenerierung",
+        "Selfhosting"
+      ],
+      "answer": "Michael betreut ein selbstgehostetes System für generative Bild- und Videoproduktion. Dazu gehören ComfyUI, FLUX, Qwen Image und LTX sowie LoRA-Training, Avatarentwicklung und KI-assistierte Automatisierung.",
+      "source": "pdf",
+      "related": [
+        "profil",
+        "laufbahn",
+        "biologie",
+        "design",
+        "elearning",
+        "vorest"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Generative KI und Infrastruktur?",
+        "Was kannst du über Generative KI und Infrastruktur erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "vibecoding",
+      "category": "KI",
+      "title": "KI-assistierte Entwicklung",
+      "triggers": [
+        "vibe-coding",
+        "vibe coding",
+        "codex",
+        "claude code"
+      ],
+      "semantic": [
+        "interaktive Lernhilfen",
+        "Automatisierung",
+        "Prototypen"
+      ],
+      "answer": "Michael nutzt KI-assistierte Entwicklungswerkzeuge wie Codex und Claude Code, um Produktionsabläufe zu automatisieren und interaktive Lernhilfen und Lernmaterialien umzusetzen. Dabei verbindet er gestalterische und didaktische Anforderungen mit technischen Lösungen.",
+      "source": "pdf+ergänzung",
+      "related": [
+        "vorest",
+        "elearning",
+        "szenarien",
+        "iso",
+        "ki",
+        "avatare"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit KI-assistierte Entwicklung?",
+        "Was kannst du über KI-assistierte Entwicklung erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "avatare",
+      "category": "KI",
+      "title": "Avatare und Charakterkonsistenz",
+      "triggers": [
+        "avatarentwicklung",
+        "lora-training",
+        "ki-charaktere"
+      ],
+      "semantic": [
+        "wiederkehrende Figuren",
+        "KI-Video"
+      ],
+      "answer": "Michael arbeitet mit KI-generierten Charakteren und Avataren für Lernmedien. Wiederkehrende Figuren unterstützen die Wiedererkennbarkeit innerhalb szenariobasierter Lernwelten.",
+      "source": "pdf+ergänzung",
+      "related": [
+        "vorest",
+        "elearning",
+        "szenarien",
+        "iso",
+        "ki",
+        "vibecoding"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Avatare und Charakterkonsistenz?",
+        "Was kannst du über Avatare und Charakterkonsistenz erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "design",
+      "category": "Design",
+      "title": "Kommunikationsdesign",
+      "triggers": [
+        "kommunikationsdesign",
+        "werbegrafik",
+        "grafikdesign"
+      ],
+      "semantic": [
+        "Bildsprache",
+        "Zielgruppe",
+        "visuelle Kommunikation"
+      ],
+      "answer": "Michael verbindet gestalterische Qualität mit verständlicher Informationsvermittlung. Seine Arbeit orientiert sich an Zielgruppe, klarer Bildsprache, Funktionalität und einem konsistenten visuellen Auftritt.",
+      "source": "anschreiben",
+      "related": [
+        "profil",
+        "laufbahn",
+        "biologie",
+        "elearning",
+        "ki",
+        "sgd"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Kommunikationsdesign?",
+        "Was kannst du über Kommunikationsdesign erzählen?"
+      ],
+      "review": "historische Angabe – Aktualität prüfen"
+    },
+    {
+      "id": "branding",
+      "category": "Design",
+      "title": "Corporate Design und Branding",
+      "triggers": [
+        "corporate design",
+        "corporate identity",
+        "branding",
+        "marken-guidelines"
+      ],
+      "semantic": [
+        "CI",
+        "Markenidentität",
+        "Key-Visuals"
+      ],
+      "answer": "Michael entwickelt und erweitert visuelle Markenauftritte, Key-Visuals und Marken-Guidelines. Er achtet darauf, dass Gestaltung über Print, Web und digitale Kampagnen hinweg konsistent bleibt.",
+      "source": "pdf+anschreiben",
+      "related": [
+        "scherer",
+        "marketing",
+        "social",
+        "web",
+        "print",
+        "schulung"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Corporate Design und Branding?",
+        "Was kannst du über Corporate Design und Branding erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "marketing",
+      "category": "Design",
+      "title": "Visuelles Marketing",
+      "triggers": [
+        "visuelles marketing",
+        "marketingkampagnen",
+        "werbemotive"
+      ],
+      "semantic": [
+        "Werbung",
+        "Beauty",
+        "Consumer"
+      ],
+      "answer": "Michael gestaltet visuelle Konzepte und Werbemittel für unterschiedliche Branchen, darunter Gesundheitswesen, Beauty, Pharma und Technologie. Er begleitet Kampagnen von der Entwurfsidee bis zur medialen Umsetzung.",
+      "source": "pdf+anschreiben",
+      "related": [
+        "scherer",
+        "branding",
+        "social",
+        "web",
+        "print",
+        "schulung"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Visuelles Marketing?",
+        "Was kannst du über Visuelles Marketing erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "social",
+      "category": "Design",
+      "title": "Social Media",
+      "triggers": [
+        "social media",
+        "instagram",
+        "reels",
+        "google unternehmensprofil"
+      ],
+      "semantic": [
+        "Posts",
+        "Onlinekampagnen",
+        "Content"
+      ],
+      "answer": "Michael hat Social-Media-Kampagnen visuell mitbetreut und Grafiken, Key-Visuals sowie Video-Reels gestaltet. Dabei stehen zielgruppengerechte Bildsprache und ein wiedererkennbarer Markenauftritt im Mittelpunkt.",
+      "source": "pdf+anschreiben",
+      "related": [
+        "scherer",
+        "branding",
+        "marketing",
+        "web",
+        "print",
+        "schulung"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Social Media?",
+        "Was kannst du über Social Media erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "web",
+      "category": "Web",
+      "title": "WordPress und Webdesign",
+      "triggers": [
+        "wordpress",
+        "webdesign",
+        "website",
+        "mitarbeiterportal"
+      ],
+      "semantic": [
+        "Homepage",
+        "Backend",
+        "responsive"
+      ],
+      "answer": "Michael konzipiert Seitenstrukturen, Webgrafiken und interaktive Elemente für Websites und Mitarbeiterportale. Er verfügt über Erfahrung mit WordPress, Backend-Pflege, responsiver Gestaltung und der Abstimmung mit externen Dienstleistern.",
+      "source": "pdf",
+      "related": [
+        "scherer",
+        "branding",
+        "marketing",
+        "social",
+        "print",
+        "schulung"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit WordPress und Webdesign?",
+        "Was kannst du über WordPress und Webdesign erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "ux",
+      "category": "Web",
+      "title": "Interface und UX",
+      "triggers": [
+        "ux design",
+        "user experience",
+        "interface design",
+        "kontaktformular",
+        "bewerbungsjourney"
+      ],
+      "semantic": [
+        "Usability",
+        "Nutzerführung",
+        "digitale Formulare"
+      ],
+      "answer": "Michael gestaltet digitale Oberflächen und strukturiert Webseiten mit Blick auf verständliche Nutzerführung. Dazu zählen interaktive Formulare und Bewerbungsabläufe sowie die visuelle Optimierung bestehender Systeme.",
+      "source": "pdf+anschreiben",
+      "related": [
+        "web",
+        "vibecoding"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Interface und UX?",
+        "Was kannst du über Interface und UX erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "motion",
+      "category": "Motion",
+      "title": "Video und Motion Design",
+      "triggers": [
+        "motion design",
+        "videoschnitt",
+        "video-postproduktion",
+        "erklärvideo"
+      ],
+      "semantic": [
+        "Animation",
+        "Image-Shorts",
+        "How-to"
+      ],
+      "answer": "Michael konzipiert und produziert audiovisuelle Inhalte, darunter medizinische und technische Erklärfilme, kurze Imagevideos und Social-Media-Reels. Seine Arbeit umfasst Illustration, Animation, Schnitt und Postproduktion.",
+      "source": "pdf+anschreiben",
+      "related": [
+        "convergo",
+        "science",
+        "cgi",
+        "editorial",
+        "volontariat",
+        "videosoftware"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Video und Motion Design?",
+        "Was kannst du über Video und Motion Design erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "cgi",
+      "category": "Motion",
+      "title": "3D und CGI",
+      "triggers": [
+        "3d-animation",
+        "cgi",
+        "blender",
+        "zellanimation"
+      ],
+      "semantic": [
+        "3D-Modelling",
+        "Zellwelten"
+      ],
+      "answer": "Michael hat CGI und 3D-Animation unter anderem für biomedizinische Zellwelten eingesetzt. Blender gehört zu den in seinem Portfolio dokumentierten Werkzeugen für diese Arbeiten.",
+      "source": "pdf",
+      "related": [
+        "convergo",
+        "science",
+        "motion",
+        "editorial",
+        "volontariat",
+        "videosoftware"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit 3D und CGI?",
+        "Was kannst du über 3D und CGI erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "illustration",
+      "category": "Illustration",
+      "title": "Illustration und Charakterdesign",
+      "triggers": [
+        "illustration",
+        "charakterdesign",
+        "comic",
+        "manga"
+      ],
+      "semantic": [
+        "Zeichnen",
+        "Figuren",
+        "Editorial"
+      ],
+      "answer": "Michael arbeitet seit 2004 als Illustrator. Sein Spektrum reicht von wissenschaftlichen und redaktionellen Illustrationen bis zu freien Figuren, Comics und Charaktergestaltung. Zu seinen Referenzen zählt der Carlsen Verlag.",
+      "source": "pdf+anschreiben",
+      "related": [
+        "freelance",
+        "editorial",
+        "preis",
+        "referenzen",
+        "streetart"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Illustration und Charakterdesign?",
+        "Was kannst du über Illustration und Charakterdesign erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "science",
+      "category": "Wissenschaft",
+      "title": "Wissenschaftskommunikation",
+      "triggers": [
+        "wissenschaftskommunikation",
+        "wissenschaftsgrafik",
+        "medizinische illustration"
+      ],
+      "semantic": [
+        "Infografik",
+        "Pharma",
+        "Life Sciences"
+      ],
+      "answer": "Michael verbindet seine biologische Ausbildung mit visueller Kommunikation. Er bereitet medizinische, biologische und technische Inhalte als Infografiken, Illustrationen und Erklärmedien verständlich auf.",
+      "source": "pdf+anschreiben",
+      "related": [
+        "convergo",
+        "motion",
+        "cgi",
+        "editorial",
+        "volontariat",
+        "biologie"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Wissenschaftskommunikation?",
+        "Was kannst du über Wissenschaftskommunikation erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "print",
+      "category": "Design",
+      "title": "Print und Druckproduktion",
+      "triggers": [
+        "printdesign",
+        "druckproduktion",
+        "broschüre",
+        "flyer",
+        "plakat"
+      ],
+      "semantic": [
+        "Magazine",
+        "Roll-ups",
+        "Merchandise",
+        "Messegrafik"
+      ],
+      "answer": "Michael gestaltet klassische Printmedien wie Broschüren, Flyer, Plakate, Magazine, Roll-ups und Messegrafiken. Er verfügt über Erfahrung in Layout, Druckvorstufe und der Abstimmung mit Produzenten.",
+      "source": "pdf+anschreiben",
+      "related": [
+        "scherer",
+        "branding",
+        "marketing",
+        "social",
+        "web",
+        "schulung"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Print und Druckproduktion?",
+        "Was kannst du über Print und Druckproduktion erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "editorial",
+      "category": "Design",
+      "title": "Editorial und Buchcover",
+      "triggers": [
+        "editorial design",
+        "buchcover",
+        "covergestaltung",
+        "magazinlayout"
+      ],
+      "semantic": [
+        "Typografie",
+        "Verlagsarbeit",
+        "Journal"
+      ],
+      "answer": "Michael gestaltet Buchcover, Magazine und Mitgliederjournale. Zu seinen Arbeiten gehören Cover für den SOLIBRO Verlag und Mitgliederjournale im medizinischen Umfeld.",
+      "source": "pdf",
+      "related": [
+        "convergo",
+        "science",
+        "motion",
+        "cgi",
+        "volontariat",
+        "freelance"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Editorial und Buchcover?",
+        "Was kannst du über Editorial und Buchcover erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "adobe",
+      "category": "Software",
+      "title": "Adobe Creative Cloud",
+      "triggers": [
+        "adobe creative cloud",
+        "photoshop",
+        "illustrator",
+        "indesign"
+      ],
+      "semantic": [
+        "Layout",
+        "Bildbearbeitung",
+        "Vektorgrafik"
+      ],
+      "answer": "Michael verfügt über langjährige Erfahrung mit Adobe Photoshop, Illustrator und InDesign für Bildbearbeitung, Vektorgrafik und Layout.",
+      "source": "anschreiben",
+      "related": [
+        "sgd",
+        "design",
+        "print"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Adobe Creative Cloud?",
+        "Was kannst du über Adobe Creative Cloud erzählen?"
+      ],
+      "review": "historische Angabe – Aktualität prüfen"
+    },
+    {
+      "id": "videosoftware",
+      "category": "Software",
+      "title": "Video- und Animationssoftware",
+      "triggers": [
+        "after effects",
+        "premiere pro",
+        "audition",
+        "adobe animate",
+        "character animator",
+        "moho"
+      ],
+      "semantic": [
+        "Film",
+        "Tonschnitt",
+        "2D-Animation"
+      ],
+      "answer": "Zu Michaels dokumentierter Softwareerfahrung gehören After Effects, Premiere Pro, Audition, Adobe Animate, Character Animator und MOHO. Er hat diese Werkzeugbereiche in früheren Bewerbungen für Schnitt, Ton und Animation genannt.",
+      "source": "anschreiben",
+      "related": [
+        "motion",
+        "filmreferenzen",
+        "cgi"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Video- und Animationssoftware?",
+        "Was kannst du über Video- und Animationssoftware erzählen?"
+      ],
+      "review": "historische Angabe – Aktualität prüfen"
+    },
+    {
+      "id": "projekt",
+      "category": "Arbeitsweise",
+      "title": "Projektmanagement",
+      "triggers": [
+        "projektmanagement",
+        "projektkoordination",
+        "dienstleistersteuerung"
+      ],
+      "semantic": [
+        "Mock-ups",
+        "Produzenten",
+        "Konzeption"
+      ],
+      "answer": "Michael begleitet gestalterische Projekte von der Konzeption und Entwurfsphase bis zur finalen Produktion. Er koordiniert externe Dienstleister und stimmt Inhalte mit verschiedenen Fachabteilungen ab.",
+      "source": "pdf+anschreiben",
+      "related": [
+        "scherer",
+        "branding",
+        "marketing",
+        "social",
+        "web",
+        "print"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Projektmanagement?",
+        "Was kannst du über Projektmanagement erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "arbeitsweise",
+      "category": "Arbeitsweise",
+      "title": "Struktur und Qualität",
+      "triggers": [
+        "arbeitsweise",
+        "eigenverantwortung",
+        "qualitätssicherung"
+      ],
+      "semantic": [
+        "Organisation",
+        "Konsistenz",
+        "Teamarbeit"
+      ],
+      "answer": "Michael beschreibt seine Arbeitsweise als organisiert und eigenverantwortlich. Er legt Wert auf gestalterische und inhaltliche Konsistenz und verbindet fachliche Recherche mit zielgruppengerechter Gestaltung.",
+      "source": "anschreiben",
+      "related": [
+        "projekt",
+        "design"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Struktur und Qualität?",
+        "Was kannst du über Struktur und Qualität erzählen?"
+      ],
+      "review": "historische Angabe – Aktualität prüfen"
+    },
+    {
+      "id": "referenzen",
+      "category": "Referenzen",
+      "title": "Kunden und Auftraggeber",
+      "triggers": [
+        "kunden",
+        "auftraggeber",
+        "referenzen"
+      ],
+      "semantic": [
+        "Verlage",
+        "Institute",
+        "Unternehmen"
+      ],
+      "answer": "Zu Michaels dokumentierten Referenzen gehören Carlsen, SOLIBRO, KIT, Mesolt, WEFRA LIFE, Phenex Pharmaceuticals, Lipoid und Sobi/MACH. Die Liste umfasst freiberufliche und berufliche Projektzusammenhänge.",
+      "source": "pdf",
+      "related": [
+        "freelance",
+        "illustration",
+        "editorial",
+        "preis",
+        "streetart",
+        "portfolio"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Kunden und Auftraggeber?",
+        "Was kannst du über Kunden und Auftraggeber erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "marken",
+      "category": "Referenzen",
+      "title": "Marken und Webportale",
+      "triggers": [
+        "haarfreiheit",
+        "xenogel",
+        "ink free",
+        "zeckenradar",
+        "kryolipolyse",
+        "ntmc",
+        "scin concept"
+      ],
+      "semantic": [
+        "Gesundheitsmarken",
+        "Klinikmarken"
+      ],
+      "answer": "Michaels Portfolio nennt Haarfreiheit, XENOgel Technology, ink free, MedX, Kryolipolyse, ntmc, scin concept und Zeckenradar als Beispiele für Marken- und Webprojekte.",
+      "source": "pdf",
+      "related": [
+        "scherer",
+        "branding",
+        "marketing",
+        "social",
+        "web",
+        "print"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Marken und Webportale?",
+        "Was kannst du über Marken und Webportale erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "filmreferenzen",
+      "category": "Referenzen",
+      "title": "Medizinische und technische Filme",
+      "triggers": [
+        "alpha-1-antitrypsinmangel",
+        "lungenwurm",
+        "mesolt",
+        "zuführkonzept"
+      ],
+      "semantic": [
+        "Erklärfilm",
+        "Parasitenportal",
+        "Maschinenbau"
+      ],
+      "answer": "Zu Michaels dokumentierten Filmprojekten zählen Erklärmedien zum Alpha-1-Antitrypsinmangel, zum Lungenwurm, CGI-Zellwelten und ein Maschinenbau-Zuführkonzept für Mesolt.",
+      "source": "pdf",
+      "related": [
+        "motion",
+        "videosoftware",
+        "cgi",
+        "portfolio",
+        "referenzen",
+        "preis"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Medizinische und technische Filme?",
+        "Was kannst du über Medizinische und technische Filme erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "preis",
+      "category": "Referenzen",
+      "title": "Bloody Cover 2023",
+      "triggers": [
+        "bloody cover",
+        "liquid",
+        "auszeichnung"
+      ],
+      "semantic": [
+        "Preis",
+        "Thrillercover",
+        "SOLIBRO"
+      ],
+      "answer": "Michael gewann 2023 mit dem Thrillercover „liquid“ für den SOLIBRO Verlag die Auszeichnung „Bloody Cover“. Weitere Coverarbeiten umfassen „Wasserschloss“, „Seele auf Eis“ und „Deutschland auf dem Weg in die Anstalt“.",
+      "source": "pdf",
+      "related": [
+        "freelance",
+        "illustration",
+        "editorial",
+        "referenzen",
+        "streetart",
+        "portfolio"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Bloody Cover 2023?",
+        "Was kannst du über Bloody Cover 2023 erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "forschungsgrafik",
+      "category": "Referenzen",
+      "title": "EU-Forschungsprojekte",
+      "triggers": [
+        "starstem",
+        "innoderm",
+        "eu-forschungs-roll-ups"
+      ],
+      "semantic": [
+        "Forschung",
+        "Roll-ups"
+      ],
+      "answer": "Michael gestaltete unter anderem Roll-ups für die EU-Forschungsprojekte Starstem und Innoderm. Diese Arbeiten verbinden wissenschaftliche Inhalte mit visueller Präsentation.",
+      "source": "pdf",
+      "related": [
+        "portfolio",
+        "referenzen",
+        "preis",
+        "filmreferenzen",
+        "marken"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit EU-Forschungsprojekte?",
+        "Was kannst du über EU-Forschungsprojekte erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "portfolio",
+      "category": "Referenzen",
+      "title": "Portfolio und Freigaben",
+      "triggers": [
+        "portfolio",
+        "arbeitsproben",
+        "showreel"
+      ],
+      "semantic": [
+        "Beispiele",
+        "Projekte",
+        "Freigabe"
+      ],
+      "answer": "Michaels digitales Portfolio ist unter https://michaelmruehle-jpg.github.io/synopsis/ erreichbar. Arbeitsproben zu aktuellen Lernwelten und lokalen KI-Workflows folgen nach Freigabe.",
+      "source": "pdf",
+      "related": [
+        "referenzen",
+        "preis",
+        "forschungsgrafik",
+        "filmreferenzen",
+        "marken"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Portfolio und Freigaben?",
+        "Was kannst du über Portfolio und Freigaben erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "streetart",
+      "category": "Persönliches",
+      "title": "Street-Art und freie Kunst",
+      "triggers": [
+        "streetart",
+        "street art",
+        "graffiti",
+        "freie kunst"
+      ],
+      "semantic": [
+        "Hobbys",
+        "Kreativität",
+        "Charaktere"
+      ],
+      "answer": "Neben seiner kommerziellen Arbeit beschäftigt sich Michael mit freier Illustration, Figuren und legaler Street-Art. Diese Arbeiten bieten Raum für Humor, ungewöhnliche Bildideen und eigene gestalterische Handschriften.",
+      "source": "pdf+anschreiben",
+      "related": [
+        "freelance",
+        "illustration",
+        "editorial",
+        "preis",
+        "referenzen"
+      ],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Street-Art und freie Kunst?",
+        "Was kannst du über Street-Art und freie Kunst erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    },
+    {
+      "id": "region",
+      "category": "Persönliches",
+      "title": "Region",
+      "triggers": [
+        "raum karlsruhe",
+        "wohnregion",
+        "standort"
+      ],
+      "semantic": [
+        "Region",
+        "Karlsruhe"
+      ],
+      "answer": "Michael ist im Raum Karlsruhe verortet.",
+      "source": "pdf",
+      "related": [],
+      "example_questions": [
+        "Welche Erfahrung hat Michael mit Region?",
+        "Was kannst du über Region erzählen?"
+      ],
+      "review": "Stand 2026-12-10; bei Änderungen pflegen"
+    }
+  ]
+}
