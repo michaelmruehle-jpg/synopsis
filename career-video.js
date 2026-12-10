@@ -9,7 +9,7 @@
  function dispose(){epoch++;cancelAnimationFrame(raf);raf=0;for(const c of channels)for(const v of c.videos){v.pause();v.removeAttribute("src");v.load();}channels=[];root.replaceChildren();}
  function createChannel(src,index){
    const el=document.createElement("div");el.className="career-video-side career-video-side-"+index;
-   const videos=[0,1].map(i=>{const v=document.createElement("video");v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload="metadata";v.disablePictureInPicture=true;v.tabIndex=-1;v.src=src;v.style.opacity=i?"0":"1";el.append(v);return v;});
+   const videos=(mobile.matches?[0]:[0,1]).map(i=>{const v=document.createElement("video");v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload="metadata";v.disablePictureInPicture=true;v.tabIndex=-1;v.loop=mobile.matches;v.src=src;v.style.opacity=i?"0":"1";el.append(v);return v;});
    root.append(el);return {el,videos,active:0,transition:null,started:false,index};
  }
  const smooth=x=>x*x*(3-2*x);
@@ -25,7 +25,7 @@
  function tick(now){
    raf=0;if(!visible||reduced.matches)return;
    channels.forEach(c=>{
-     start(c);if(!c.started)return;
+     start(c);if(!c.started||c.videos.length===1)return;
      const a=c.videos[c.active],next=c.videos[1-c.active],d=a.duration;
      if(!Number.isFinite(d)||d<=0)return;
      const fade=Math.min(1.05,d*.26);
