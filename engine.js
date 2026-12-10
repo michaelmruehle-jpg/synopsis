@@ -272,7 +272,7 @@ function renderVariant(variantKey) {
           <h3>Generative Medienproduktion</h3>
           <p>Ich betreue ein lokal betriebenes System für generative Bild- und Videoproduktion. Im Mittelpunkt stehen kontrollierbare, wiederverwendbare Workflows und ihre Integration in die gestalterische Praxis.</p>
           <p>Mit ComfyUI, FLUX, Qwen Image und LTX entwickle ich Bild- und Videoworkflows, trainiere LoRAs und arbeite an konsistenten Charakteren und Avataren. Codex und Claude Code unterstützen mich bei der Entwicklung von Anwendungen und Automatisierungen.</p>
-          <p class="ai-project-note">Weitere Arbeitsproben aus der aktuellen Medienproduktion folgen nach Freigabe.</p>
+          <p class="ai-project-note">Ausgewählte Medien und eine interaktive Beispielübung finden sich im folgenden Produktionsnetzwerk.</p>
         </div>
         <img class="ai-project-collage" src="assets/Kollage_Copper%20AI%20Workstation%20Collage.png" alt="Collage zur generativen Medienproduktion mit ComfyUI" loading="lazy" decoding="async">
       </div>
