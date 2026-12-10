@@ -72,3 +72,8 @@ html[data-theme=light] #cp-log,html[data-theme=light] #cp-input{scrollbar-color:
 #cp-invitation::after{content:"";position:absolute;left:23px;top:100%;width:13px;height:10px;background:#edbd9b;clip-path:polygon(0 0,100% 0,25% 100%)}
 #chatpot.cp-inviting:not(.cp-open) #cp-invitation{opacity:1;visibility:visible;transform:none;pointer-events:auto}
 @media(pointer:coarse){#chatpot.cp-inviting #cp-launch img.cp-bounce{animation:cp-pop .25s ease-in-out}}
+
+/* Compact two-line invitation typography. */
+#cp-invitation .cp-invite-question,#cp-invitation .cp-invite-detail{display:block;white-space:nowrap;line-height:1.35;letter-spacing:normal}
+#cp-invitation .cp-invite-question{font-size:15px;font-weight:500}
+#cp-invitation .cp-invite-detail{font-size:11px;font-weight:400;margin-top:2px}
