@@ -1942,3 +1942,9 @@ html[data-theme="light"] .book-publisher::before{border-color:#559da166;backgrou
 @media(min-width:751px){.book-stage .book-award{position:relative;z-index:2;overflow:visible}.book-stage .book-award .book-object{width:100%;margin-left:0;aspect-ratio:.65;overflow:visible}.book-stage .book-award .book-object img{transform:scale(1.85);transform-origin:50% 62%;position:relative;pointer-events:none}.book-stage .book-award .book-caption{position:relative;z-index:3}.book-stage .book-award:hover .book-object,.book-stage .book-award:focus-visible .book-object{transform:rotate(0) scale(1.04)}}
 @media(max-width:750px){.book-stage .book-award .book-object img{transform:scale(1.18);transform-origin:center}}
 @media(prefers-reduced-motion:reduce){.book-publisher::before{animation:none}}
+
+/* YouTube HQ thumbnails contain baked-in horizontal letterboxing.
+   Crop vertically, retaining the full width and title artwork. */
+.video-grid>.video-reference:nth-child(-n+2){--thread-back:27.17cqw}
+.video-grid>.video-reference:nth-child(-n+2) .work-frame{aspect-ratio:1.84}
+.video-grid>.video-reference:nth-child(-n+2) .work-frame>img{object-fit:cover;object-position:center}
