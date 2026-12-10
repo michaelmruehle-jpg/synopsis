@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("synopsis-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
-  <link rel="stylesheet" href="style.css?v=mobile-hero-1" />
+  <link rel="stylesheet" href="style.css?v=workflow-refine-2" />
   <link rel="stylesheet" href="assets/chatpot/chatpot.css?v=11" />
 </head>
 <body>
@@ -125,7 +125,7 @@
           </header>
         <div class="projects-intro-visual" aria-hidden="true"><img src="Copper%20Anthurium%20Creative%20Workstation.png" alt="" loading="lazy" decoding="async"></div>
         <div class="projects-editorial">
-        <p><strong>Digitale Lernwelten.</strong> Bei der VOREST AG konzipiere ich interaktive, szenariobasierte Lernformate für ISO-Normen im Qualitäts- und Umweltmanagement. Wiederkehrende Charaktere, praxisnahe Situationen, Szenariovideos und interaktive Oberflächen übersetzen abstrakte Anforderungen in verständliche Lerninhalte. Konkrete Arbeitsproben ergänze ich nach Freigabe.</p>
+        <p><strong>Digitale Lernwelten.</strong> Bei der VOREST AG konzipiere ich interaktive, szenariobasierte Lernformate für ISO-Normen im Qualitäts- und Umweltmanagement. Wiederkehrende Charaktere, praxisnahe Situationen, Szenariovideos und interaktive Oberflächen übersetzen abstrakte Anforderungen in verständliche Lerninhalte. Einblicke in die Umsetzung bietet das folgende Produktionsnetzwerk.</p>
         <p><strong>Markenführung und digitale Plattformen.</strong> Für Scherer und MedX entstanden Markenarchitekturen, Key Visuals und WordPress-Portale, unter anderem für Haarfreiheit, XENOgel Technology, ink free, Kryolipolyse, ntmc und scin concept. Zu meiner Arbeit gehörten außerdem Kampagnenplanung, Social-Media-Reels, responsive Webgestaltung, Mitarbeiterportale, Backend-Pflege und die Abstimmung mit externen Dienstleistern.</p>
         <p><strong>Fachkommunikation.</strong> Über die unten gezeigten Projekte hinaus gehören Arbeiten für Lipoid, KIT und WEFRA LIFE zu meinen Referenzen. In der Wissenschaftsagentur convergo verband ich wissenschaftliche Recherche, redaktionelle Aufbereitung und grafische Umsetzung – auch bei der Betreuung von Fach- und Mitgliederpublikationen.</p>
       </div>
@@ -237,8 +237,8 @@
     <button id="dockPdfBtn"><span class="morph-bullet" data-size="8" data-color="#ffd8b8"></span>ATS-PDF</button>
   </div>
 
-  <script src="data.js?v=software-4"></script>
-  <script src="engine.js?v=ats-signature-1"></script>
+  <script src="data.js?v=workflow-refine-2"></script>
+  <script src="engine.js?v=workflow-refine-2"></script>
   <script src="master.js?v=chatpot-icons-1"></script>
   <script src="portfolio-gallery.js?v=urokosmos-1"></script>
   <script src="focus-design.js?v=career-compact-1"></script>
@@ -249,7 +249,7 @@
 <script src="career-video.js?v=career-wave-4"></script>
 <script src="popup-image-edges.js?v=1"></script>
 <script>(()=>{const bar=document.querySelector("header.topbar");let queued=false;function sync(){queued=false;const y=window.scrollY;bar.classList.toggle("nav-compact",y>90||(bar.classList.contains("nav-compact")&&y>35));}window.addEventListener("scroll",()=>{if(!queued){queued=true;requestAnimationFrame(sync);}},{passive:true});sync();})();</script>
-<script src="ai-workflow.js?v=3"></script>
+<script src="ai-workflow.js?v=workflow-refine-2"></script>
 <script src="skull-particles.js?v=1"></script>
 <script src="soft-motion.js?v=1"></script>
 <script src="assets/chatpot/chatpot.js?v=8" defer></script>
@@ -263,6 +263,9 @@
  }
  mobile.addEventListener("change",arrange);arrange();
 })();
+</script>
+<script>
+(()=>{const ns="http://www.w3.org/2000/svg";function replaceArrows(root){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode()){const n=walker.currentNode;if(n.data.includes("↗")&&n.parentElement&&!n.parentElement.closest("script,style,textarea,input,svg"))nodes.push(n);}for(const n of nodes){const f=document.createDocumentFragment();n.data.split("↗").forEach((part,i)=>{if(i){const svg=document.createElementNS(ns,"svg");svg.setAttribute("class","curved-link-arrow");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","1.4");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");const p=document.createElementNS(ns,"path");p.setAttribute("d","M5 19Q5 8 19 8M14 3l5 5-5 5");svg.append(p);f.append(svg);}f.append(document.createTextNode(part));});n.replaceWith(f);}}replaceArrows(document.body);new MutationObserver(records=>{for(const r of records){if(r.type==="characterData"){if(r.target.parentElement)replaceArrows(r.target.parentElement);}else for(const n of r.addedNodes){if(n.nodeType===1)replaceArrows(n);else if(n.nodeType===3&&n.data.includes("↗")&&n.parentElement)replaceArrows(n.parentElement);}}}).observe(document.body,{subtree:true,childList:true,characterData:true});})();
 </script>
 </body>
 </html>
