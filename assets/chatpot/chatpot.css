@@ -54,3 +54,10 @@ html[data-theme=light] #cp-log,html[data-theme=light] #cp-input{scrollbar-color:
 #chatpot[data-ai=online] #cp-send{background-size:180% 195%}
 #cp-log .cp-bot:last-child{position:relative;margin-bottom:12px}
 #cp-log .cp-bot:last-child::after{content:"";position:absolute;left:15px;bottom:-12px;width:24px;height:15px;background:#edbd9b;clip-path:polygon(0 0,100% 0,25% 100%);pointer-events:none}
+
+/* Extend the latest speech tail across the composer divider without clipping. */
+#cp-log .cp-bot:last-child::after{display:none}
+#cp-log .cp-bot:last-child{margin-bottom:0}
+#cp-live{position:relative}
+#cp-log:has(.cp-bot:last-child)+#cp-live::before{content:"";position:absolute;left:36px;top:-15px;width:42px;height:42px;background:#edbd9b;clip-path:polygon(0 0,100% 0,38% 100%);pointer-events:none;z-index:2}
+@media(max-width:600px),(pointer:coarse){#cp-log:has(.cp-bot:last-child)+#cp-live::before{left:29px;width:32px;height:30px}}
