@@ -227,6 +227,36 @@
   "region": [
     "raum karlsruhe",
     "wohnregion",
-    "standort"
+    "standort",
+    "wohnort",
+    "wo wohnt",
+    "wo lebt",
+    "woher kommt"
+  ],
+  "alter": [
+    "alter",
+    "wie alt",
+    "geboren",
+    "geburtsjahr",
+    "geburtsmonat",
+    "geburtstag",
+    "jahrgang"
+  ],
+  "familienstand": [
+    "familienstand",
+    "ledig",
+    "verheiratet",
+    "ehe"
+  ],
+  "mobilitaet": [
+    "umziehen",
+    "umzug",
+    "umzugsbereit",
+    "umzugsbereitschaft",
+    "räumlich flexibel",
+    "mobilität",
+    "ortsgebunden",
+    "standortwechsel",
+    "örtlich flexibel"
   ]
 }
