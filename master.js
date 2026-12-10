@@ -144,7 +144,7 @@
       const b=document.createElement("button");b.type="button";b.className="reference-list-item";b.setAttribute("aria-pressed","false");
       const date=document.createElement("small");date.textContent=c.org;
       const name=document.createElement("strong");name.textContent=c.title;
-      const marker=document.createElement("span");marker.className="reference-list-arrow";marker.setAttribute("aria-hidden","true");marker.textContent="↗";
+      const marker=document.createElement("span");marker.className="reference-list-arrow";marker.setAttribute("aria-hidden","true");marker.innerHTML="<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19Q5 8 19 8M14 3l5 5-5 5\"/></svg>";
       b.append(date,name,marker);nav.append(b);
       b.addEventListener("click",()=>choose(i,true));return b;
     });
