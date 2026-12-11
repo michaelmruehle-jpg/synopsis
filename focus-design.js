@@ -157,7 +157,7 @@
   function add(e,card,category,kind="",imagePath=""){
    const row=document.createElement("div");row.className="career-row";row.dataset.kind=kind;row.dataset.category=category;row.dataset.visual=imagePath||"";row.dataset.logos=JSON.stringify(stationLogos(e));
    const marker=document.createElement("button");marker.type="button";marker.className="career-year";marker.textContent=e.period.replace("Seit 01/","Seit ").replace(" bis "," / ");marker.setAttribute("aria-label",e.period+" "+e.role);
-   const meta=card.querySelector(".project-meta span:last-child");if(meta)meta.textContent=e.org;
+   const meta=card.querySelector(".project-meta");if(meta){meta.replaceChildren();const dot=document.createElement("span");dot.className="career-station-dot";dot.setAttribute("aria-hidden","true");const label=document.createElement("span");label.textContent=e.org||"";meta.append(dot,label);}
    const kv=document.createElement("div");kv.className="career-keyvisual career-logo-holder";if(!stationLogos(e).length)kv.hidden=true;
    card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label",e.role+" – Details");card.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&!card.dataset.reflectionBound){ev.preventDefault();card.click();}});row.append(card,marker,kv);rows.push(row);
    row.addEventListener("pointerenter",e=>{if(!compact.matches&&e.pointerType!=="touch"){locked=false;activate(row);}});row.addEventListener("pointerleave",schedule);
