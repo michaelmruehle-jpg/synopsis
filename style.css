@@ -2074,3 +2074,10 @@ html[data-theme="light"] .art-profile-link{color:#17666b}
 @keyframes giggleFocus{0%,20%,100%{filter:blur(0)}45%,55%,70%{filter:blur(3px)}}
 @media(max-width:600px){.giggle-dialog .art-series-track{gap:6px}}
 @media(prefers-reduced-motion:reduce){.giggle-focus>img{animation:none!important;filter:none!important}}
+
+/* Carlsen: a textured copper island behind the existing fine orbit. */
+.carlsen-new-montage img:nth-child(2),.carlsen-new-montage img:nth-child(3){translate:-12% 0}
+.carlsen-new-montage::after{content:"";position:absolute;inset:5% 7% 3% 15%;z-index:-2;pointer-events:none;border-radius:43% 57% 38% 62% / 58% 39% 61% 42%;background-image:linear-gradient(125deg,#24120888,#7e452b35),url("assets/Kupferstruktur.jpg");background-size:cover,190% 240%;background-position:center,50% var(--carlsen-copper-y,50%);box-shadow:inset 0 0 35px #2c160c44;animation:editorialContour 14s ease-in-out infinite alternate}
+html[data-theme="light"] .carlsen-new-montage::after{background-image:linear-gradient(125deg,#ffe6cb66,#d8a37b22),url("assets/Kupferstruktur.jpg")}
+@media(max-width:750px){.carlsen-new-montage img:nth-child(2),.carlsen-new-montage img:nth-child(3){translate:-6% 0}.carlsen-new-montage::after{inset:7% 5% 5% 12%}}
+@media(prefers-reduced-motion:reduce){.carlsen-new-montage::after{animation:none;background-position:center,50% 50%}}
