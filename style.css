@@ -2173,3 +2173,7 @@ html[data-theme="light"] .scene-panel:has(>.hero-layout)::after,html[data-theme=
 /* Overscan prevents exposed edges during inverse pointer movement. */
 .scene-panel:has(>.hero-layout)::after{background-size:cover;background-size:max(120vw, 180vh) auto}
 @media(max-width:750px),(pointer:coarse){.scene-panel:has(>.hero-layout)::after,.scene-panel:has(>.contact-scene)::after{background-size:cover}}
+
+/* Viewport depth of field for straight and curved copper dividers. */
+html .copper-ribbon,html[data-theme="light"] .copper-ribbon{filter:blur(var(--ribbon-depth-blur,0px));opacity:var(--ribbon-depth-opacity,1)}
+@media(prefers-reduced-motion:reduce){html .copper-ribbon,html[data-theme="light"] .copper-ribbon{filter:none;opacity:1}}
