@@ -77,6 +77,8 @@
 }
   </script>
 <link rel="stylesheet" href="berthold/theme.css?v=1">
+<link rel="stylesheet" href="assets/chatpot/chatpot.css?v=final-polish-1">
+<style>#chatpot .cp-jump{display:none!important}.berthold-learning{display:grid;grid-template-columns:minmax(0,1fr) minmax(0, .45fr);align-items:center;gap:2rem}.berthold-learning img{width:100%;max-height:300px;object-fit:contain}.berthold-details>summary:has(.science-disclosure-icon){list-style:none;display:flex;align-items:center;gap:.65rem}.berthold-details>summary:has(.science-disclosure-icon)::-webkit-details-marker{display:none}.berthold-details .science-disclosure-icon{width:24px;height:24px;flex:none;transition:transform .2s}.berthold-details[open]>summary .science-disclosure-icon{transform:rotate(90deg)}@media(max-width:750px){.berthold-learning{grid-template-columns:1fr;gap:.5rem}.berthold-learning img{max-height:190px}}@media(prefers-reduced-motion:reduce){.berthold-details .science-disclosure-icon{transition:none}}</style>
 </head>
 <body>
   <a class="portfolio-skip" href="/synopsis/berthold/#top">Zum Hauptinhalt springen</a>
@@ -194,7 +196,7 @@
         <p><strong>Print und Inhouse-Marketing.</strong> Bei convergo und Scherer gehörten Layout, Typografie, Bildbearbeitung und Druckproduktion ebenso zu meiner Arbeit wie die Gestaltung digitaler Werbemittel. Dafür nutze ich vor allem InDesign, Photoshop und Illustrator.</p>
         <p><strong>Markenführung und digitale Plattformen.</strong> Für Scherer und MedX entstanden Markenarchitekturen, Key Visuals und WordPress-Portale, unter anderem für Haarfreiheit, XENOgel Technology, ink free, Kryolipolyse, ntmc und scin concept. Zu meiner Arbeit gehörten außerdem Kampagnenplanung, Social-Media-Reels, responsive Webgestaltung, Mitarbeiterportale, Backend-Pflege und die Abstimmung mit externen Dienstleistern.</p>
         <p><strong>Fachkommunikation.</strong> Über die unten gezeigten Projekte hinaus gehören Arbeiten für Lipoid, KIT und WEFRA LIFE zu meinen Referenzen. Bei der Wissenschaftsagentur convergo recherchierte ich Fachthemen, bereitete Inhalte redaktionell auf und gestaltete unter anderem Fach- und Mitgliederpublikationen.</p>
-      <p><strong>Web und CMS.</strong> Mit WordPress und HTML bin ich vertraut. TYPO3 ist für mich neu; meine Erfahrung mit Backend-Pflege und KI-assistierter Entwicklung interaktiver Anwendungen ist eine gute Grundlage für die Einarbeitung.</p></div>
+      <p><strong>Web und CMS.</strong> Mit WordPress, HTML und der Pflege von Website-Inhalten bin ich vertraut. Bei VOREST entwickle ich außerdem interaktive Lernanwendungen mit KI-Unterstützung.</p></div>
       </div>
       </section>
     <div class="copper-ribbon ribbon-alt ai-section-ribbon" aria-hidden="true"><div class="copper-reflection" data-copper-parallax="-.22"></div><div class="copper-sheen" data-copper-sheen="0.45"></div></div>
@@ -229,7 +231,7 @@
     </section>
     <div class="copper-ribbon ribbon-alt ai-section-ribbon" aria-hidden="true"><div class="copper-reflection" data-copper-parallax=".25"></div><div class="copper-sheen" data-copper-sheen="0.45"></div></div>
     <section class="work-section ai-production-section" id="ki-medienproduktion" data-scene="design" aria-label="Generative KI und Medienproduktion">
-      <h2>Schulungsmedien und digitale Lernformate</h2><p class="berthold-note">Bei Haarfreiheit unterstützte ich die Qualifizierung von Mitarbeitern im Umgang mit Licht- und Lasergeräten. Bei VOREST entwickle ich heute interaktive Lernmedien für ISO-Normen. Auch die verständliche Aufbereitung technischer Schulungsinhalte bei Berthold interessiert mich. Meine bisherige Erfahrung betrifft optische Strahlung, nicht den Schutz vor ionisierender Strahlung.</p><details class="berthold-details"><summary>Einblick in meine KI-gestützte Medienproduktion</summary><div class="float-cluster" id="projectsGrid"></div>
+      <div class="berthold-learning"><div><h2>Schulungsmedien und digitale Lernformate</h2><p class="berthold-note">Bei Haarfreiheit unterstützte ich die Qualifizierung von Mitarbeitern im Umgang mit Licht- und Lasergeräten. Bei VOREST entwickle ich heute interaktive Lernmedien für ISO-Normen. Auch die verständliche Aufbereitung technischer Schulungsinhalte bei Berthold interessiert mich. Meine bisherige Erfahrung betrifft optische Strahlung, nicht den Schutz vor ionisierender Strahlung.</p></div><img src="assets/E-Learning.png" alt="" loading="lazy" decoding="async"></div><details class="berthold-details"><summary><svg class="science-disclosure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5Q7 5 7 6.5V17.5Q7 19 8.5 18L18 12.8Q19.3 12 18 11.2Z"/></svg>Einblick in meine KI-gestützte Medienproduktion</summary><div class="float-cluster" id="projectsGrid"></div>
       <section id="aiWorkflow" class="ai-workflow" aria-labelledby="aiWorkflowTitle"></section></details>
     </section>
 
@@ -297,7 +299,7 @@
   </div>
 
   <script src="data.js?v=editorial-human-1"></script>
-  <script src="berthold/profile.js?v=1"></script>
+  <script src="berthold/profile.js?v=2"></script>
 <script src="engine.js?v=recruiting-1"></script>
   <script src="berthold/finish.js?v=1"></script>
 <script src="master.js?v=scene-refine-1"></script>
@@ -329,5 +331,6 @@
 (()=>{const ns="http://www.w3.org/2000/svg";function replaceArrows(root){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode()){const n=walker.currentNode;if(n.data.includes("↗")&&n.parentElement&&!n.parentElement.closest("script,style,textarea,input,svg"))nodes.push(n);}for(const n of nodes){const f=document.createDocumentFragment();n.data.split("↗").forEach((part,i)=>{if(i){const svg=document.createElementNS(ns,"svg");svg.setAttribute("class","curved-link-arrow");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","1.4");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");const p=document.createElementNS(ns,"path");p.setAttribute("d","M5 19Q5 8 19 8M14 3l5 5-5 5");svg.append(p);f.append(svg);}f.append(document.createTextNode(part));});n.replaceWith(f);}}replaceArrows(document.body);new MutationObserver(records=>{for(const r of records){if(r.type==="characterData"){if(r.target.parentElement)replaceArrows(r.target.parentElement);}else for(const n of r.addedNodes){if(n.nodeType===1)replaceArrows(n);else if(n.nodeType===3&&n.data.includes("↗")&&n.parentElement)replaceArrows(n.parentElement);}}}).observe(document.body,{subtree:true,childList:true,characterData:true});})();
 </script>
 <script src="editorial-motion.js?v=ribbon-depth-1" defer></script>
+<script src="assets/chatpot/chatpot.js?v=final-polish-1" defer></script>
 </body>
 </html>
