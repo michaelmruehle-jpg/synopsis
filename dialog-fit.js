@@ -23,7 +23,7 @@
  }
  function schedule(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>document.querySelectorAll(selector).forEach(fit));}
  const observer=new MutationObserver(records=>{if(records.some(r=>r.target.matches?.(selector)))schedule();});
- document.querySelectorAll(selector).forEach(d=>observer.observe(d,{attributes:true,attributeFilter:["open"]}));
+ observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:["open"]});
  document.addEventListener("load",e=>{if(e.target.closest?.(selector))schedule();},true);
  document.addEventListener("loadedmetadata",e=>{if(e.target.closest?.(selector))schedule();},true);
  window.addEventListener("resize",schedule);window.visualViewport?.addEventListener("resize",schedule);
