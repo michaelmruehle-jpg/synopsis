@@ -2111,3 +2111,9 @@ html[data-theme="light"] .science-disclosure-icon{color:#17666b}
 .ai-section-ribbon:has(+ #ki-medienproduktion){margin-bottom:.5rem}
 #ki-medienproduktion{margin-top:clamp(.65rem,1.5vw,1.25rem);padding-top:0}
 #ki-medienproduktion #projectsGrid{margin-top:.65rem}
+
+.carlsen-new-montage img:nth-child(2),.carlsen-new-montage img:nth-child(3){translate:-26% 0}
+.giggle-dialog .art-series-track>.giggle-comic-panels{grid-column:1/-1;width:100%;height:auto;max-height:48dvh;aspect-ratio:auto;object-fit:contain;border-radius:20px;animation:none;filter:none}
+.giggle-focus>img:nth-child(2){animation:giggleFocus 8s ease-in-out -4s infinite}
+@media(max-width:750px){.carlsen-new-montage img:nth-child(2),.carlsen-new-montage img:nth-child(3){translate:-13% 0}}
+@media(prefers-reduced-motion:reduce){.giggle-focus>img:nth-child(2){animation:none}}
