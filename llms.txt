@@ -1,0 +1,10 @@
+# Michael Rühle – Berufliches Portfolio
+
+> Kommunikationsdesigner und Diplom-Biologe. Berufserfahrung seit 2012.
+
+## Profil
+- [Visuelles Portfolio](https://michaelmruehle-jpg.github.io/synopsis/)
+- [Statisches berufliches Profil](https://michaelmruehle-jpg.github.io/synopsis/profil.html)
+- [Strukturierte Profildaten](https://michaelmruehle-jpg.github.io/synopsis/profil.json)
+
+Die Website ist nicht zur Suchmaschinenindexierung vorgesehen. Diese Datei dient der Orientierung bei gezieltem Zugriff.
