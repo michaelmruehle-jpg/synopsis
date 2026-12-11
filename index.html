@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("synopsis-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
-  <link rel="stylesheet" href="style.css?v=editorial-motion-3" />
+  <link rel="stylesheet" href="style.css?v=editorial-motion-4" />
   <link rel="stylesheet" href="assets/chatpot/chatpot.css?v=invite-2" />
 </head>
 <body>
@@ -267,6 +267,6 @@
 <script>
 (()=>{const ns="http://www.w3.org/2000/svg";function replaceArrows(root){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode()){const n=walker.currentNode;if(n.data.includes("↗")&&n.parentElement&&!n.parentElement.closest("script,style,textarea,input,svg"))nodes.push(n);}for(const n of nodes){const f=document.createDocumentFragment();n.data.split("↗").forEach((part,i)=>{if(i){const svg=document.createElementNS(ns,"svg");svg.setAttribute("class","curved-link-arrow");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","1.4");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");const p=document.createElementNS(ns,"path");p.setAttribute("d","M5 19Q5 8 19 8M14 3l5 5-5 5");svg.append(p);f.append(svg);}f.append(document.createTextNode(part));});n.replaceWith(f);}}replaceArrows(document.body);new MutationObserver(records=>{for(const r of records){if(r.type==="characterData"){if(r.target.parentElement)replaceArrows(r.target.parentElement);}else for(const n of r.addedNodes){if(n.nodeType===1)replaceArrows(n);else if(n.nodeType===3&&n.data.includes("↗")&&n.parentElement)replaceArrows(n.parentElement);}}}).observe(document.body,{subtree:true,childList:true,characterData:true});})();
 </script>
-<script src="editorial-motion.js?v=2" defer></script>
+<script src="editorial-motion.js?v=3" defer></script>
 </body>
 </html>
