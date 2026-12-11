@@ -3,12 +3,12 @@
  const root=document.getElementById("bookShowcase");if(!root)return;
  const books=[
   [
-    "Liquid",
-    "Herbert Genzmer",
-    "assets/design/Liquid-Thriller-Award-Still-Life.png",
-    true,
-    "Thriller",
-    "Liquid"
+    "#DDR",
+    "",
+    "assets/design/Hash_DDR_Holger.jpg",
+    false,
+    "",
+    "Hashtag-DDR"
   ],
   [
     "Der gestohlene Mohairpullover",
@@ -104,12 +104,13 @@
  const close=document.createElement("button");close.type="button";close.className="work-close";close.textContent="Schließen ×";
  const large=document.createElement("img"),caption=document.createElement("p");const genre=document.createElement("p");genre.style.cssText="font-size:.9rem;margin:.4rem auto;text-align:center;color:var(--text-muted);";const link=document.createElement("a");link.target="_blank";link.rel="noopener noreferrer";link.textContent="Zum Buch beim SOLIBRO Verlag ↗";link.style.cssText="display:block;width:fit-content;margin:1rem auto .3rem;padding:.45rem 1rem;border:1px solid currentColor;border-radius:999px;color:var(--copper-light);text-decoration:none;font-size:.86rem;";dialog.append(close,large,caption,genre,link);document.body.append(dialog);
  close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});dialog.addEventListener("close",()=>large.removeAttribute("src"));
+ root.querySelector(".book-feature-open")?.addEventListener("click",()=>{large.src="assets/design/Liquid-Thriller-Award-Still-Life.png";large.alt="Liquid";caption.textContent="Liquid · Herbert Genzmer · SOLIBRO Verlag";genre.textContent="Thriller · Ausgezeichnet mit dem Bloody Cover 2023";link.href="https://www.solibro.de/buecher/Liquid";dialog.showModal();});
  books.forEach(([title,author,url,award,category,slug],i)=>{
   const card=document.createElement("button");card.type="button";card.className="book-piece"+(award?" book-award":"");card.setAttribute("aria-label",title+" in Großansicht");
   card.style.setProperty("--tilt",["-3deg","5deg","-7deg","4deg","-4deg","5deg","-3deg"][i%7]);card.style.setProperty("--delay",(-i*2.7)+"s");
   const cover=document.createElement("span");cover.className="book-object";
   const img=document.createElement("img");img.alt=title;img.loading="lazy";img.decoding="async";img.addEventListener("error",()=>{card.remove();},{once:true});img.src=url;
-  cover.append(img);const label=document.createElement("span");label.className="book-caption";const name=document.createElement("strong"),sub=document.createElement("small");name.textContent=title;sub.textContent=award?author+" · Bloody Cover 2023":author;label.append(name,sub);card.append(cover,label);stage.append(card);
-  const show=()=>{large.src=url;large.alt=title;caption.textContent=title+" · "+author+" · SOLIBRO Verlag";genre.textContent=category+(award?" · Ausgezeichnet mit dem Bloody Cover 2023":"");link.href="https://www.solibro.de/buecher/"+slug;dialog.showModal();};card.addEventListener("click",show);if(award){root.querySelector(".book-feature-open")?.addEventListener("click",show);card.classList.remove("book-award");}
+  cover.append(img);const label=document.createElement("span");label.className="book-caption";const name=document.createElement("strong"),sub=document.createElement("small");name.textContent=title;sub.textContent=award?author+" · Bloody Cover 2023":author;label.append(name);if(author)label.append(sub);card.append(cover,label);stage.append(card);
+  const show=()=>{large.src=url;large.alt=title;caption.textContent=[title,author,"SOLIBRO Verlag"].filter(Boolean).join(" · ");genre.textContent=category+(award?" · Ausgezeichnet mit dem Bloody Cover 2023":"");link.href="https://www.solibro.de/buecher/"+slug;dialog.showModal();};card.addEventListener("click",show);if(award){root.querySelector(".book-feature-open")?.addEventListener("click",show);card.classList.remove("book-award");}
  });
 })();
