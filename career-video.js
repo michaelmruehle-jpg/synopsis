@@ -7,8 +7,8 @@
  const root=document.createElement("div");root.className="career-video-background";root.setAttribute("aria-hidden","true");panel.prepend(root);panel.classList.add("career-video-panel");
  const mobile=matchMedia("(max-width:750px)"),reduced=matchMedia("(prefers-reduced-motion: reduce)");
  const sources=["assets/WaberFloaty1.mp4","assets/WaberFloaty2.mp4"];
- let channels=[],visible=false,raf=0,epoch=0;
- function dispose(){epoch++;cancelAnimationFrame(raf);raf=0;for(const c of channels)for(const v of c.videos){v.pause();v.removeAttribute("src");v.load();}channels=[];root.replaceChildren();}
+ let channels=[],visible=false,raf=0;
+ function dispose(){cancelAnimationFrame(raf);raf=0;for(const c of channels)for(const v of c.videos){v.pause();v.removeAttribute("src");v.load();}channels=[];root.replaceChildren();}
  function createChannel(src,index){
    const el=document.createElement("div");el.className="career-video-side career-video-side-"+index;
    const videos=(mobile.matches?[0]:[0,1]).map(i=>{const v=document.createElement("video");v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload="metadata";v.disablePictureInPicture=true;v.tabIndex=-1;v.loop=mobile.matches;v.src=src;v.style.opacity=i?"0":"1";el.append(v);return v;});
@@ -25,7 +25,7 @@
    play(v).then(ok=>{if(!ok)c.started=false;});
  }
  function tick(now){
-   raf=0;if(!visible||reduced.matches)return;
+   raf=0;if(!visible||reduced.matches||document.hidden||root.style.visibility==="hidden"){pause();return;}
    channels.forEach(c=>{
      start(c);if(!c.started||c.videos.length===1)return;
      const a=c.videos[c.active],next=c.videos[1-c.active],d=a.duration;
@@ -43,7 +43,7 @@
        if(p>=1){a.pause();a.currentTime=0;a.style.opacity="0";next.style.opacity="1";c.active=1-c.active;c.transition=null;c.el.style.setProperty("--career-loop-blur","0px");}
      }else if(!c.transition){
        const phase=a.currentTime/d;
-       const depth=mobile.matches?1.5:2+6*(.5+.5*Math.cos((phase+(c.index===1?.5:0))*Math.PI*2));
+       const depth=2+6*(.5+.5*Math.cos((phase+(c.index===1?.5:0))*Math.PI*2));
        c.el.style.setProperty("--career-depth-blur",depth.toFixed(2)+"px");
        if(a.ended){a.currentTime=0;play(a);}
      }
@@ -75,7 +75,7 @@
    root.style.setProperty("--career-fixed-clip","polygon("+coords(upper).concat(coords(lower).reverse()).join(",")+")");
    const first=origin+Math.min(...upper),last=origin+Math.max(...lower);
    root.style.visibility=last<=0||first>=vh?"hidden":"visible";
-   if(last<=-400||first>=vh+400){if(raf)pause();}else if(visible&&!document.hidden&&!raf)resume();
+   if(last<=0||first>=vh){if(raf)pause();}else if(visible&&!document.hidden&&!raf)resume();
  }
  function scheduleClip(){if(!clipRaf)clipRaf=requestAnimationFrame(clipToSection);}
  window.addEventListener("scroll",scheduleClip,{passive:true});window.addEventListener("resize",scheduleClip);window.visualViewport?.addEventListener("resize",scheduleClip);const clipObserver=new ResizeObserver(scheduleClip);clipObserver.observe(panel);const timeline=section.querySelector("#timelineCluster");if(timeline)clipObserver.observe(timeline);panel.addEventListener("sceneedgeschange",scheduleClip);clipToSection();
