@@ -2070,7 +2070,7 @@ html[data-theme="light"] .art-profile-link{color:#17666b}
 .giggle-dialog .art-series-track>img{height:auto;aspect-ratio:1;object-fit:contain;border-radius:50%;width:100%}
 .giggle-dialog .art-series-nav{display:none}
 .giggle-focus>img:first-child{animation:giggleFocus 8s ease-in-out infinite}
-.giggle-focus>img:last-child{animation:giggleFocus 8s ease-in-out infinite reverse}
-@keyframes giggleFocus{0%,100%{filter:blur(0)}45%,55%{filter:blur(3px)}}
+.giggle-focus>img:last-child{animation:giggleFocus 8s ease-in-out -4s infinite}
+@keyframes giggleFocus{0%,20%,100%{filter:blur(0)}45%,55%,70%{filter:blur(3px)}}
 @media(max-width:600px){.giggle-dialog .art-series-track{gap:6px}}
 @media(prefers-reduced-motion:reduce){.giggle-focus>img{animation:none!important;filter:none!important}}
