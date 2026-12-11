@@ -6,6 +6,11 @@
    if(!dialog.open)return;
    const media=dialog.querySelector(":scope > img,:scope > video,:scope > .video-reference-player");if(!media)return;
    dialog.style.removeProperty("--fit-media-height");dialog.classList.remove("fit-side");
+   if(dialog.classList.contains("gallery-image-dialog")){
+     const extra=dialog.querySelector(":scope > div:not([hidden])");
+     if(extra&&matchMedia("(min-width:751px)").matches&&(dialog.classList.contains("heart-dialog")||media.naturalHeight>media.naturalWidth*.85||dialog.scrollHeight>dialog.clientHeight+30))dialog.classList.add("fit-side");
+     return; // preserve readable image size; allow vertical scrolling if needed
+   }
    const overflow=()=>Math.max(0,dialog.scrollHeight-dialog.clientHeight);
    let excess=overflow();
    if(excess>90&&dialog.classList.contains("gallery-image-dialog")&&matchMedia("(min-width:751px)").matches&&dialog.querySelector(":scope > div:not([hidden])")){dialog.classList.add("fit-side");excess=overflow();}
