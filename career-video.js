@@ -51,7 +51,7 @@
    raf=requestAnimationFrame(tick);
  }
  function resume(){
-   if(!visible||reduced.matches)return;
+   if(!visible||reduced.matches||document.hidden||root.style.visibility==="hidden")return;
    if(!channels.length){channels=[createChannel(sources[0],0)];if(!mobile.matches)channels.push(createChannel(sources[1],1));}
    channels.forEach(c=>{if(c.started){play(c.videos[c.active]);if(c.transition&&!c.transition.pending){c.transition.start=performance.now();play(c.videos[1-c.active]);}}});
    if(!raf)raf=requestAnimationFrame(tick);
@@ -75,6 +75,7 @@
    root.style.setProperty("--career-fixed-clip","polygon("+coords(upper).concat(coords(lower).reverse()).join(",")+")");
    const first=origin+Math.min(...upper),last=origin+Math.max(...lower);
    root.style.visibility=last<=0||first>=vh?"hidden":"visible";
+   if(last<=-400||first>=vh+400){if(raf)pause();}else if(visible&&!document.hidden&&!raf)resume();
  }
  function scheduleClip(){if(!clipRaf)clipRaf=requestAnimationFrame(clipToSection);}
  window.addEventListener("scroll",scheduleClip,{passive:true});window.addEventListener("resize",scheduleClip);window.visualViewport?.addEventListener("resize",scheduleClip);const clipObserver=new ResizeObserver(scheduleClip);clipObserver.observe(panel);const timeline=section.querySelector("#timelineCluster");if(timeline)clipObserver.observe(timeline);panel.addEventListener("sceneedgeschange",scheduleClip);clipToSection();
