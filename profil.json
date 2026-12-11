@@ -1,0 +1,126 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Michael Rühle",
+  "url": "https://michaelmruehle-jpg.github.io/synopsis/",
+  "jobTitle": "Kommunikationsdesigner und Diplom-Biologe",
+  "description": "Kommunikationsdesigner und Diplom-Biologe (KIT, 1,0) mit Berufserfahrung seit 2012 in Wissenschaftskommunikation, visuellem Marketing und digitaler Medienproduktion. Seit Januar 2026 E-Learning, Video, Grafik und Animation mit Schwerpunkten in interaktiven Lernformaten und KI-gestützten Produktionsabläufen.",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "VOREST AG"
+  },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Karlsruher Institut für Technologie (KIT)"
+  },
+  "knowsAbout": [
+    "Kommunikationsdesign",
+    "Graphic Design",
+    "Visual Communication",
+    "Corporate Design",
+    "Brand Design",
+    "Editorial Design",
+    "Wissenschaftskommunikation",
+    "Medical Illustration",
+    "Scientific Visualization",
+    "E-Learning",
+    "Instructional Design",
+    "Scenario-based Learning",
+    "Motion Design",
+    "3D Visualization",
+    "CGI",
+    "Webdesign",
+    "UX/UI",
+    "WordPress",
+    "Generative AI",
+    "ComfyUI",
+    "LoRA Training",
+    "Adobe Photoshop",
+    "Adobe Illustrator",
+    "Adobe InDesign",
+    "After Effects",
+    "Premiere Pro",
+    "Blender",
+    "Articulate Rise",
+    "AI-assisted Coding"
+  ],
+  "knowsLanguage": [
+    {
+      "@type": "Language",
+      "name": "Deutsch"
+    },
+    {
+      "@type": "Language",
+      "name": "Englisch"
+    }
+  ],
+  "award": "Bloody Cover 2023",
+  "region": "Raum Karlsruhe",
+  "languages": [
+    {
+      "language": "Deutsch",
+      "level": "Muttersprache"
+    },
+    {
+      "language": "Englisch",
+      "level": "Gute bis sehr gute Kenntnisse, auch im wissenschaftlichen Fachkontext"
+    },
+    {
+      "language": "Französisch",
+      "level": "Elementare Grundkenntnisse"
+    }
+  ],
+  "drivingLicence": "Klasse B",
+  "citizenship": "Deutsch",
+  "experience": [
+    {
+      "period": "Seit 01/2026",
+      "organization": "VOREST AG",
+      "role": "E-Learning: Video, Grafik & Animation",
+      "description": "Szenariobasierte Lernwelten für Qualitäts- und Umweltmanagement, lokale KI-Medienproduktion, Avatare und interaktive Lernmedien."
+    },
+    {
+      "period": "2021–2025",
+      "organization": "Scherer GmbH / MedX",
+      "role": "Visual Marketing & Kommunikationsdesign",
+      "description": "Branding, Kampagnen, WordPress, Print, Video und Dienstleistersteuerung."
+    },
+    {
+      "period": "2014–2021",
+      "organization": "convergo GmbH",
+      "role": "Mediengestaltung Print & Digital",
+      "description": "Medizinische und wissenschaftliche Infografiken, Editorial, CGI und Erkläranimationen."
+    },
+    {
+      "period": "2012–2014",
+      "organization": "convergo GmbH",
+      "role": "PR-Volontariat / Kommunikationsdesign",
+      "description": "Mitgliederjournal, wissenschaftliche Recherche, Infografiken und Grafikworkshops."
+    },
+    {
+      "period": "2011–2012",
+      "organization": "KIT, Botanisches Institut I",
+      "role": "Promotionsstudent",
+      "description": "Forschung und akademische Lehre; kein abgeschlossener Doktortitel."
+    },
+    {
+      "period": "Seit 2004",
+      "organization": "Freiberuflich",
+      "role": "Illustrator & Grafiker",
+      "description": "Buchcover, Charakterillustration und Gestaltung."
+    }
+  ],
+  "education": [
+    {
+      "period": "2006–2011",
+      "institution": "KIT",
+      "degree": "Diplom Biologie, 1,0 mit Auszeichnung"
+    },
+    {
+      "period": "2013–2014",
+      "institution": "sgd",
+      "degree": "Werbegrafik & Design, sehr gut"
+    }
+  ],
+  "careerInterest": "Visuelle Kommunikation, komplexe Fachinhalte und digitale Technologien – von der Konzeption bis zur Umsetzung."
+}
