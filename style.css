@@ -780,8 +780,8 @@ body[data-scene="art"] .ambient-reference {opacity:.14;}
 #designarbeiten .work-frame {border-radius:29% 33% 24% 31% / 28% 22% 30% 26%;}
 #wissenschaft .work-frame {border-color:#c4c6a755;background:radial-gradient(ellipse,#67795d20,#0a1210aa);}
 #illustration .work-frame {border-color:#dfb48b55;background:radial-gradient(ellipse at 30% 20%,#d89a6b26,#211018aa);}
-#illustration .work-piece:nth-child(odd) {transform:rotate(-1.5deg);}
-#illustration .work-piece:nth-child(even) {transform:rotate(1.5deg);}
+#illustration .work-piece:nth-child(odd) .work-frame {rotate:-1.5deg;}
+#illustration .work-piece:nth-child(even) .work-frame {rotate:1.5deg;}
 .work-more {display:block;margin:1.2rem auto 0;border:1px solid #bd886455;border-radius:999px;background:#1a110db0;color:var(--copper-light);font:inherit;font-size:.86rem;padding:.5rem 1.15rem;cursor:pointer;}
 .work-extra {margin-top:1.2rem;}
 @keyframes littleMedia {to {border-radius:43% 57% 51% 49% / 53% 40% 60% 47%;}}
