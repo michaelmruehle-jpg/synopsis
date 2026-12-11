@@ -2106,3 +2106,8 @@ html:not([data-theme="light"]) #skillLandscape::before{background:#100a07;opacit
 @media(hover:hover) and (pointer:fine){.science-origin:hover .science-disclosure-icon{transform:rotate(90deg);filter:drop-shadow(0 0 4px currentColor)}}
 html[data-theme="light"] .science-disclosure-icon{color:#17666b}
 @media(prefers-reduced-motion:reduce){.science-disclosure-icon{transition:none}}
+
+/* Tighten only the transition into generative AI production. */
+.ai-section-ribbon:has(+ #ki-medienproduktion){margin-bottom:.5rem}
+#ki-medienproduktion{margin-top:clamp(.65rem,1.5vw,1.25rem);padding-top:0}
+#ki-medienproduktion #projectsGrid{margin-top:.65rem}
