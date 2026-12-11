@@ -2010,3 +2010,11 @@ html[data-theme="light"] .book-publisher{border-color:#559da180}
 .hero-collaboration span{background:none;border-radius:0;padding:0;color:inherit;font-weight:inherit;line-height:inherit;text-wrap:balance}
 html[data-theme="light"] .hero-collaboration{color:#281a14;background:linear-gradient(#fff0db80,#fff0db80),url("assets/Kupferstruktur.jpg") center/cover;border-color:#bc906c}
 @media(max-width:750px){.hero-collaboration{width:min(82%,280px);min-height:90px;padding:20px 24px;font-size:1.05rem;line-height:1.16}}
+
+/* Move only the copper texture, not the lettering or organic contour. */
+.hero-collaboration{background-size:100% 100%,auto;background-size:100% 100%,cover;background-position:center,center}
+.hero-collaboration,html[data-theme="light"] .hero-collaboration{background-size:100% 100%,max(100%, 300px) auto;background-position:center,center calc(50% + var(--copper-parallax,0px))}
+.hero-collaboration{isolation:isolate;background:none!important;overflow:hidden}
+.hero-collaboration::before{content:"";position:absolute;inset:-28px;z-index:-1;pointer-events:none;background:linear-gradient(#21100855,#21100855),url("assets/Kupferstruktur.jpg") center/cover;transform:translateY(var(--copper-parallax,0px))}
+html[data-theme="light"] .hero-collaboration::before{background:linear-gradient(#fff0db80,#fff0db80),url("assets/Kupferstruktur.jpg") center/cover}
+@media(prefers-reduced-motion:reduce){.hero-collaboration::before{transform:none}}
