@@ -110,6 +110,6 @@
   const cover=document.createElement("span");cover.className="book-object";
   const img=document.createElement("img");img.alt=title;img.loading="lazy";img.decoding="async";img.addEventListener("error",()=>{card.remove();},{once:true});img.src=url;
   cover.append(img);const label=document.createElement("span");label.className="book-caption";const name=document.createElement("strong"),sub=document.createElement("small");name.textContent=title;sub.textContent=award?author+" · Bloody Cover 2023":author;label.append(name,sub);card.append(cover,label);stage.append(card);
-  card.addEventListener("click",()=>{large.src=url;large.alt=title;caption.textContent=title+" · "+author+" · SOLIBRO Verlag";genre.textContent=category+(award?" · Ausgezeichnet mit dem Bloody Cover 2023":"");link.href="https://www.solibro.de/buecher/"+slug;dialog.showModal();});
+  const show=()=>{large.src=url;large.alt=title;caption.textContent=title+" · "+author+" · SOLIBRO Verlag";genre.textContent=category+(award?" · Ausgezeichnet mit dem Bloody Cover 2023":"");link.href="https://www.solibro.de/buecher/"+slug;dialog.showModal();};card.addEventListener("click",show);if(award){root.querySelector(".book-feature-open")?.addEventListener("click",show);card.classList.remove("book-award");}
  });
 })();
