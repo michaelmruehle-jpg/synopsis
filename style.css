@@ -2097,3 +2097,12 @@ html:not([data-theme="light"]) #skillLandscape::before{background:#100a07;opacit
 @keyframes skillsDot{0%{transform:scale(.8,1.15)}100%{transform:scale(1.2,.85)}}
 @media(max-width:750px){.skills-connector{display:none}}
 @media(prefers-reduced-motion:reduce){.skills-connector-dot,.skills-connector .skills-connector-glint{animation:none}.skills-connector-glint{display:none}}
+
+.science-origin summary{display:flex;align-items:center;gap:.45em;list-style:none}
+.science-origin summary::-webkit-details-marker{display:none}
+.science-origin summary::marker{content:""}
+.science-disclosure-icon{width:22px;height:22px;flex:none;color:var(--copper-light);transition:transform .35s ease,filter .35s ease;transform-origin:center}
+.science-origin[open] .science-disclosure-icon{transform:rotate(90deg)}
+@media(hover:hover) and (pointer:fine){.science-origin:hover .science-disclosure-icon{transform:rotate(90deg);filter:drop-shadow(0 0 4px currentColor)}}
+html[data-theme="light"] .science-disclosure-icon{color:#17666b}
+@media(prefers-reduced-motion:reduce){.science-disclosure-icon{transition:none}}
