@@ -272,6 +272,12 @@ const galleryGroups = [
    const pause=cd.querySelector(".geeks-pause"),geeks=cd.querySelector(".geeks-stage"),cb=cd.querySelector(".work-close");pause.addEventListener("click",()=>{const paused=geeks.classList.toggle("geeks-paused");pause.setAttribute("aria-pressed",String(paused));pause.textContent=paused?"Animation starten":"Animation pausieren";});document.body.append(cd);
    carlsen.addEventListener("click",()=>{cd.querySelectorAll("img[data-src]").forEach(im=>{if(!im.hasAttribute("src"))im.src=im.dataset.src;});cd.showModal();cb.focus();});cb.addEventListener("click",()=>cd.close());cd.addEventListener("click",e=>{if(e.target===cd)cd.close();});cd.addEventListener("close",()=>carlsen.focus());
    const street=document.createElement("section");street.className="streetart-feature";street.setAttribute("aria-label","Street Art und Graffiti");
+   const copperWave=document.createElement("div");copperWave.className="streetart-copper-wave";copperWave.setAttribute("aria-hidden","true");street.append(copperWave);
+   const reducedCopper=matchMedia("(prefers-reduced-motion: reduce)");let copperPending=false;
+   function paintCopper(){copperPending=false;const r=street.getBoundingClientRect();const vh=innerHeight;const center=r.top+r.height/2;const visible=r.top<vh*.62&&r.bottom>vh*.38;copperWave.classList.toggle("is-visible",visible);if(visible){const y=reducedCopper.matches?50:Math.max(0,Math.min(100,50+(vh/2-center)/Math.max(vh,r.height)*100));copperWave.style.setProperty("--street-copper-y",y+"%");}}
+   function scheduleCopper(){if(!copperPending){copperPending=true;requestAnimationFrame(paintCopper);}}
+   addEventListener("scroll",scheduleCopper,{passive:true});addEventListener("resize",scheduleCopper,{passive:true});new ResizeObserver(scheduleCopper).observe(street);scheduleCopper();
+
    const composition=document.createElement("button");composition.type="button";composition.className="streetart-composition";composition.setAttribute("aria-expanded","false");composition.setAttribute("aria-controls","streetartDetails");composition.setAttribute("aria-label","Street Art und Graffiti – Details anzeigen");
    const ring=document.createElement("span");ring.className="streetart-ring";ring.setAttribute("aria-hidden","true");composition.append(ring);
    for(const [file,cls,alt] of [["grumpy1.png","streetart-side streetart-left","Grumpy"],["graffiti_streetart_kollage.png","streetart-main","Collage eigener Street-Art- und Graffiti-Arbeiten"],["agony.png","streetart-side streetart-right","Agony"]]){
