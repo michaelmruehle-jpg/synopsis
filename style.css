@@ -2018,3 +2018,18 @@ html[data-theme="light"] .hero-collaboration{color:#281a14;background:linear-gra
 .hero-collaboration::before{content:"";position:absolute;inset:-28px;z-index:-1;pointer-events:none;background:linear-gradient(#21100855,#21100855),url("assets/Kupferstruktur.jpg") center/cover;transform:translateY(var(--copper-parallax,0px))}
 html[data-theme="light"] .hero-collaboration::before{background:linear-gradient(#fff0db80,#fff0db80),url("assets/Kupferstruktur.jpg") center/cover}
 @media(prefers-reduced-motion:reduce){.hero-collaboration::before{transform:none}}
+
+/* Bring the social composition together; place its orbit behind the artwork. */
+.haarfrei-feature::before{display:none}
+.haarfrei-composition{isolation:isolate}
+.haarfrei-icon-a{left:23%;top:20%}
+.haarfrei-icon-b{right:23%;bottom:16%}
+.haarfrei-composition>.editorial-orbit{inset:7% 8%;width:84%;height:86%}
+.haarfrei-composition>.editorial-orbit path{stroke-width:.7;stroke-opacity:.65}
+.haarfrei-composition>.editorial-orbit .orbit-glint{stroke-width:1;stroke-opacity:1}
+.skills-stilllife::before{display:none}
+#skillLandscape::before{inset:13% 10%;background:rgba(38,23,16,.48);border:0;filter:none;border-radius:44% 56% 48% 52% / 52% 43% 57% 48%;animation:editorialContour 16s ease-in-out infinite alternate;z-index:-2}
+html[data-theme="light"] #skillLandscape::before{background:rgba(111,143,136,.12)}
+#skillLandscape>.editorial-orbit{z-index:-1}
+@media(max-width:750px){.haarfrei-icon-a{left:20%;top:18%}.haarfrei-icon-b{right:20%;bottom:14%}#skillLandscape::before{inset:9% 7%;animation:none}}
+@media(prefers-reduced-motion:reduce){#skillLandscape::before{animation:none}}
