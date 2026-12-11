@@ -1,11 +1,10 @@
 window.PORTFOLIO_DATA = {
   basics: {
     name: "Michael Rühle",
-    birth: "25. August 1985, Karlsruhe",
-    location: "Mozartstraße 8, 76307 Karlsbad",
+    location: "Raum Karlsruhe",
     phone: "0172 / 735 75 88",
     email: "michael.m.ruehle@gmail.com",
-    availability: "Derzeit in ungekündigter Anstellung bei der VOREST AG · kurzfristiger Eintritt möglich."
+    availability: "Ich freue mich über den Austausch zu neuen beruflichen Perspektiven und Projekten."
   },
   variants: {
     default: {
@@ -130,9 +129,6 @@ window.PORTFOLIO_DATA = {
 /* Master-Portfolio: redaktionelle Erweiterung, Dezember 2026 */
 (() => {
   const d = window.PORTFOLIO_DATA;
-  d.basics.location = "Raum Karlsruhe";
-  delete d.basics.birth;
-  d.basics.availability = "Ich freue mich über den Austausch zu neuen beruflichen Perspektiven und Projekten.";
   Object.assign(d.variants.default, {
     label: "Kommunikationsdesign, digitale Medien und Wissensvermittlung",
     eyebrow: "Kommunikationsdesigner und Diplom-Biologe",
@@ -341,3 +337,7 @@ window.PORTFOLIO_DATA.software = [
     ]
   }
 ];
+
+/* Recruiting profile: verified personal qualifications and professional interests. */
+window.PORTFOLIO_DATA.basics.qualifications = "Deutsch: Muttersprache · Englisch: gute bis sehr gute Kenntnisse, auch im wissenschaftlichen Fachkontext · Französisch: elementare Grundkenntnisse · Führerschein Klasse B · deutsche Staatsangehörigkeit";
+window.PORTFOLIO_DATA.basics.careerInterest = "Aufgaben an der Schnittstelle von visueller Kommunikation, komplexen Fachinhalten und digitalen Technologien – von der Konzeption bis zur Umsetzung.";
