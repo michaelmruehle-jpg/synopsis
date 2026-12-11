@@ -2214,3 +2214,28 @@ html[data-theme="light"] .streetart-copper-wave.is-visible{opacity:.77}
 }
 .scene-panel:has(>#stationen){--career-bg:#130b08}
 html[data-theme="light"] .scene-panel:has(>#stationen){--career-bg:#fff}
+
+/* Mobile composition refinements; desktop hero and timeline remain unchanged. */
+.workflow-brewery-pair{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:8px;margin-top:8px;width:100%}
+.workflow-brewery-pair .workflow-mini-scenes{display:block;margin:0}
+.workflow-brewery-pair .workflow-brewery{width:100%;margin:0;order:0}
+.workflow-brewery-pair .workflow-brewery-logo{width:100%;max-height:150px}
+@media(max-width:750px){
+.hero-layout>.organic-blob>.blob-content{grid-template-areas:"eyebrow eyebrow" "headline headline" "portrait lead" "signature tags";align-items:start}
+.hero-layout .eyebrow{justify-content:center;text-align:center;width:100%}
+.hero-layout h1{text-align:center;justify-self:center;width:100%}
+.hero-layout .profile-signature{justify-self:center;align-self:start;width:min(95%,160px);margin-top:0}
+.hero-layout .hero-collaboration{margin-inline:auto}
+.hero-layout>.organic-blob>.blob-svg,#fokus .organic-blob>.blob-svg,#kontakt>.blob-svg{display:none}
+.hero-layout>.organic-blob,#fokus .organic-blob,#kontakt{border:1px solid #b7846155;border-radius:32px 38px 34px 40px;background:var(--net-surface)}
+#fokus .organic-blob:has(.keyvisual-blob-layout){padding:2rem 1.35rem}
+#projekte .projects-intro-visual::before,#projekte .projects-intro-visual::after{display:none}
+#projekte .projects-overview-layout>.projects-intro-visual img{width:clamp(128px,36vw,192px);max-height:156px}
+.workflow-brewery-pair .workflow-brewery-logo{max-height:135px}
+.video-grid>.video-reference:last-child:nth-child(odd),#artGallery .work-constellation>.work-piece:last-child:nth-child(odd){grid-column:1/-1;width:calc((100% - 14px)/2);justify-self:center;margin-inline:auto}
+#timelineCluster .career-row .project-meta{display:flex!important;font-size:.73rem;line-height:1.25;margin:0 0 .3rem;gap:5px;overflow-wrap:anywhere}
+#timelineCluster .career-row .project-meta .career-station-dot{flex-basis:5px;width:5px;height:5px}
+#timelineCluster .career-row .float-bubble{min-width:0;touch-action:manipulation}
+#timelineCluster .career-year{touch-action:manipulation}
+.career-detail-dialog{max-height:88dvh;overscroll-behavior:contain}
+}
