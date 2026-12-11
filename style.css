@@ -2132,3 +2132,21 @@ html[data-theme="light"] .science-disclosure-icon{color:#17666b}
 .art-bubble-zoom.is-pinned{pointer-events:auto;cursor:zoom-out;background:#120b0870}
 @media(max-width:750px){.art-bubble-grid{grid-template-columns:repeat(min(var(--art-cols),3),minmax(0,1fr))}.art-bubble-zoom img{max-width:88vw;max-height:72dvh}}
 @media(prefers-reduced-motion:reduce){.art-bubble-zoom{transition:none}}
+
+/* Consistent station markers and clear connector clearance. */
+#timelineCluster .career-row .project-meta{display:flex;align-items:center;gap:9px}
+.career-station-dot{display:inline-block;flex:0 0 8px;width:8px;height:8px;background:currentColor;border-radius:48% 52% 43% 57%;animation:visualMorph 7s ease-in-out infinite alternate}
+@media(min-width:751px){
+#timelineCluster .career-row{column-gap:24px}
+#timelineCluster .career-row .float-bubble{box-sizing:border-box;padding-inline:1.6rem}
+#timelineCluster .career-row.left .float-bubble{justify-self:end}
+#timelineCluster .career-row.right .float-bubble{justify-self:start}
+#timelineCluster .career-row .career-year::before{width:24px}
+#timelineCluster .career-row.left .career-year::after{right:calc(100% + 21px)}
+#timelineCluster .career-row.right .career-year::after{left:calc(100% + 21px)}
+#timelineCluster .career-row[data-kind="freelance"] .career-year{transform:translateX(12px)}
+#timelineCluster .career-row[data-kind="sgd"] .career-year{transform:translateX(-12px)}
+#timelineCluster .career-row[data-kind="sgd"] .float-bubble,#timelineCluster .career-row[data-kind="early"] .float-bubble{max-width:100%}
+}
+@media(max-width:750px){#timelineCluster .career-row .project-meta{display:none!important}}
+@media(prefers-reduced-motion:reduce){.career-station-dot{animation:none}}
