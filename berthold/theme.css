@@ -1,0 +1,80 @@
+html[data-theme="light"]{--text-main:#263047;--text-muted:#42547b;--copper-light:#495e8a;--petrol:#495e8a;--turquoise:#6f8dcf;--light-rim:#7494d9}
+html[data-theme="light"] #frameOutline2{stroke:#607bb5}
+html[data-theme="light"] #orbitOrb1,html[data-theme="light"] #orbitOrb2{fill:#6581bd}
+html[data-theme="light"] .profile-signature{color:#495e8a}
+html[data-theme="light"] .morph-bullet path{fill:#566ea2}
+html[data-theme="light"] .skill-orb,html[data-theme="light"] .reference-orb{border-color:#7495da}
+html[data-theme="light"] .skill-line-icon{stroke:#546b9d}
+html[data-theme="light"] .skill-link-path{stroke:#566ea2}
+html[data-theme="light"] .skill-link circle{fill:#5a73a8}
+html[data-theme="light"] .concept-visual{color:#495e8a}
+html[data-theme="light"] .concept-visual svg{stroke:#495e8a}
+html[data-theme="light"] .work-frame,html[data-theme="light"] #wissenschaft .work-frame,html[data-theme="light"] #illustration .work-frame{border-color:#7494d970}
+html[data-theme="light"] .work-more,html[data-theme="light"] .work-controls button,html[data-theme="light"] .work-close,html[data-theme="light"] .skill-switcher,html[data-theme="light"] .work-lightbox{color:#495e8a;border-color:#7495da}
+html[data-theme="light"] .skill-switcher button[aria-pressed="true"]{color:#344262;border-color:#7495da}
+html[data-theme="light"] .skill-switcher button:hover:not([aria-pressed="true"]){color:#495e8a}
+html[data-theme="light"] .career-year,html[data-theme="light"] #timelineCluster .career-branch .career-year{color:#495e8a;border-color:#6784c2}
+html[data-theme="light"] #timelineCluster .career-branch .float-bubble,html[data-theme="light"] .freelance-note{border-color:#7a9ce5}
+html[data-theme="light"] .career-year::before{background:#6480bc}
+html[data-theme="light"] .career-year::after,html[data-theme="light"] .freelance-dot{background:#566ea2;box-shadow:0 0 4px #6f8dcf66}
+html[data-theme="light"] .career-flow #flowCopper stop{stop-color:#5e78b1}
+html[data-theme="light"] .career-flow #freelanceFade stop{stop-color:#5e78b1}
+html[data-theme="light"] .education-flow{stroke:#5e78b1}
+html[data-theme="light"] .work-caption::before{background:linear-gradient(#5a73a8,#7da0eb,#5a73a8)}
+html[data-theme="light"] .work-caption::after{background:#5a73a8;box-shadow:0 -20px 0 0 #5a73a8,0 0 4px #6f8dcf66}
+html[data-theme="light"] .hover-hint,html[data-theme="light"] #heroTags .hero-skill-link:hover,html[data-theme="light"] .project-meta{color:#495e8a}
+html[data-theme="light"] .credentials-list article,html[data-theme="light"] .project-placeholder{border-color:#7c9ee8}
+/* Light mode contrast audit: only presentation chrome, never original artwork. */
+html[data-theme="light"]{--text-main:#263047;--text-muted:#39496b;--copper-light:#445780}
+html[data-theme="light"] .blob-svg>path:last-child{stroke:#7696dd}
+html[data-theme="light"] .blob-svg linearGradient stop:nth-child(1){stop-color:#6d8bcd}
+html[data-theme="light"] .variant-dock{box-shadow:0 6px 24px #26304718}
+html[data-theme="light"] .variant-dock button.active{color:#3d4e73}
+html[data-theme="light"] .focus-visual{box-shadow:0 4px 16px #26304718}
+html[data-theme="light"] #skillDetail{border-color:#7899e0;box-shadow:0 8px 26px #26304718}
+html[data-theme="light"] #skillDetail a,html[data-theme="light"] .video-reference-dialog>a{color:#445780}
+html[data-theme="light"] #skillDetail h3 svg{stroke:#445780}
+html[data-theme="light"] .work-lightbox.reference-dialog{border-color:#7899e0}
+html[data-theme="light"] .reference-dialog blockquote{border-color:#5e78b1}
+html[data-theme="light"] .work-track{scrollbar-color:#6784c2 #eaf3f1}
+html[data-theme="light"] .skill-orb:is(:hover,:focus-visible,.focus-active),html[data-theme="light"] .reference-orb:is(:hover,:focus-visible){border-color:#5e78b1;box-shadow:0 8px 26px #44578026}
+html[data-theme="light"] .work-piece:is(:hover,:focus-visible) .work-frame{border-color:#5e78b1;box-shadow:0 6px 18px #44578026}
+html[data-theme="light"] .floating-png{filter:drop-shadow(0 12px 20px #26304726)}
+html[data-theme="light"] .work-piece.cutout .work-frame img{filter:drop-shadow(0 6px 12px #26304726)}
+html[data-theme="light"] .book-object{box-shadow:5px 9px 16px #26304730}
+html[data-theme="light"] .video-play-icon circle{stroke:#5e78b1}
+html[data-theme="light"] .video-play-icon path{fill:#445780}
+html[data-theme="light"] :is(button,a,[tabindex]):focus-visible{outline:2px solid #445780}
+/* Optical text compensation for dark ink on light paper.
+   Keep the font family, weights, spacing and glyph advance widths unchanged. */
+html[data-theme="light"]{--text-main:#1d2537;--text-muted:#303d5a;--copper-light:#405178}
+html[data-theme="light"] .hover-hint{color:#3e5075}
+html[data-theme="light"] .ribbon-wave-line{color:#495e8a}
+html[data-theme="light"] .reference-paper{box-shadow:0 12px 44px #26304715}
+html[data-theme="light"] .work-caption::before{background:linear-gradient(to bottom,transparent 0%,#7da0eb 28%,#5a73a8 100%)}
+html[data-theme="light"] .work-caption::after{box-shadow:0 0 4px #6f8dcf66}
+html[data-theme="light"] .career-end-blob{fill:#7d9fea;stroke:#5e78b1}
+html[data-theme="light"] .geeks-overlay::before{border-color:#7a9ce5}
+html[data-theme="light"] .work-lightbox{scrollbar-color:#6581be #e8f1ef}
+html[data-theme="light"] .work-lightbox::-webkit-scrollbar-thumb{background:#6581be}
+html[data-theme="light"] .career-end-dot{fill:#546b9d}
+html[data-theme="light"] .career-logo-multiple::before{border-color:#7494d94d}
+html[data-theme="light"] .floating-theme-toggle#themeToggle{color:#495e8a;border-color:#7494d9;box-shadow:0 6px 20px #26304718}
+html[data-theme="light"] header.topbar{border-color:#7494d944}
+html[data-theme="light"] .ai-workflow{--net-glow:#52699a}
+html[data-theme="light"] .workflow-node-button{border-color:#7494d988}
+html[data-theme="light"] .workflow-tooltip{color:#263148;border-color:#7494d9;box-shadow:0 8px 30px #26304730}
+html[data-theme="light"] .workflow-tooltip strong{color:#495e8a}
+html[data-theme="light"] .skull-particle.particle-turquoise{color:#6885c3}
+html[data-theme="light"] .view-dock{border-color:#7494d9;color:#495e8a;box-shadow:0 6px 20px #26304718}
+html[data-theme="light"] .career-detail-dialog{color:#263148;border-color:#6e8cce}
+html[data-theme="light"] .career-detail-org{color:#495e8a}
+html[data-theme="light"] .science-origin{border-color:#6784c266;background:#6784c20b}
+html[data-theme="light"] .workflow-external.workflow-action{background:linear-gradient(145deg,#4f6595,#354363);border-color:#7495da}
+html[data-theme="light"] .book-publisher::before{border-color:#6784c266;background:#6784c20b}
+html[data-theme="light"] .book-publisher{border-color:#6784c280}
+html[data-theme="light"] .science-origin-copy a:any-link{color:#445780}
+html[data-theme="light"] .art-profile-link{color:#445780}
+html[data-theme="light"] .science-disclosure-icon{color:#445780}
+html[data-theme="light"] .portfolio-skip{color:#445780}
+html[data-theme="light"]{--text-main:#172e49;--text-muted:#41566e;--copper-light:#17477b;--petrol:#17477b;--turquoise:#4879ae;--light-rim:#9ab6d3}html[data-theme="light"] .media-bg-splat,html[data-theme="light"] .category-collage{filter:saturate(.75)}.berthold-details{margin:2rem auto;border:1px solid #b88a69;border-radius:24px;padding:1rem 1.4rem}.berthold-details>summary{cursor:pointer;font-weight:500;padding:.5rem}.berthold-note{max-width:75ch;margin:1.5rem auto;line-height:1.65}.berthold-details:not([open])>*:not(summary){display:none}.berthold-hobby{font-size:.95rem;opacity:.85}#fokus .keyvisual-blob-layout{display:block}#fokus .keyvisual-blob-copy{max-width:75ch;margin:auto}html[data-theme="light"] .hero-collaboration{color:#172e49} @media print{.berthold-details,.berthold-note{display:none}}
