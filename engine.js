@@ -333,6 +333,10 @@ function renderATS(v, orderedProjects) {
     <h2>Ausbildung &amp; Studium</h2>
     ${DATA.education.map(e => `<div class="ats-entry"><strong>${e.period} | ${e.role}</strong> | ${e.org}<br/>${e.detail}</div>`).join("")}
     ${[...(DATA.earlyCareer || [])].reverse().map(e => `<div class="ats-entry"><strong>${e.period} | ${e.role}</strong> | ${e.org}<br/>${e.short}</div>`).join("")}
+    <h2>Sprachen und weitere Angaben</h2>
+    <p class="ats-entry">${b.qualifications}</p>
+    <h2>Berufliche Interessen</h2>
+    <p class="ats-entry">${b.careerInterest}</p>
     <footer class="ats-portfolio-footer"><div><strong>Digitales Portfolio</strong><br><a href="https://michaelmruehle-jpg.github.io/synopsis/">https://michaelmruehle-jpg.github.io/synopsis/</a></div><img class="ats-signature-only ats-qr" src="assets/portfolio-qr.svg" alt="QR-Code zum digitalen Portfolio" width="96" height="96"></footer>
   `;
 }
