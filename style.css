@@ -2004,3 +2004,9 @@ html[data-theme="light"] .book-publisher{border-color:#559da180}
 .editorial-reveal .editorial-pending:focus-within :is(.work-frame,.book-object,.work-caption,.book-caption),.editorial-reveal .editorial-pending:focus-visible :is(.work-frame,.book-object,.work-caption,.book-caption){opacity:1;scale:1;translate:none}
 @media(max-width:750px){.hero-collaboration{position:relative;left:auto;bottom:auto;transform:none;width:min(78%,270px);min-height:65px;margin:12px auto;padding:12px;font-size:.85rem}.book-intro-layout{grid-template-columns:1fr}.book-award-feature{width:min(100%,340px);justify-self:center}.skills-stilllife::before{animation:none}}
 @media(prefers-reduced-motion:reduce){.hero-collaboration,.skills-stilllife::before,.editorial-orbit .orbit-glint,.book-award-feature .book-publisher{animation:none}.editorial-reveal .editorial-pending,.editorial-reveal .editorial-pending :is(.work-frame,.book-object,.work-caption,.book-caption){opacity:1!important;scale:1!important;translate:none!important;pointer-events:auto}}
+
+/* Theme-specific copper surface, with unboxed fine typography. */
+.hero-collaboration{width:clamp(150px,16vw,240px);min-height:130px;padding:27px 25px;color:#fff;background:linear-gradient(#21100855,#21100855),url("assets/Kupferstruktur.jpg") center/cover;font-size:clamp(1rem,1.35vw,1.3rem);font-weight:300;line-height:1.16;text-align:center}
+.hero-collaboration span{background:none;border-radius:0;padding:0;color:inherit;font-weight:inherit;line-height:inherit;text-wrap:balance}
+html[data-theme="light"] .hero-collaboration{color:#281a14;background:linear-gradient(#fff0db80,#fff0db80),url("assets/Kupferstruktur.jpg") center/cover;border-color:#bc906c}
+@media(max-width:750px){.hero-collaboration{width:min(82%,280px);min-height:90px;padding:20px 24px;font-size:1.05rem;line-height:1.16}}
