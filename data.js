@@ -4,7 +4,7 @@ window.PORTFOLIO_DATA = {
     location: "Raum Karlsruhe",
     phone: "0172 / 735 75 88",
     email: "michael.m.ruehle@gmail.com",
-    availability: "Ich freue mich über den Austausch zu neuen beruflichen Perspektiven und Projekten."
+    availability: "Ich freue mich darauf, Sie kennenzulernen und über mögliche gemeinsame Projekte zu sprechen."
   },
   variants: {
     default: {
@@ -133,8 +133,8 @@ window.PORTFOLIO_DATA = {
     label: "Kommunikationsdesign, digitale Medien und Wissensvermittlung",
     eyebrow: "Kommunikationsdesigner und Diplom-Biologe",
     headline: "Gestaltung, die etwas vermittelt.",
-    lead: "Ich gestalte Medien für Menschen, die etwas verstehen, entdecken oder lernen möchten. Seit 2012 arbeite ich in der visuellen Kommunikation, von klassischen Printmedien über Web und Animation bis zu interaktiven Lernwelten.",
-    usp: "Als Diplom-Biologe bringe ich einen wissenschaftlichen Blick auf komplexe Inhalte mit. In meiner Arbeit als Gestalter verbinde ich dieses Verständnis mit Illustration, Design und digitalen Technologien. Generative KI ist für mich ein weiteres Werkzeug, um Ideen umzusetzen und Produktionsprozesse sinnvoll zu erweitern.",
+    lead: "Seit 2012 arbeite ich in der visuellen Kommunikation. Angefangen habe ich mit wissenschaftlichen Grafiken und Printmedien. Heute gehören auch Websites, Animationen und interaktive Lernmedien zu meiner Arbeit.",
+    usp: "Durch mein Biologiestudium bin ich es gewohnt, mich gründlich in Fachthemen einzuarbeiten. Das hilft mir besonders bei wissenschaftlichen Grafiken und Lernmedien. Inzwischen nutze ich auch generative KI, etwa für Bilder und Videos, die sich mit klassischen Mitteln nur aufwendig produzieren lassen.",
     tags: ["Kommunikationsdesign", "E-Learning & visuelle Didaktik", "Video & Animation", "Illustration & CGI", "Web & UX", "Generative KI"],
     projectsIntro: "Eine Auswahl meiner beruflichen und freien Arbeiten aus Wissenschaft, Marketing, digitalen Lernmedien und Illustration. Weitere Arbeitsproben ergänze ich nach und nach.",
     categories: ["learning","motion","brand","print","science","art","ai","web"],
@@ -153,7 +153,7 @@ window.PORTFOLIO_DATA = {
     {title:"Generative KI",short:"Medienproduktion und lokale Workflows",detail:"Ich betreue ein lokal betriebenes Medien-KI-System und arbeite mit ComfyUI, Bild- und Videomodellen, LoRA-Training und Avataren. Mit Codex und Claude Code entwickle ich KI-assistiert Anwendungen und Automatisierungen.",category:"ai"}
   ];
   d.projects = [
-    {category:"learning",meta:"E-Learning · VOREST AG",title:"Szenariobasierte Lernwelten",desc:"Konzeption interaktiver Lernformate für ISO-Normen im Qualitäts- und Umweltmanagement.",extra:"Praxisnahe Situationen, wiederkehrende Charaktere, Szenariovideos und interaktive Oberflächen machen komplexe Anforderungen greifbar."},
+    {category:"learning",meta:"E-Learning · VOREST AG",title:"Szenariobasierte Lernwelten",desc:"Konzeption interaktiver Lernformate für ISO-Normen im Qualitäts- und Umweltmanagement.",extra:"Die Teilnehmer lernen anhand konkreter Situationen, Videos und interaktiver Aufgaben mit wiederkehrenden Figuren."},
     {category:"ai",meta:"Generative KI · Medienproduktion",title:"Lokale KI-Workflows",desc:"Betreuung eines selbstgehosteten Systems für generative Bild- und Videoproduktion.",extra:"ComfyUI, FLUX, Qwen Image, LTX, LoRA-Training, Avatarentwicklung sowie KI-assistierte Automatisierung mit Codex und Claude Code."},
     ...d.projects.map(p => ({...p,title:p.title.replace(" — ",": "),meta:p.category==="motion"?"Motion & CGI · convergo / Mesolt":p.meta})),
     {category:"web",meta:"Webdesign & UX · Scherer / MedX",title:"Websites und Mitarbeiterportale",desc:"Konzeption von Seitenstrukturen, Webgrafiken und interaktiven Elementen.",extra:"WordPress, Backend-Pflege, responsive Gestaltung und Abstimmung mit externen Dienstleistern."},
@@ -340,4 +340,4 @@ window.PORTFOLIO_DATA.software = [
 
 /* Recruiting profile: verified personal qualifications and professional interests. */
 window.PORTFOLIO_DATA.basics.qualifications = "Deutsch: Muttersprache · Englisch: gute bis sehr gute Kenntnisse, auch im wissenschaftlichen Fachkontext · Französisch: elementare Grundkenntnisse · Führerschein Klasse B · deutsche Staatsangehörigkeit";
-window.PORTFOLIO_DATA.basics.careerInterest = "Aufgaben an der Schnittstelle von visueller Kommunikation, komplexen Fachinhalten und digitalen Technologien – von der Konzeption bis zur Umsetzung.";
+window.PORTFOLIO_DATA.basics.careerInterest = "Mich interessieren Projekte, bei denen ich mich in Fachthemen einarbeiten und daraus digitale oder klassische Medien entwickeln kann. Gerne begleite ich solche Projekte von der ersten Idee bis zur Fertigstellung.";
