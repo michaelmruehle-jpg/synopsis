@@ -2169,3 +2169,7 @@ html[data-theme="light"] .scene-panel:has(>.hero-layout)::after,html[data-theme=
 .career-personal-line{margin:.65rem 0;color:var(--text-main);font-size:clamp(.95rem,1.5vw,1.15rem);font-weight:400}
 @media(max-width:750px),(pointer:coarse){.scene-panel:has(>.hero-layout)::after{background-position:center;transition:none}}
 @media(prefers-reduced-motion:reduce){.scene-panel:has(>.hero-layout)::after{background-position:center}}
+
+/* Overscan prevents exposed edges during inverse pointer movement. */
+.scene-panel:has(>.hero-layout)::after{background-size:cover;background-size:max(120vw, 180vh) auto}
+@media(max-width:750px),(pointer:coarse){.scene-panel:has(>.hero-layout)::after,.scene-panel:has(>.contact-scene)::after{background-size:cover}}
