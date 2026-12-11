@@ -77,3 +77,11 @@ html[data-theme=light] #cp-log,html[data-theme=light] #cp-input{scrollbar-color:
 #cp-invitation .cp-invite-question,#cp-invitation .cp-invite-detail{display:block;white-space:nowrap;line-height:1.35;letter-spacing:normal}
 #cp-invitation .cp-invite-question{font-size:15px;font-weight:500}
 #cp-invitation .cp-invite-detail{font-size:11px;font-weight:400;margin-top:2px}
+
+@media(max-width:750px),(pointer:coarse){
+#chatpot.cp-open.cp-viewport{bottom:calc(var(--cp-vv-bottom,0px) + 8px)}
+#chatpot.cp-viewport #cp-panel{max-height:min(640px,calc(var(--cp-vv-height,100dvh) - 16px))}
+#chatpot.cp-viewport #cp-log{min-height:0;flex:1 1 auto}
+#chatpot.cp-viewport #cp-live,#chatpot.cp-viewport #cp-panel header{flex-shrink:0}
+#chatpot.cp-viewport #cp-input{box-sizing:border-box;font-size:16px}
+}
