@@ -66,7 +66,10 @@
    const profile=panel.careerEdgeProfile;
    const topOffset=profile?.top||0;
    const origin=r.top-topOffset;
-   const upper=profile?.upper||[0,0],lower=profile?.lower||[r.height,r.height];
+   const upper=profile?.upper||[0,0];
+   const divider=id==="stationen"?section.querySelector(".credentials-divider"):null;
+   const cut=divider?divider.getBoundingClientRect():null;
+   const lower=cut&&cut.height?[cut.top+cut.height/2-origin,cut.top+cut.height/2-origin]:(profile?.lower||[r.height,r.height]);
    const coords=arr=>arr.map((y,i)=>(i/(arr.length-1)*100).toFixed(4)+"% "+(origin+y).toFixed(2)+"px");
    // The video stays fixed; only its clipping polygon follows the ribbon.
    root.style.setProperty("--career-fixed-clip","polygon("+coords(upper).concat(coords(lower).reverse()).join(",")+")");
@@ -74,7 +77,7 @@
    root.style.visibility=last<=0||first>=vh?"hidden":"visible";
  }
  function scheduleClip(){if(!clipRaf)clipRaf=requestAnimationFrame(clipToSection);}
- window.addEventListener("scroll",scheduleClip,{passive:true});window.addEventListener("resize",scheduleClip);window.visualViewport?.addEventListener("resize",scheduleClip);new ResizeObserver(scheduleClip).observe(panel);panel.addEventListener("sceneedgeschange",scheduleClip);clipToSection();
+ window.addEventListener("scroll",scheduleClip,{passive:true});window.addEventListener("resize",scheduleClip);window.visualViewport?.addEventListener("resize",scheduleClip);const clipObserver=new ResizeObserver(scheduleClip);clipObserver.observe(panel);const timeline=section.querySelector("#timelineCluster");if(timeline)clipObserver.observe(timeline);panel.addEventListener("sceneedgeschange",scheduleClip);clipToSection();
  const io=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible&&!document.hidden)resume();else pause();},{rootMargin:"400px 0px"});
  io.observe(panel);
  mobile.addEventListener("change",rebuild);reduced.addEventListener("change",rebuild);
