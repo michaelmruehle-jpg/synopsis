@@ -1976,3 +1976,31 @@ html[data-theme="light"] .book-publisher{border-color:#559da180}
 @media(min-width:751px){.skills-intro-layout{margin-bottom:-1rem}}
 @media(max-width:750px){.skills-intro-layout{grid-template-columns:minmax(0,1fr) minmax(0,34%);gap:10px}.skills-intro-visual{max-height:150px}.skills-intro-copy .lead{margin-bottom:0}}
 @media(max-width:360px){.skills-intro-layout{grid-template-columns:minmax(0,1fr) minmax(0,30%)}}
+
+/* Editorial accents and viewport-driven reveals. */
+.hero-layout{position:relative}
+.hero-collaboration{position:absolute;z-index:5;left:58%;bottom:1%;transform:translateX(-50%);width:clamp(125px,14vw,210px);min-height:110px;box-sizing:border-box;display:grid;place-content:center;text-align:center;padding:22px;color:#27160e;background:linear-gradient(130deg,#ffe1b84d,#9a4c2522),url("assets/Kupferstruktur.jpg") center/cover;border:1px solid #e8b58c;border-radius:44% 56% 48% 52% / 52% 43% 57% 48%;box-shadow:0 6px 24px #0004;font-weight:600;font-size:clamp(.85rem,1.15vw,1.1rem);animation:editorialContour 10s ease-in-out infinite alternate}
+.hero-collaboration span{background:#ffe0b9b8;border-radius:12px;padding:6px}
+.hero-company-logo:not([hidden]){margin:0 auto 8px;max-width:100%}
+.skills-stilllife{position:relative;isolation:isolate;display:grid;justify-items:end}
+.skills-stilllife::before{content:"";position:absolute;inset:5% 0;z-index:-1;background:#21130eb0;border:1px solid #bd8a6544;border-radius:44% 56% 48% 52% / 52% 43% 57% 48%;animation:editorialContour 12s ease-in-out infinite alternate}
+.editorial-orbit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;overflow:visible}
+.editorial-orbit path{fill:none;stroke:#b98560;stroke-width:1;vector-effect:non-scaling-stroke}
+.editorial-orbit .orbit-glint{stroke:#ffe0b7;stroke-width:2;stroke-linecap:round;stroke-dasharray:2 98;animation:editorialGlint 12s linear infinite}
+@keyframes editorialGlint{to{stroke-dashoffset:-100}}
+@keyframes editorialContour{to{border-radius:54% 46% 55% 45% / 44% 56% 44% 56%}}
+.book-intro-layout{grid-template-columns:minmax(0,1fr) minmax(0,40%)}
+.book-award-feature{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,28%);align-items:center;gap:8px;min-height:160px;padding:12px}
+.book-feature-open{border:0;background:none;padding:0;cursor:pointer;min-width:0}
+.book-feature-open img{display:block;width:100%;max-height:300px;object-fit:contain}
+.book-award-feature .book-publisher{max-width:105px;animation:publisherContourSoft 9s ease-in-out infinite alternate,editorialLogoGlow 5s ease-in-out infinite alternate}
+@keyframes editorialLogoGlow{to{filter:brightness(1.15);opacity:.85}}
+.editorial-reveal .skill-orb.editorial-pending{opacity:0;scale:.84;pointer-events:none}
+.editorial-reveal .work-piece.editorial-pending .work-frame,.editorial-reveal .video-reference.editorial-pending .work-frame,.editorial-reveal .book-piece.editorial-pending .book-object{opacity:0;scale:.88}
+.editorial-reveal :is(.work-piece,.video-reference,.book-piece).editorial-pending :is(.work-caption,.book-caption){opacity:0;translate:0 8px}
+.editorial-reveal :is(.work-piece,.video-reference,.book-piece) :is(.work-frame,.book-object){transition:opacity .45s,scale .45s}
+.editorial-reveal :is(.work-caption,.book-caption){transition:opacity .35s .16s,translate .35s .16s}
+.editorial-reveal .editorial-pending:focus-within,.editorial-reveal .editorial-pending:focus-visible{opacity:1;scale:1;pointer-events:auto}
+.editorial-reveal .editorial-pending:focus-within :is(.work-frame,.book-object,.work-caption,.book-caption),.editorial-reveal .editorial-pending:focus-visible :is(.work-frame,.book-object,.work-caption,.book-caption){opacity:1;scale:1;translate:none}
+@media(max-width:750px){.hero-collaboration{position:relative;left:auto;bottom:auto;transform:none;width:min(78%,270px);min-height:65px;margin:12px auto;padding:12px;font-size:.85rem}.book-intro-layout{grid-template-columns:1fr}.book-award-feature{width:min(100%,340px);justify-self:center}.skills-stilllife::before{animation:none}}
+@media(prefers-reduced-motion:reduce){.hero-collaboration,.skills-stilllife::before,.editorial-orbit .orbit-glint,.book-award-feature .book-publisher{animation:none}.editorial-reveal .editorial-pending,.editorial-reveal .editorial-pending :is(.work-frame,.book-object,.work-caption,.book-caption){opacity:1!important;scale:1!important;translate:none!important;pointer-events:auto}}
