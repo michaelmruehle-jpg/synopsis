@@ -2059,3 +2059,18 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .art-series-nav button{background:transparent;color:inherit;border:1px solid currentColor;border-radius:50%;width:40px;height:40px;font-size:24px;cursor:pointer}
 .art-series-dialog>p{max-width:65ch;margin:1rem auto;line-height:1.55}
 @media(prefers-reduced-motion:reduce){.art-preview-layer{transition:none!important}}
+
+.art-live-preview:not(.art-group-preview) .work-frame{background:#fff}
+.art-live-preview:not(.art-group-preview) .work-frame>.art-preview-layer{object-fit:contain;background:#fff}
+.art-group-preview .work-frame>.art-preview-layer{object-fit:contain}
+.giggle-single .work-frame>img{object-fit:contain}
+.art-profile-link{display:inline-flex;align-items:center;gap:.4em;color:var(--copper-light,#c89872);margin:.5rem auto}
+html[data-theme="light"] .art-profile-link{color:#17666b}
+.giggle-dialog .art-series-track{display:grid;grid-template-columns:1fr 1fr;overflow:visible;gap:12px}
+.giggle-dialog .art-series-track>img{height:auto;aspect-ratio:1;object-fit:contain;border-radius:50%;width:100%}
+.giggle-dialog .art-series-nav{display:none}
+.giggle-focus>img:first-child{animation:giggleFocus 8s ease-in-out infinite}
+.giggle-focus>img:last-child{animation:giggleFocus 8s ease-in-out infinite reverse}
+@keyframes giggleFocus{0%,100%{filter:blur(0)}45%,55%{filter:blur(3px)}}
+@media(max-width:600px){.giggle-dialog .art-series-track{gap:6px}}
+@media(prefers-reduced-motion:reduce){.giggle-focus>img{animation:none!important;filter:none!important}}
