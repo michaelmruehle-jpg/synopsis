@@ -1,6 +1,8 @@
 /* Two independently crossfaded video channels, scoped to the career scene. */
 (() => {
- const section=document.getElementById("stationen"),panel=section?.closest(".scene-panel");
+ for(const id of ["stationen","projekte"]) setup(id);
+ function setup(id){
+ const section=document.getElementById(id),panel=section?.closest(".scene-panel");
  if(!panel)return;
  const root=document.createElement("div");root.className="career-video-background";root.setAttribute("aria-hidden","true");panel.prepend(root);panel.classList.add("career-video-panel");
  const mobile=matchMedia("(max-width:750px)"),reduced=matchMedia("(prefers-reduced-motion: reduce)");
@@ -77,4 +79,5 @@
  io.observe(panel);
  mobile.addEventListener("change",rebuild);reduced.addEventListener("change",rebuild);
  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();else resume();});
+ }
 })();
