@@ -136,7 +136,8 @@
   dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
   dialog.addEventListener("close",()=>{returnFocus?.focus({preventScroll:true});});
   function openStation(e,row){
-    returnFocus=row.querySelector(".career-year");
+    if(dialog.open)return;
+    clearTimeout(timer);locked=false;clear();returnFocus=row.querySelector(".career-year");
     const content=document.createElement("div");content.className="career-detail-content";
     const close=document.createElement("button");close.type="button";close.className="career-detail-close";close.textContent="×";close.setAttribute("aria-label","Details schließen");close.addEventListener("click",()=>dialog.close());
     const period=document.createElement("div");period.className="eyebrow";period.textContent=e.period;
@@ -145,7 +146,7 @@
     content.append(close,period,h,org);
     for(const value of [e.short,e.extra])if(value){const p=document.createElement("p");p.textContent=value;content.append(p);}
     const logos=stationLogos(e);if(logos.length){const holder=document.createElement("div");holder.className="career-logo-holder"+(logos.length>1?" career-logo-multiple":"");for(const [file,name] of logos)holder.append(logoVisual(file,name,logos.length>1));content.append(holder);}
-    dialog.replaceChildren(content);if(!dialog.open)dialog.showModal();close.focus();
+    dialog.replaceChildren(content);if(!dialog.open){dialog.showModal();dialog.scrollTop=0;close.focus({preventScroll:true});}
   }
   const entry=data.experience.find(e=>/seit 2004/i.test(e.period));
   const uni=data.education.find(e=>/Biologie/i.test(e.role));
@@ -162,7 +163,7 @@
    card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label",e.role+" – Details");card.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&!card.dataset.reflectionBound){ev.preventDefault();card.click();}});row.append(card,marker,kv);rows.push(row);
    row.addEventListener("pointerenter",e=>{if(!compact.matches&&e.pointerType!=="touch"){locked=false;activate(row);}});row.addEventListener("pointerleave",schedule);
    row.addEventListener("focusin",()=>{if(!compact.matches)activate(row);});row.addEventListener("focusout",schedule);
-   row.addEventListener("click",()=>{if(compact.matches){openStation(e,row);return;}if(locked&&selected===row){locked=false;clear();}else{locked=true;activate(row);}});
+   row.addEventListener("click",ev=>{if(compact.matches){ev.preventDefault();ev.stopPropagation();openStation(e,row);return;}if(locked&&selected===row){locked=false;clear();}else{locked=true;activate(row);}});
   }
   const [school,civil]=data.earlyCareer;
   add(school,makeCard(school),"learning","early");
