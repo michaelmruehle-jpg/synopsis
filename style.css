@@ -2239,3 +2239,11 @@ html[data-theme="light"] .scene-panel:has(>#stationen){--career-bg:#fff}
 #timelineCluster .career-year{touch-action:manipulation}
 .career-detail-dialog{max-height:88dvh;overscroll-behavior:contain}
 }
+
+/* Keyboard navigation without altering the normal visual presentation. */
+.portfolio-skip{position:fixed;top:12px;left:12px;z-index:1000;padding:.7rem 1rem;border-radius:12px;background:#28170f;color:#fff4e8;transform:translateY(-180%);text-decoration:none}
+.portfolio-skip:focus{transform:none;outline:2px solid #e8b58c;outline-offset:3px}
+html[data-theme="light"] .portfolio-skip{background:#fff;color:#17666b}
+body.pdf-mode .portfolio-skip{display:none}
+@media print{.portfolio-skip{display:none}}
+@media(prefers-reduced-motion:reduce){.editorial-pending{opacity:1!important;transform:none!important;scale:1!important;filter:none!important}.editorial-orbit,.skills-connector{animation:none!important}}
