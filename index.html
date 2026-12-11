@@ -11,10 +11,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("synopsis-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
-  <link rel="stylesheet" href="style.css?v=mobile-polish-1" />
-  <link rel="stylesheet" href="assets/chatpot/chatpot.css?v=invite-2" />
+  <link rel="stylesheet" href="style.css?v=final-polish-1" />
+  <link rel="stylesheet" href="assets/chatpot/chatpot.css?v=final-polish-1" />
 </head>
 <body>
+  <a class="portfolio-skip" href="#top">Zum Hauptinhalt springen</a>
 
   <!-- HINTERGRUND-EBENEN -->
   <div class="ambient-stage" aria-hidden="true">
@@ -41,7 +42,7 @@
   </header>
   <div class="view-dock" role="group" aria-label="Darstellungsoptionen"><button type="button" id="themeToggle" class="floating-theme-toggle" aria-label="Hellen Modus einschalten" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><span>Hell</span></button><button type="button" id="togglePdfTop" class="view-dock-pdf" data-ats-choice="classic" aria-label="ATS Classic öffnen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 12h6m-6 4h6"/></svg><span>Classic</span></button><button type="button" class="view-dock-pdf" data-ats-choice="signature" aria-label="ATS Signature öffnen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 12h6m-6 4h6"/></svg><span>Signature</span></button></div>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
     <!-- HERO: TEXT-BLASE + PORTRAIT-BLASE -->
     <section class="hero-layout" data-scene="hero">
       <article class="organic-blob scroll-focus" data-blob-seed="1">
@@ -241,19 +242,19 @@
   <script src="data.js?v=workflow-refine-2"></script>
   <script src="engine.js?v=workflow-refine-2"></script>
   <script src="master.js?v=scene-refine-1"></script>
-  <script src="portfolio-gallery.js?v=media-credentials-1"></script>
+  <script src="portfolio-gallery.js?v=final-polish-1"></script>
   <script src="focus-design.js?v=mobile-polish-1"></script>
   <script src="book-showcase.js?v=hashtag-ddr-2"></script>
   <script src="video-references.js?v=portfolio-refinement-4"></script>
 <script>(()=>{const b=document.getElementById("themeToggle"),root=document.documentElement;function sync(){const light=root.dataset.theme==="light";b.setAttribute("aria-pressed",String(light));b.setAttribute("aria-label",light?"Dunklen Modus einschalten":"Hellen Modus einschalten");b.querySelector("span").textContent=light?"Dunkel":"Hell";}b.addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="light"?"dark":"light";try{localStorage.setItem("synopsis-theme",root.dataset.theme)}catch(e){}sync()});sync()})();</script>
-<script src="dialog-fit.js?v=media-credentials-1"></script>
-<script src="career-video.js?v=media-credentials-1"></script>
+<script src="dialog-fit.js?v=final-polish-1"></script>
+<script src="career-video.js?v=final-polish-1"></script>
 <script src="popup-image-edges.js?v=1"></script>
 <script>(()=>{const bar=document.querySelector("header.topbar");let queued=false;function sync(){queued=false;const y=window.scrollY;bar.classList.toggle("nav-compact",y>90||(bar.classList.contains("nav-compact")&&y>35));}window.addEventListener("scroll",()=>{if(!queued){queued=true;requestAnimationFrame(sync);}},{passive:true});sync();})();</script>
 <script src="ai-workflow.js?v=mobile-polish-1"></script>
 <script src="skull-particles.js?v=1"></script>
 <script src="soft-motion.js?v=1"></script>
-<script src="assets/chatpot/chatpot.js?v=invite-2" defer></script>
+<script src="assets/chatpot/chatpot.js?v=final-polish-1" defer></script>
 <script>
 (() => {
  const hero=document.querySelector(".hero-layout"),copy=hero.querySelector(".blob-content"),group=hero.querySelector(".portrait-signature-group"),portrait=group.querySelector(".media-blob-wrap"),signature=group.querySelector(".profile-signature");
