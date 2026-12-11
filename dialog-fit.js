@@ -12,8 +12,7 @@
      return; // preserve readable image size; allow vertical scrolling if needed
    }
    const overflow=()=>Math.max(0,dialog.scrollHeight-dialog.clientHeight);
-   let excess=overflow();
-   if(excess>90&&dialog.classList.contains("gallery-image-dialog")&&matchMedia("(min-width:751px)").matches&&dialog.querySelector(":scope > div:not([hidden])")){dialog.classList.add("fit-side");excess=overflow();}
+   const excess=overflow();
    if(excess<=2)return;
    const original=media.getBoundingClientRect().height;
    const floor=Math.min(original,Math.max(130,Math.min(240,window.innerHeight*.34)));
