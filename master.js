@@ -27,7 +27,7 @@
     panel.append(child);
   });
   if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
-    panels.forEach(p=>{p.addEventListener("pointermove",e=>{const r=p.getBoundingClientRect();p.style.setProperty("--panel-x",((e.clientX-r.left)/r.width-.5)*18+"px");p.style.setProperty("--panel-y",((e.clientY-r.top)/r.height-.5)*14+"px");},{passive:true});p.addEventListener("pointerleave",()=>{p.style.setProperty("--panel-x","0px");p.style.setProperty("--panel-y","0px");});});
+    panels.forEach(p=>{if(p.querySelector(".contact-scene"))return;const hero=!!p.querySelector(".hero-layout");p.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const r=p.getBoundingClientRect();p.style.setProperty("--panel-x",((e.clientX-r.left)/r.width-.5)*(hero?-90:18)+"px");p.style.setProperty("--panel-y",((e.clientY-r.top)/r.height-.5)*(hero?-65:14)+"px");},{passive:true});p.addEventListener("pointerleave",()=>{p.style.setProperty("--panel-x","0px");p.style.setProperty("--panel-y","0px");});});
   }
   // Match section edges to the actual alpha silhouette of each copper asset.
   const bandProfiles=new Map();
