@@ -2033,3 +2033,7 @@ html[data-theme="light"] #skillLandscape::before{background:rgba(111,143,136,.12
 #skillLandscape>.editorial-orbit{z-index:-1}
 @media(max-width:750px){.haarfrei-icon-a{left:20%;top:18%}.haarfrei-icon-b{right:20%;bottom:14%}#skillLandscape::before{inset:9% 7%;animation:none}}
 @media(prefers-reduced-motion:reduce){#skillLandscape::before{animation:none}}
+
+/* Larger publisher mark, deliberately overlapping the fine award orbit. */
+.book-award-feature .book-publisher{width:145%;max-width:180px;justify-self:start;z-index:2;position:relative}
+@media(max-width:750px){.book-award-feature .book-publisher{width:125%;max-width:130px;justify-self:center}}
