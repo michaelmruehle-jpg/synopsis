@@ -2081,3 +2081,8 @@ html[data-theme="light"] .art-profile-link{color:#17666b}
 html[data-theme="light"] .carlsen-new-montage::after{background-image:linear-gradient(125deg,#ffe6cb66,#d8a37b22),url("assets/Kupferstruktur.jpg")}
 @media(max-width:750px){.carlsen-new-montage img:nth-child(2),.carlsen-new-montage img:nth-child(3){translate:-6% 0}.carlsen-new-montage::after{inset:7% 5% 5% 12%}}
 @media(prefers-reduced-motion:reduce){.carlsen-new-montage::after{animation:none;background-position:center,50% 50%}}
+
+/* Full-bleed painted and photographic illustration previews; originals stay intact in dialogs. */
+.art-cover-preview .work-frame{overflow:hidden}
+.art-cover-preview .work-frame>.art-preview-layer{object-fit:cover;object-position:center;scale:1.08}
+.art-series-nav[hidden]{display:none}
