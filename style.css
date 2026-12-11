@@ -2160,3 +2160,12 @@ html[data-theme="light"] .streetart-copper-wave::before{background:linear-gradie
 html[data-theme="light"] .streetart-copper-wave.is-visible{opacity:.65}
 @media(max-width:750px){.streetart-copper-wave{top:-1rem;bottom:-1rem}.streetart-copper-wave.is-visible{opacity:.52}}
 @media(prefers-reduced-motion:reduce){.streetart-copper-wave{transition:none}}
+
+/* Sharper stationary end scenes, with inverse pointer drift only in the hero. */
+.scene-panel:has(>.hero-layout)::after,.scene-panel:has(>.contact-scene)::after{filter:blur(7px) saturate(.85);background-size:auto;background-size:cover;background-attachment:fixed}
+.scene-panel:has(>.hero-layout)::after{background-size:max(115vw, 115vh) auto;background-size:cover;background-position:calc(50% + var(--panel-x,0px)) calc(50% + var(--panel-y,0px));}
+.scene-panel:has(>.contact-scene)::after{background-position:center}
+html[data-theme="light"] .scene-panel:has(>.hero-layout)::after,html[data-theme="light"] .scene-panel:has(>.contact-scene)::after{filter:invert(1) blur(6px) saturate(.68)}
+.career-personal-line{margin:.65rem 0;color:var(--text-main);font-size:clamp(.95rem,1.5vw,1.15rem);font-weight:400}
+@media(max-width:750px),(pointer:coarse){.scene-panel:has(>.hero-layout)::after{background-position:center;transition:none}}
+@media(prefers-reduced-motion:reduce){.scene-panel:has(>.hero-layout)::after{background-position:center}}
