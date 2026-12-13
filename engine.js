@@ -318,17 +318,19 @@ function renderVariant(variantKey) {
 
 function renderATS(v, orderedProjects) {
   const b = DATA.basics;
+  const isBerthold=location.pathname.includes("/berthold");
+  const portfolioUrl="https://michaelmruehle-jpg.github.io/synopsis/"+(isBerthold?"berthold/":"");
   document.getElementById("atsContent").innerHTML = `
-    <header class="ats-document-header"><div class="ats-header-text"><h1>${b.name}</h1>
+    <section class="ats-profile-block"><div class="ats-profile-copy"><header class="ats-document-header"><div class="ats-header-text"><h1>${b.name}</h1>
     <div class="ats-role">${v.label}</div>
-    <div class="ats-contact">${b.location} | Mobil: ${b.phone} | E-Mail: ${b.email}</div></div><img class="ats-signature-only ats-portrait" src="assets/Portrait_blicktoview.png" alt="" width="90" height="112" decoding="async"></header>
+    <div class="ats-contact">${b.location} | Mobil: ${b.phone} | E-Mail: ${b.email}</div></div></header>
     <h2>Profil</h2>
-    <p class="ats-entry">${v.atsSummary}</p>
+    <p class="ats-entry">${v.atsSummary}</p></div><div class="ats-signature-only ats-portrait-panel"><img class="ats-portrait" src="assets/Portrait_blicktoview.png" alt="" decoding="sync"></div></section>
     <h2>Kernkompetenzen</h2>
     <p class="ats-entry">${v.tags.join(" • ")}</p>
     <h2>Ausgewählte Arbeitsproben</h2>
     ${orderedProjects.map(p => `<div class="ats-entry"><strong>${p.title}</strong> (${p.meta})<br/>${p.desc} ${p.extra}</div>`).join("")}
-    <h2>Berufserfahrung</h2>
+    <h2 class="ats-career-start">Berufserfahrung</h2>
     ${DATA.experience.map(e => `<div class="ats-entry"><strong>${e.period} | ${e.role}</strong> | ${e.org}<br/>${e.short} ${e.extra}</div>`).join("")}
     <h2>Ausbildung &amp; Studium</h2>
     ${DATA.education.map(e => `<div class="ats-entry"><strong>${e.period} | ${e.role}</strong> | ${e.org}<br/>${e.detail}</div>`).join("")}
@@ -337,7 +339,7 @@ function renderATS(v, orderedProjects) {
     <p class="ats-entry">${b.qualifications}</p>
     <h2>Berufliche Interessen</h2>
     <p class="ats-entry">${b.careerInterest}</p>
-    <footer class="ats-portfolio-footer"><div><strong>Digitales Portfolio</strong><br><a href="https://michaelmruehle-jpg.github.io/synopsis/">https://michaelmruehle-jpg.github.io/synopsis/</a></div><img class="ats-signature-only ats-qr" src="assets/portfolio-qr.svg" alt="QR-Code zum digitalen Portfolio" width="96" height="96"></footer>
+    <footer class="ats-portfolio-footer"><div class="ats-portfolio-copy"><strong>Digitales Portfolio</strong><br><a href="${portfolioUrl}">${portfolioUrl}</a></div><img class="ats-qr" src="${isBerthold?"berthold/portfolio-qr.svg":"assets/portfolio-qr.svg"}" alt="QR-Code zum digitalen Portfolio" width="96" height="96" loading="eager" decoding="sync"><div class="ats-signature-only ats-footer-art"><img src="assets/Copper-Anthurium-Creative-Workstation.png" alt=""></div></footer>
   `;
 }
 
