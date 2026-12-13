@@ -2267,3 +2267,6 @@ body.pdf-mode .portfolio-skip{display:none}
 .workflow-node[data-node="comfy"]>.workflow-brewery .workflow-brewery-logo{width:100%;max-height:155px}
 .streetart-copper-wave{clip-path:polygon(0 2%,25% 1%,50% 2%,75% 3%,100% 2%,100% 98%,75% 99%,50% 98%,25% 97%,0 98%);clip-path:shape(from 0 2%,curve to 50% 2% with 18% 0% / 32% 1%,curve to 100% 2% with 68% 3% / 82% 3%,line to 100% 98%,curve to 50% 98% with 82% 100% / 68% 99%,curve to 0 98% with 32% 97% / 18% 97%,close)}
 }
+
+/* Mobile contact still life: preserve desktop dimensions. */
+@media(max-width:750px){#kontakt .blob-keyvisual{width:min(100%,360px);max-height:300px;height:auto;justify-self:center}#kontakt .keyvisual-blob-layout{gap:1rem}}
