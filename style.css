@@ -2270,3 +2270,12 @@ body.pdf-mode .portfolio-skip{display:none}
 
 /* Mobile contact still life: preserve desktop dimensions. */
 @media(max-width:750px){#kontakt .blob-keyvisual{width:min(100%,360px);max-height:300px;height:auto;justify-self:center}#kontakt .keyvisual-blob-layout{gap:1rem}}
+
+/* Mobile hero badge bridges the lower outline; narrow copper backdrop behind workstation. */
+@media(max-width:750px){
+.hero-layout>.organic-blob{padding-bottom:3.6rem}
+.hero-layout>.hero-collaboration{margin:-2.7rem auto 0;position:relative;z-index:5}
+#projekte .projects-overview-layout>.projects-intro-visual{position:relative;isolation:isolate}
+#projekte .projects-overview-layout>.projects-intro-visual::before{content:"";display:block;position:absolute;z-index:-1;pointer-events:none;left:50%;top:50%;width:100vw;height:clamp(54px,18vw,82px);transform:translate(-50%,-50%);background:linear-gradient(#160d0899,#160d08c2),url("assets/KupferstrukturBreitBG.jpg") center/cover;clip-path:polygon(0 13%,25% 4%,50% 9%,75% 16%,100% 7%,100% 87%,75% 96%,50% 91%,25% 84%,0 93%);clip-path:shape(from 0 13%,curve to 50% 9% with 18% 0% / 32% 2%,curve to 100% 7% with 68% 19% / 82% 17%,line to 100% 87%,curve to 50% 91% with 82% 100% / 68% 98%,curve to 0 93% with 32% 81% / 18% 83%,close);opacity:.66}
+html[data-theme="light"] #projekte .projects-overview-layout>.projects-intro-visual::before{background-image:linear-gradient(#fff9efbd,#fff9efd4),url("assets/KupferstrukturBreitBG.jpg")}
+}
