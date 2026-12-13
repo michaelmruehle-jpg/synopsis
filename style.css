@@ -2247,3 +2247,23 @@ html[data-theme="light"] .portfolio-skip{background:#fff;color:#17666b}
 body.pdf-mode .portfolio-skip{display:none}
 @media print{.portfolio-skip{display:none}}
 @media(prefers-reduced-motion:reduce){.editorial-pending{opacity:1!important;transform:none!important;scale:1!important;filter:none!important}.editorial-orbit,.skills-connector{animation:none!important}}
+
+/* Shared responsive finishing: compact hero and shallow copper contours. */
+@media(min-width:751px){
+.workflow-nodes>.workflow-brewery{grid-column:2/4;grid-row:2;align-self:end;justify-self:center;width:92%;margin:0;z-index:2}
+.workflow-nodes>.workflow-brewery .workflow-brewery-logo{width:min(100%,320px);max-height:240px}
+}
+@media(max-width:750px){
+.hero-layout>.organic-blob>.blob-content{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-areas:"eyebrow eyebrow" "headline headline" "portrait lead" "signature tags";row-gap:.4rem;column-gap:clamp(8px,2.8vw,16px);align-items:start}
+.hero-layout #mediaBlobWrap{aspect-ratio:4/5;align-self:center;margin:0}
+.hero-layout #heroLead{align-self:center;margin:0;line-height:1.45}
+.hero-layout #heroTags{align-self:start;margin:0;gap:.32rem}
+.hero-layout .profile-signature{align-self:start;margin:.2rem 0 0;width:min(95%,160px)}
+.hero-layout>.hero-collaboration{position:relative;inset:auto;transform:none;margin:.8rem auto 0}
+#projekte .projects-overview-layout>.projects-intro-visual img{width:min(82%,300px);max-height:245px}
+.workflow-node[data-node="comfy"]{grid-column:1/-1;width:100%;justify-self:center}
+.workflow-node[data-node="comfy"]>.workflow-mini-scenes{width:min(92%,340px);aspect-ratio:1.9;margin:12px auto 0;display:block}
+.workflow-node[data-node="comfy"]>.workflow-brewery{width:min(70%,220px);margin:10px auto 0}
+.workflow-node[data-node="comfy"]>.workflow-brewery .workflow-brewery-logo{width:100%;max-height:155px}
+.streetart-copper-wave{clip-path:polygon(0 2%,25% 1%,50% 2%,75% 3%,100% 2%,100% 98%,75% 99%,50% 98%,25% 97%,0 98%);clip-path:shape(from 0 2%,curve to 50% 2% with 18% 0% / 32% 1%,curve to 100% 2% with 68% 3% / 82% 3%,line to 100% 98%,curve to 50% 98% with 82% 100% / 68% 99%,curve to 0 98% with 32% 97% / 18% 97%,close)}
+}
