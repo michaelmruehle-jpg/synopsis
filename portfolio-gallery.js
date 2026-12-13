@@ -258,7 +258,10 @@ const galleryGroups = [
    copy.innerHTML='<div class="eyebrow">Digitales Marketing · Scherer GmbH</div><h3 id="haarfreiTitle">Haarfreiheit · Social Media und Homepages</h3><p>Für Haarfreiheit war ich an der visuellen Inszenierung und Umsetzung der Social-Media-Kommunikation auf Instagram, TikTok und YouTube beteiligt. Dazu gehörten Werbekampagnen, Aktionsmotive und informative Postings.</p><p>Parallel arbeitete ich an der Erstellung und Weiterentwicklung der WordPress-Homepage und optimierte Inhalte und Gestaltung für aktuelle Aktionen sowie neue Technologien im Bereich der dauerhaften Haarentfernung.</p>';
    const links=document.createElement("div");links.className="haarfrei-links";
    for(const [label,url] of [["Instagram – Haarfreiheit","https://www.instagram.com/haarfreiheit/"],["YouTube – Haarfreiheit","https://www.youtube.com/channel/UC9OZVPg5LYMXJp_wVP43aug"],["TikTok – Haarfreiheit","https://www.tiktok.com/@haarfreiheit"],["haarfreiheit.net","https://www.haarfreiheit.net/"]]){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label+" ↗";links.append(a);}
-   copy.append(links);layout.append(visual,copy);popup.append(close,layout);document.body.append(popup);
+   const media=document.createElement("div");media.className="haarfrei-popup-media";media.append(visual);
+   const arc=document.createElement("div");arc.className="haarfrei-popup-icons";arc.setAttribute("aria-hidden","true");
+   for(const [src] of assets.slice(1)){const icon=document.createElement("img");icon.src=src;icon.alt="";icon.loading="lazy";icon.decoding="async";arc.append(icon);}
+   media.append(arc);copy.append(links);layout.append(media,copy);popup.append(close,layout);document.body.append(popup);
    feature.addEventListener("click",()=>{visual.src=assets[0][0];popup.showModal();close.focus();});close.addEventListener("click",()=>popup.close());popup.addEventListener("click",e=>{if(e.target===popup)popup.close();});popup.addEventListener("close",()=>feature.focus());
  }
 
