@@ -1333,10 +1333,8 @@ html[data-theme="light"] .work-caption::after{box-shadow:0 0 4px #49aaa966;}
 #projectsGrid .ai-project-copy h3{font-size:clamp(1.45rem,2.8vw,2.2rem);line-height:1.2;margin:.75rem 0 1rem;}
 #projectsGrid .ai-project-copy p{font-size:clamp(.91rem,1.15vw,1.03rem);line-height:1.65;margin:.75rem 0;}
 #projectsGrid .ai-project-copy .ai-project-note{font-size:.83rem;color:var(--text-muted);}
-.ai-project-collage{display:block;width:100%;max-height:300px;object-fit:contain;filter:drop-shadow(0 8px 18px #0003);animation:categoryBreathe 8s ease-in-out infinite;transition:scale .35s ease;}
-.ai-project-collage:hover{scale:1.07;}
-@media(max-width:700px){#projectsGrid .ai-project-feature{padding:1.8rem 1.4rem;}#projectsGrid .ai-project-layout{grid-template-columns:1fr;gap:.8rem;}.ai-project-collage{grid-row:1;width:min(75%,250px);max-height:200px;justify-self:center;}#projekte .projects-editorial{gap:.9rem;}}
-@media(prefers-reduced-motion:reduce){#projectsGrid .ai-project-feature,.ai-project-collage{animation:none;}.ai-project-collage{transition:none;}}
+@media(max-width:700px){#projectsGrid .ai-project-feature{padding:1.8rem 1.4rem;}#projectsGrid .ai-project-layout{grid-template-columns:1fr;gap:.8rem;}.ai-icon-collage{grid-row:1;}#projekte .projects-editorial{gap:.9rem;}}
+@media(prefers-reduced-motion:reduce){#projectsGrid .ai-project-feature{animation:none;}}
 
 /* Career section: decorative collage, organic end caps and authentic station logos. */
 #stationen .split-header.category-intro{display:grid;grid-template-columns:minmax(0,1fr) clamp(110px,22%,220px);align-items:center;}
@@ -1808,7 +1806,7 @@ body.pdf-mode .view-dock{display:none!important;}
 #fokus .skull-visual{width:115%}
 #fokus .skull-visual .blob-keyvisual{max-height:390px}
 #ki-medienproduktion .ai-project-layout{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
-#ki-medienproduktion .ai-project-collage{width:112%;max-height:410px;justify-self:center}
+
 #wissenschaft .category-intro,#illustration .category-intro{grid-template-columns:minmax(0,1fr) clamp(220px,34%,390px)}
 #wissenschaft .category-collage,#illustration .category-collage{max-height:330px}
 #stationen .split-header.category-intro{grid-template-columns:minmax(0,1fr) clamp(260px,43%,480px)}
@@ -1817,7 +1815,7 @@ body.pdf-mode .view-dock{display:none!important;}
 @media(max-width:750px){
 #fokus .skull-visual{width:min(78%,270px)}
 #fokus .skull-visual .blob-keyvisual{max-height:240px}
-#ki-medienproduktion .ai-project-collage{width:min(90%,310px);max-height:260px}
+
 #wissenschaft .category-collage,#illustration .category-collage{width:min(72vw,260px);max-height:230px}
 #stationen .category-collage{width:min(83vw,320px);max-height:280px}
 .career-video-side video{transform:none;filter:brightness(.30) saturate(.65)}
@@ -2303,3 +2301,33 @@ html[data-theme="light"] #projekte .projects-overview-layout>.projects-intro-vis
 
 /* White autograph centered over the lower shirt area, Signature only. */
 #atsView[data-ats-style="signature"] .ats-autograph{position:absolute;left:50%;bottom:3mm;transform:translateX(-50%);width:76%;height:auto;max-height:12mm;color:#fff;fill:none;filter:none;z-index:3;pointer-events:none}#atsView[data-ats-style="signature"] .ats-autograph path{fill:none;stroke:#fff;stroke-width:1.6}
+
+/* Generative media: four existing copper marks, with a quiet focus sequence. */
+.ai-icon-collage{position:relative;isolation:isolate;width:100%;max-width:380px;aspect-ratio:320/258;justify-self:center;pointer-events:none}
+.ai-icon-backdrop{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;opacity:.20;filter:blur(14px);mask-image:radial-gradient(ellipse,#000 28%,transparent 73%);z-index:0}
+.ai-icon-orbit{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1;pointer-events:none}
+.ai-icon-orbit path{fill:none;stroke:#b98560;stroke-width:.8;stroke-opacity:.65;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ai-icon-orbit .ai-icon-glint{stroke:#ffe2bd;stroke-opacity:1;stroke-width:1.75;stroke-dasharray:4 96;filter:drop-shadow(0 0 3px #ffd19d);animation:editorialGlint 13s linear infinite}
+.ai-tool-icon{position:absolute;z-index:2;display:block;width:39%;height:43%;object-fit:contain;translate:-50% -50%;transform-origin:center;animation:aiToolFocus 16s ease-in-out infinite;animation-delay:var(--ai-phase,0s)}
+.ai-tool-chatgpt{left:31%;top:29%;--ai-phase:0s}
+.ai-tool-civitai{left:70%;top:30%;--ai-phase:-12s;width:37%}
+.ai-tool-comfy{left:70%;top:72%;--ai-phase:-8s}
+.ai-tool-claude{left:30%;top:70%;--ai-phase:-4s;width:35%}
+@keyframes aiToolFocus{
+  0%,100%{transform:translateY(2px) scale(.92);opacity:.56;filter:blur(1.7px) drop-shadow(0 3px 6px #0002)}
+  12.5%{transform:translateY(-3px) scale(1.12);opacity:1;filter:blur(0) drop-shadow(0 7px 12px #0004)}
+  25%,75%{transform:translateY(2px) scale(.95);opacity:.68;filter:blur(1px) drop-shadow(0 3px 6px #0002)}
+  50%{transform:translateY(3px) scale(.9);opacity:.48;filter:blur(2px) drop-shadow(0 3px 6px #0002)}
+}
+html[data-theme="light"] .ai-icon-orbit path{stroke:#a8714a;stroke-opacity:.70}
+html[data-theme="light"] .ai-icon-orbit .ai-icon-glint{stroke:#bf7845;stroke-opacity:1;filter:drop-shadow(0 0 2px #e6a66f)}
+.ai-icon-collage.media-outside :is(.ai-tool-icon,.ai-icon-glint){animation-play-state:paused!important}
+@media(max-width:750px){
+  #projectsGrid .ai-project-layout{grid-template-columns:1fr;gap:1rem}
+  .ai-icon-collage{grid-row:1;width:min(94%,300px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .ai-tool-icon,.ai-icon-orbit .ai-icon-glint{animation:none!important}
+  .ai-tool-icon{transform:none;filter:none;opacity:1}
+  .ai-icon-orbit .ai-icon-glint{display:none}
+}

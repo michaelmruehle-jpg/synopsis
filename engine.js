@@ -274,7 +274,17 @@ function renderVariant(variantKey) {
           <p>Mit ComfyUI, FLUX, Qwen Image und LTX entwickle ich Bild- und Videoworkflows, trainiere LoRAs und arbeite an konsistenten Charakteren und Avataren. Codex und Claude Code unterstützen mich bei der Entwicklung von Anwendungen und Automatisierungen.</p>
           <p class="ai-project-note">Ausgewählte Medien und eine interaktive Beispielübung finden sich im folgenden Produktionsnetzwerk.</p>
         </div>
-        <img class="ai-project-collage" src="assets/Kollage_Copper%20AI%20Workstation%20Collage.png" alt="Collage zur generativen Medienproduktion mit ComfyUI" loading="lazy" decoding="async">
+        <div class="ai-icon-collage" role="img" aria-label="Kupferfarbene Logos von ChatGPT, Civitai, ComfyUI und Claude">
+          <img class="ai-icon-backdrop" src="assets/Kollage_Copper%20AI%20Workstation%20Collage.png" alt="" loading="lazy" decoding="async">
+          <svg class="ai-icon-orbit" viewBox="0 0 320 258" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M160 12 C242 8 306 46 307 124 C308 200 245 245 160 246 C77 247 12 205 13 130 C14 52 79 16 160 12 Z" pathLength="100"/>
+            <path class="ai-icon-glint" d="M160 12 C242 8 306 46 307 124 C308 200 245 245 160 246 C77 247 12 205 13 130 C14 52 79 16 160 12 Z" pathLength="100"/>
+          </svg>
+          <img class="ai-tool-icon ai-tool-chatgpt" src="assets/ChatGPT_Kupfer.png" alt="" loading="lazy" decoding="async">
+          <img class="ai-tool-icon ai-tool-civitai" src="assets/Futuristic%20Copper%20CIVITAI%20Logo.png" alt="" loading="lazy" decoding="async">
+          <img class="ai-tool-icon ai-tool-comfy" src="assets/Shiny%20Copper%20ComfyUI%20Icon.png" alt="" loading="lazy" decoding="async">
+          <img class="ai-tool-icon ai-tool-claude" src="assets/Claude_Kupfer.png" alt="" loading="lazy" decoding="async">
+        </div>
       </div>
     </article>` : "";
 
