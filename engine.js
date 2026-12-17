@@ -267,12 +267,10 @@ function renderVariant(variantKey) {
   projectsGrid.innerHTML = aiProject ? `
     <article class="float-bubble ai-project-feature" data-blob-seed="11">
       <div class="blob-content ai-project-layout">
-        <div class="ai-project-copy">
+        <div class="ai-project-copy ai-project-intro">
           <div class="project-meta"><span class="morph-bullet" data-size="9"></span><span>Generative KI · Medienproduktion</span></div>
           <h3>Generative Medienproduktion</h3>
           <p>Ich betreue ein lokal betriebenes System für generative Bild- und Videoproduktion. Im Mittelpunkt stehen kontrollierbare, wiederverwendbare Workflows und ihre Integration in die gestalterische Praxis.</p>
-          <p>Mit ComfyUI, FLUX, Qwen Image und LTX entwickle ich Bild- und Videoworkflows, trainiere LoRAs und arbeite an konsistenten Charakteren und Avataren. Codex und Claude Code unterstützen mich bei der Entwicklung von Anwendungen und Automatisierungen.</p>
-          <p class="ai-project-note">Ausgewählte Medien und eine interaktive Beispielübung finden sich im folgenden Produktionsnetzwerk.</p>
         </div>
         <div class="ai-icon-collage" role="img" aria-label="Kupferfarbene Logos von ChatGPT, Civitai, ComfyUI und Claude">
           <img class="ai-icon-backdrop" src="assets/Kollage_Copper%20AI%20Workstation%20Collage.png" alt="" loading="lazy" decoding="async">
@@ -284,6 +282,10 @@ function renderVariant(variantKey) {
           <img class="ai-tool-icon ai-tool-civitai" src="assets/Futuristic%20Copper%20CIVITAI%20Logo.png" alt="" loading="lazy" decoding="async">
           <img class="ai-tool-icon ai-tool-comfy" src="assets/Shiny%20Copper%20ComfyUI%20Icon.png" alt="" loading="lazy" decoding="async">
           <img class="ai-tool-icon ai-tool-claude" src="assets/Claude_Kupfer.png" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="ai-project-copy ai-project-continuation">
+          <p>Mit ComfyUI, FLUX, Qwen Image und LTX entwickle ich Bild- und Videoworkflows, trainiere LoRAs und arbeite an konsistenten Charakteren und Avataren. Codex und Claude Code unterstützen mich bei der Entwicklung von Anwendungen und Automatisierungen.</p>
+          <p class="ai-project-note">Ausgewählte Medien und eine interaktive Beispielübung finden sich im folgenden Produktionsnetzwerk.</p>
         </div>
       </div>
     </article>` : "";

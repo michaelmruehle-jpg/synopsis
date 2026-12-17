@@ -59,7 +59,9 @@ html[data-theme=light] #cp-log,html[data-theme=light] #cp-input{scrollbar-color:
 #cp-log .cp-bot:last-child::after{display:none}
 #cp-log .cp-bot:last-child{margin-bottom:0}
 #cp-live{position:relative}
-#cp-log:has(.cp-bot:last-child)+#cp-live::before{content:"";position:absolute;left:36px;top:-15px;width:42px;height:42px;background:#edbd9b;clip-path:polygon(0 0,100% 0,38% 100%);pointer-events:none;z-index:2}
+#cp-log:has(.cp-bot:last-child)+#cp-live::before{content:"";position:absolute;left:36px;top:-15px;width:42px;height:42px;background:#edbd9b;clip-path:polygon(0 0,100% 0,38% 100%);pointer-events:none;z-index:2;opacity:0;transition:opacity .22s ease}
+#cp-log.cp-tail-aligned:has(.cp-bot:last-child)+#cp-live::before{opacity:1}
+@media(prefers-reduced-motion:reduce){#cp-log:has(.cp-bot:last-child)+#cp-live::before{transition:none}}
 @media(max-width:600px),(pointer:coarse){#cp-log:has(.cp-bot:last-child)+#cp-live::before{left:29px;width:32px;height:30px}}
 
 #cp-send svg,#cp-log .cp-jump svg{width:16px;height:16px;vertical-align:-3px;margin-left:3px;display:inline-block}
