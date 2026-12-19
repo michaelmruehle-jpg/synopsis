@@ -15,7 +15,7 @@
  }
  register();
  // Reveal newly decoded images only inside fixed-size preview frames. Never touch crossfades.
- document.addEventListener("load",e=>{const el=e.target;if(!(el instanceof HTMLImageElement)||reduced.matches||!el.matches(".work-piece:not(.lipoid-feature):not(.heart-feature):not(.journal-feature) .work-frame > img,.book-object > img")||!el.animate)return;const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;el.animate([{opacity:.15},{opacity:1}],{duration:350,easing:"ease-out"});},true);
+ document.addEventListener("load",e=>{const el=e.target;if(!(el instanceof HTMLImageElement)||reduced.matches||!el.matches(".work-piece:not(.lipoid-feature):not(.heart-feature):not(.journal-feature) .work-frame > img,.book-object > img")||!el.animate)return;const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const card=el.closest(".work-piece,.book-piece");el.animate([{opacity:.25},{opacity:1}],{duration:Number(card?.dataset.galleryDecodeTime||350),easing:"ease-out"});},true);
  // Re-register if the existing variant renderer creates new content.
  let queued=false;const main=document.querySelector("main");new MutationObserver(records=>{if(!records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches?.(".float-bubble,.work-piece,.book-piece,.work-frame,.category-collage")||n.querySelector?.(".float-bubble,.work-piece,.book-piece")))))return;if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;register();});}}).observe(main,{childList:true,subtree:true});
 })();

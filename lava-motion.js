@@ -5,7 +5,7 @@
   const panels=[...main.querySelectorAll(":scope > .scene-panel")];
   const sections=[...main.querySelectorAll(".scene-panel > [data-scene]")];
   if(!panels.length||!sections.length)return;
-  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)"),compact=matchMedia("(max-width:750px)");
   const ns="http://www.w3.org/2000/svg";
   const make=(tag,attrs={})=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el;};
   const source=make("svg",{class:"lava-geometry-source","aria-hidden":"true",focusable:"false",width:0,height:0});
@@ -26,38 +26,66 @@
   });
   // Each pair starts integrated, then swells, pinches off and drifts away.
   const poses=[
-    [.19,.76,2.52,-.72], [.83,.25,2.83,-.52],
-    [.45,.94,2.40,-1.02], [.96,.52,2.70,-.82],
-    [.29,.86,2.98,-.38], [.70,.20,2.43,-1.1],
-    [.92,.65,2.78,-.60], [.34,.95,2.55,-.91]
+    [.14,.82,2.42,-.80], [.94,.18,2.94,-.44],
+    [.38,.99,2.29,-1.15], [.99,.48,2.78,-.88],
+    [.20,.90,3.04,-.35], [.82,.10,2.34,-1.16],
+    [.96,.72,2.86,-.56], [.17,.98,2.48,-1.00]
   ];
   const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
   const channels=poses[0].map(value=>({value,velocity:0,target:value}));
-  let active=-1,frame=0,lastTime=0,lastScroll=window.scrollY,activity=0,activityValue=0,activityVelocity=0,layoutDirty=true,visible=false;
+  let active=-1,frame=0,lastTime=0,lastPaint=0,lastScroll=window.scrollY,activity=0,activityValue=0,activityVelocity=0,layoutDirty=true,visible=false;
   const fmt=n=>n.toFixed(2);
-  // A continuous bridge, followed by two retiring neck tips, avoids an abrupt pop at detachment.
+  // Polynomial smooth union of two circular distance fields. The silhouette is traced in
+  // one dimension (each column has one vertical root), not rasterized or blurred.
+  function lobeOutline(R,r,d,k){
+    const dist=(x,y)=>{
+      const a=Math.sqrt(x*x+y*y)-R,b=Math.sqrt((x-d)*(x-d)+y*y)-r;
+      const h=Math.max(0,k-Math.abs(a-b))/k;
+      return Math.min(a,b)-h*h*k*.25;
+    };
+    const bisect=(lo,hi,fn,inside)=>{
+      for(let i=0;i<14;i++){const m=(lo+hi)*.5;if((fn(m)<=0)===inside)lo=m;else hi=m;}
+      return (lo+hi)*.5;
+    };
+    const gap=d-R-r,mid=(R+d-r)*.5;
+    const intervals=gap>k*.5?[
+      [-R,bisect(R,mid,z=>dist(z,0),true)],
+      [bisect(mid,d-r,z=>dist(z,0),false),d+r]
+    ]:[[-R,d+r]];
+    const paths=[];
+    for(const [a,b] of intervals){
+      // Cosine spacing keeps curved tips round. Extra samples resolve the narrow neck.
+      const count=compact.matches?48:78,xs=Array.from({length:count+1},(_,i)=>a+(b-a)*(.5-.5*Math.cos(Math.PI*i/count)));
+      for(const x of [mid-24,mid-12,mid-5,mid,mid+5,mid+12,mid+24,R,d-r])if(x>a+.01&&x<b-.01)xs.push(x);
+      xs.sort((x,y)=>x-y);
+      const points=xs.filter((x,i)=>i===0||x-xs[i-1]>.005).map((x,i,arr)=>{
+        if(i===0||i===arr.length-1)return [x,0];
+        const y=dist(x,0)<0?bisect(0,Math.max(R,r)+k,z=>dist(x,z),true):0;
+        return [x,y];
+      });
+      const ring=points.map(([x,y])=>[x,-y]).concat(points.slice(1,-1).reverse());
+      const halfway=(p,q)=>[fmt((p[0]+q[0])*.5),fmt((p[1]+q[1])*.5)].join(" ");
+      let path="M"+halfway(ring[ring.length-1],ring[0]);
+      for(let i=0;i<ring.length;i++){const p=ring[i],q=ring[(i+1)%ring.length];path+=" Q"+fmt(p[0])+" "+fmt(p[1])+" "+halfway(p,q);}
+      paths.push(path+" Z");
+    }
+    return paths.join(" ");
+  }
   function drawLobe(lobe,p,angle,energy){
-    const R=lobe.r+energy*8,r=lobe.s*(.94+.08*p),gap=-r*.35+p*(r*.35+75),d=R+r+gap;
+    const R=lobe.r+energy*16,r=lobe.s*(.92+.14*p),gap=-r*.7+p*(r*.7+140),d=R+r+gap,k=108;
     const {x,y,main,neck,bubble}=lobe, ax=Math.cos(angle),ay=Math.sin(angle);
     main.setAttribute("cx",x);main.setAttribute("cy",y);main.setAttribute("r",fmt(R));
     bubble.setAttribute("cx",fmt(x+ax*d));bubble.setAttribute("cy",fmt(y+ay*d));bubble.setAttribute("r",fmt(r));
-    const a=R*.96,b=d-r*.86,wa=R*.28,wb=r*.51,mid=(R+d-r)/2;
+    const detached=gap>=k;
+    main.setAttribute("visibility",detached?"visible":"hidden");
+    bubble.setAttribute("visibility",detached?"visible":"hidden");
     neck.setAttribute("transform","translate("+x+" "+y+") rotate("+fmt(angle*180/Math.PI)+")");
-    if(b<=a){neck.setAttribute("d","");return;}
-    const path=(v)=>v.map(t=>typeof t==="number"?fmt(t):t).join(" ");
-    if(gap<28){
-      const w=Math.min(wa,wb)*clamp((28-gap)/48,0,1),span=b-a;
-      neck.setAttribute("d",path(["M",a,-wa,"C",a+span*.23,-wa,mid-span*.15,-w,mid,-w,"C",mid+span*.15,-w,b-span*.23,-wb,b,-wb,"L",b,wb,"C",b-span*.23,wb,mid+span*.15,w,mid,w,"C",mid-span*.15,w,a+span*.23,wa,a,wa,"Z"]));
-    }else if(gap<68){
-      const f=clamp(1-(gap-28)/40,0,1),tipA=R+(mid-R)*f,tipB=d-r-(d-r-mid)*f;
-      const scale=.75+.25*f;
-      neck.setAttribute("d",path(["M",a,-wa*scale,"Q",a+(tipA-a)*.65,-wa*.4*f,tipA,0,"Q",a+(tipA-a)*.65,wa*.4*f,a,wa*scale,"Z","M",b,-wb*scale,"Q",b-(b-tipB)*.65,-wb*.4*f,tipB,0,"Q",b-(b-tipB)*.65,wb*.4*f,b,wb*scale,"Z"]));
-    }else neck.setAttribute("d","");
+    neck.setAttribute("d",detached?"":lobeOutline(R,r,d,k));
   }
   function paint(){
     const e=activityValue;
-    drawLobe(lobes[0],clamp(channels[0].value+e*.07,0,1.08),channels[2].value+e*.045,e);
-    drawLobe(lobes[1],clamp(channels[1].value-e*.05,0,1.08),channels[3].value-e*.04,e);
+    drawLobe(lobes[0],clamp(channels[0].value+e*.16,0,1.14),channels[2].value+e*.115,e);
+    drawLobe(lobes[1],clamp(channels[1].value-e*.13,0,1.14),channels[3].value-e*.10,e);
   }
   // Exact critically damped integration: the velocity survives an interrupted transition.
   function spring(value,velocity,target,dt,omega){
@@ -105,22 +133,22 @@
     const dt=lastTime?clamp((now-lastTime)/1000,0,.065):1/60;lastTime=now;
     let moving=false;
     for(const c of channels){
-      [c.value,c.velocity]=spring(c.value,c.velocity,c.target,dt,1.18);
+      [c.value,c.velocity]=spring(c.value,c.velocity,c.target,dt,1.35);
       if(Math.abs(c.value-c.target)+Math.abs(c.velocity)>.0015)moving=true;
       else {c.value=c.target;c.velocity=0;}
     }
-    activity*=Math.exp(-dt/0.75);
+    activity*=Math.exp(-dt/1.05);
     [activityValue,activityVelocity]=spring(activityValue,activityVelocity,activity,dt,1.7);
     if(activity+Math.abs(activityValue)+Math.abs(activityVelocity)>.005)moving=true;
     else activity=activityValue=activityVelocity=0;
-    paint();
+    if(!compact.matches||!moving||now-lastPaint>=30){paint();lastPaint=now;}
     if(moving)frame=requestAnimationFrame(tick);else lastTime=0;
   }
   function schedule(){if(!frame&&!document.hidden)frame=requestAnimationFrame(tick);}
   function geometryChanged(){layoutDirty=true;schedule();}
   window.addEventListener("scroll",()=>{
     const y=window.scrollY,delta=Math.abs(y-lastScroll);lastScroll=y;
-    if(!reduced.matches&&delta>0)activity=clamp(activity+delta/650,0,1);
+    if(!reduced.matches&&delta>0)activity=clamp(activity+delta/420,0,1);
     geometryChanged();
   },{passive:true});
   window.addEventListener("resize",geometryChanged,{passive:true});
