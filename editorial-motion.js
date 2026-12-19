@@ -91,7 +91,7 @@ reduced.addEventListener("change",()=>{
   }
   function sweepGlass(direction,mobile,speed,index){
     if(reduced.matches||document.hidden||document.body.classList.contains("pdf-mode")||!glassShapes[0].animate)return;
-    const now=performance.now();if(now-lastGlass<700)return;lastGlass=now;
+    const now=performance.now();if(now-lastGlass<1450)return;lastGlass=now;
     clearGlass();const token=glassToken;glass.hidden=false;
     const count=mobile?1:2,down=direction>0;
     glassAnimations=glassShapes.slice(0,count).map((el,i)=>{
@@ -144,4 +144,55 @@ reduced.addEventListener("change",()=>{
   if("ResizeObserver" in window)new ResizeObserver(schedule).observe(document.querySelector("main"));schedule();
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+
+/* Local depth only while the pointer moves. No permanent animation loop. */
+(()=>{
+ const enabled=matchMedia("(min-width:751px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)");
+ const main=document.querySelector("main");
+ if(!main)return;
+ const selector=".gallery-rounded:not(.art-live-preview,.video-reference,.giggle-feature) > .work-frame, .ai-icon-collage";
+ let current=null,frame=0,x=0,y=0;
+ function reset(){
+   cancelAnimationFrame(frame);frame=0;
+   if(!current)return;
+   current.style.removeProperty("--drift-x");current.style.removeProperty("--drift-y");
+   current=null;
+ }
+ function paint(){
+   frame=0;
+   const r=current.getBoundingClientRect();
+   if(!r.width||!r.height)return reset();
+   const icon=current.classList.contains("ai-icon-collage");
+   const shift=(n,size)=>((Math.min(1,Math.max(0,n/size))-.5)*(icon?12:-size*.028)).toFixed(2)+"px";
+   current.style.setProperty("--drift-x",shift(x-r.left,r.width));
+   current.style.setProperty("--drift-y",shift(y-r.top,r.height));
+ }
+ function move(e){
+   if(e.pointerType!=="mouse")return;
+   const host=e.target.closest(selector);
+   if(current!==host)reset();
+   if(!host)return;
+   current=host;x=e.clientX;y=e.clientY;
+   if(!frame)frame=requestAnimationFrame(paint);
+ }
+ function bind(){
+   reset();main.removeEventListener("pointermove",move);
+   if(enabled.matches)main.addEventListener("pointermove",move,{passive:true});
+ }
+ const highlights=new WeakMap();
+ main.addEventListener("pointerover",e=>{
+   const icon=e.target;
+   if(!enabled.matches||e.pointerType!=="mouse"||!icon.matches(".ai-tool-icon")||!icon.animate)return;
+   const prior=highlights.get(icon);
+   if(prior){prior.playbackRate=1;prior.play();return;}
+   const style=getComputedStyle(icon);
+   const highlight=icon.animate([{opacity:style.opacity,filter:style.filter},{opacity:1,filter:"blur(0px) drop-shadow(0 6px 10px #0003)"}],{duration:420,easing:"ease-in-out",fill:"forwards"});
+   highlights.set(icon,highlight);
+   highlight.onfinish=()=>{if(highlight.playbackRate<0){highlight.cancel();highlights.delete(icon);}};
+ });
+ main.addEventListener("pointerout",e=>{const highlight=highlights.get(e.target);if(highlight&&highlight.playbackRate>0)highlight.reverse();});
+ enabled.addEventListener("change",bind);bind();
+ main.addEventListener("pointerleave",reset);
+ window.addEventListener("blur",reset);
 })();

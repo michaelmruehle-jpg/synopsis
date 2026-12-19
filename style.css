@@ -2442,3 +2442,25 @@ html[data-theme="light"] .ribbon-glass-bubble{background:radial-gradient(ellipse
 @media(prefers-reduced-motion:reduce){.ribbon-glass-foreground{display:none!important}}
 body.pdf-mode .ribbon-glass-foreground{display:none!important}
 @media print{.ribbon-glass-foreground{display:none!important}}
+
+/* Keep the gallery hit area and caption stable. The crop moves inside the mask. */
+@media(min-width:751px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .gallery-rounded:not(.art-live-preview,.video-reference,.giggle-feature) > .work-frame > img:only-child{
+    translate:var(--drift-x,0px) var(--drift-y,0px);
+    transition:translate .68s cubic-bezier(.2,.72,.24,1),transform .68s cubic-bezier(.2,.72,.24,1);
+  }
+  #top .gallery-rounded:not(.gallery-pulse):hover>.work-frame{transform:scale(1.025)}
+  #top .gallery-pulse:hover>.work-frame{scale:1.02}
+  .ai-icon-collage{pointer-events:auto}
+  .ai-icon-collage .ai-tool-icon{
+    pointer-events:auto;
+    translate:calc(-50% + var(--drift-x,0px)) calc(-50% + var(--drift-y,0px));
+    transition:translate .78s cubic-bezier(.2,.72,.24,1),scale .55s ease;
+  }
+  .ai-icon-collage .ai-icon-backdrop{
+    translate:calc(0px - var(--drift-x,0px)) calc(0px - var(--drift-y,0px));
+    transition:translate 1.15s cubic-bezier(.2,.72,.24,1);
+  }
+  .ai-icon-collage .ai-tool-icon:hover{scale:1.055}
+  .ai-icon-collage:hover .ai-tool-icon{animation-play-state:paused}
+}
