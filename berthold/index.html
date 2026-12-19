@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("synopsis-berthold-theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
-  <link rel="stylesheet" href="style.css?v=ai-icons-mobile-2" />
+  <link rel="stylesheet" href="style.css?v=lava-portrait-1" />
   
   <meta name="description" content="Kommunikationsdesigner und Diplom-Biologe (KIT, 1,0) mit Berufserfahrung seit 2012 in Wissenschaftskommunikation, visuellem Marketing und digitaler Medienproduktion. Seit Januar 2026 E-Learning, Video, Grafik und Animation mit Schwerpunkten in interaktiven Lernformaten und KI-gestützten Produktionsabläufen." />
   <link rel="alternate" type="application/json" href="profil.json" title="Berufliches Kompetenzprofil" />
@@ -130,9 +130,9 @@
 
       
       <aside class="hero-collaboration"><div class="hero-company-logo" hidden></div><span>Ich freue mich auf gemeinsame Projekte.</span></aside>
-      <!-- PORTRAIT IM DEZENTEN BLOB-RAHMEN (SPLAT-HINTERGRUND + BLICKWECHSEL BEI HOVER) -->
+      <!-- PORTRAIT IM DEZENTEN BLOB-RAHMEN (SPLAT-HINTERGRUND + ZEITGESTEUERTER BLICKWECHSEL) -->
       <div class="portrait-signature-group">
-      <div class="media-blob-wrap scroll-focus" id="mediaBlobWrap" tabindex="0">
+      <div class="media-blob-wrap scroll-focus" id="mediaBlobWrap" tabindex="0" role="group" aria-label="Porträt und persönliche Angaben">
         <svg class="media-frame-svg" id="mediaFrameSvg" viewBox="0 0 400 480">
           <defs>
             <clipPath id="portraitClip" clipPathUnits="objectBoundingBox">
@@ -148,9 +148,20 @@
         </svg>
 
         <div class="media-masked">
-          <img class="media-bg-splat" src="assets/splat_alternative.jpg" alt="" />
-          <img class="portrait-layer portrait-left" src="assets/Portrait_blicktoleft.png" alt="Michael Rühle Portrait" />
-          <img class="portrait-layer portrait-view" src="assets/Portrait_blicktoview.png" alt="Michael Rühle Portrait Front" />
+          <div class="portrait-visual">
+            <img class="media-bg-splat" src="assets/splat_alternative.jpg" alt="" />
+            <img class="portrait-layer portrait-left" src="assets/Portrait_blicktoleft.png" alt="" />
+            <img class="portrait-layer portrait-view" src="assets/Portrait_blicktoview.png" alt="Michael Rühle" />
+          </div>
+          <div class="portrait-facts">
+            <p class="portrait-facts-name">Michael Rühle</p>
+            <dl>
+              <div><dt>Geboren</dt><dd>1985</dd></div>
+              <div><dt>Familienstand</dt><dd>Ledig</dd></div>
+              <div><dt>Wohnort</dt><dd>Raum Karlsruhe</dd></div>
+              <div><dt>Ausbildung</dt><dd>Diplom-Biologe (KIT)</dd></div>
+            </dl>
+          </div>
         </div>
       </div>
       <!-- Originalkontur aus assets/ref/Unterschrift.svg; Farben folgen dem Seitenthema. -->
@@ -316,7 +327,7 @@
 
   <script src="data.js?v=editorial-human-1"></script>
   <script src="berthold/profile.js?v=2"></script>
-<script src="engine.js?v=ai-icons-mobile-2"></script>
+<script src="engine.js?v=lava-portrait-1"></script>
   <script src="berthold/finish.js?v=ats-a4-1"></script>
 <script src="master.js?v=scene-refine-1"></script>
   <script src="portfolio-gallery.js?v=haarfrei-popup-1"></script>
@@ -348,5 +359,6 @@
 </script>
 <script src="editorial-motion.js?v=ribbon-depth-1" defer></script>
 <script src="assets/chatpot/chatpot.js?v=speech-tail-2" defer></script>
+<script src="lava-motion.js?v=1" defer></script>
 </body>
 </html>

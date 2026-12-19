@@ -214,9 +214,6 @@ function animateBlobs(nowMs) {
   if (!reduceMotion) requestAnimationFrame(animateBlobs);
 }
 
-// Portrait Tap/Touch-Toggle für Mobilgeräte
-const mediaWrap = document.getElementById("mediaBlobWrap");
-mediaWrap.addEventListener("click", () => mediaWrap.classList.toggle("is-flipped"));
 
 function bindClusterFocus(clusterEl) {
   const bubbles = clusterEl.querySelectorAll(".float-bubble");
