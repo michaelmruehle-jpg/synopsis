@@ -2558,8 +2558,11 @@ body.pdf-mode .portfolio-legal-footer{display:none!important}
 
 /* Desktop-only magnetic hero bubble. Independent translate preserves its layout/centering. */
 @media(min-width:751px) and (hover:hover) and (pointer:fine){
- .hero-collaboration{animation:none;translate:var(--hero-magnet-x,0px) var(--hero-magnet-y,0px)}
- .hero-collaboration::before{transform:none}
+ .hero-collaboration{animation:none;translate:var(--hero-magnet-x,0px) var(--hero-magnet-y,0px);scale:1;transform-origin:center;transition:scale .42s cubic-bezier(.22,.7,.25,1)}
+ .hero-collaboration::before{transform:none;filter:brightness(1);transition:filter .42s ease}
+ .hero-collaboration:hover{scale:1.2}
+ .hero-collaboration:hover::before{filter:brightness(.76)}
+ html[data-theme="light"] .hero-collaboration:hover::before{filter:brightness(1.2) saturate(.85)}
  .hero-collaboration>span{display:block;translate:var(--hero-text-x,0px) var(--hero-text-y,0px)}
 }
-@media(prefers-reduced-motion:reduce){.hero-collaboration,.hero-collaboration>span{translate:none!important}}
+@media(prefers-reduced-motion:reduce){.hero-collaboration,.hero-collaboration>span{translate:none!important;scale:1!important;transition:none!important}.hero-collaboration::before{transition:none!important}}

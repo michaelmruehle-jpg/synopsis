@@ -110,13 +110,13 @@ reduced.addEventListener("change",()=>{
    if(!r.width||r.bottom<=0||r.top>=innerHeight)return;
    // Subtract our own last translation so the magnetic centre stays stationary.
    const cx=r.left+r.width*.5-x,cy=r.top+r.height*.5-y;
-   const rx=Math.max(r.width*.78,Math.min(300,innerWidth/6));
-   const ry=Math.max(r.height*.9,Math.min(215,innerHeight/6));
+   const rx=2*Math.max(el.offsetWidth*.78,Math.min(300,innerWidth/6));
+   const ry=2*Math.max(el.offsetHeight*.9,Math.min(215,innerHeight/6));
    const nx=(px-cx)/rx,ny=(py-cy)/ry,d=Math.hypot(nx,ny);
    if(d>=1)return;
    // A compact, smooth envelope: zero at the centre and outer edge, no jumps.
    const strength=(1-d*d)**2;
-   tx=nx*30*strength;ty=ny*30*strength;
+   tx=nx*60*strength;ty=ny*60*strength;
  }
  function tick(now){
    frame=0;
