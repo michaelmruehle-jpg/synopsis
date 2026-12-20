@@ -32,3 +32,17 @@ html[data-theme="light"] .hero-collaboration::before{background:linear-gradient(
 @media print{.bd-portfolio .scene-panel::after{display:none}}
 
 .bd-portfolio .bd-target{font-size:.84rem;line-height:1.55;color:var(--text-muted);margin:.75rem 0 1rem}
+
+/* Healthcare key visual: dedicated layout only in the BD variant. */
+.bd-portfolio #projekte .projects-overview-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,.38fr);grid-template-areas:"heading visual" "copy visual";align-items:center;gap:0 clamp(1.4rem,4vw,4rem);max-width:1020px;margin-inline:auto}
+.bd-portfolio #projekte .section-heading{grid-area:heading;max-width:none;margin-inline:0;text-align:left}
+.bd-portfolio #projekte .projects-editorial{grid-area:copy;max-width:75ch;margin:1.2rem 0 0}
+.bd-portfolio .bd-healthcare-visual{grid-area:visual;margin:0;justify-self:center;align-self:center;width:100%;max-width:310px;display:grid;place-items:center}
+.bd-portfolio .bd-healthcare-visual img{display:block;width:100%;height:auto;max-height:430px;object-fit:contain;filter:drop-shadow(0 8px 14px #253c4330)}
+@media(max-width:750px){
+ .bd-portfolio #projekte .projects-overview-layout{grid-template-columns:1fr;grid-template-areas:"heading" "visual" "copy";gap:.75rem}
+ .bd-portfolio #projekte .section-heading{text-align:center}
+ .bd-portfolio .bd-healthcare-visual{max-width:190px}
+ .bd-portfolio .bd-healthcare-visual img{max-height:260px}
+ .bd-portfolio #projekte .projects-editorial{margin:.5rem 0 0}
+}
