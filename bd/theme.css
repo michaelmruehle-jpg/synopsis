@@ -1,0 +1,34 @@
+/* A quieter personal application portfolio, not BD corporate branding. */
+html[data-theme="light"]{--text-main:#172d42;--text-muted:#36546c;--copper-light:#245e85;--petrol:#245e85;--turquoise:#79b2c7;--light-rim:#8fbdce}
+html[data-theme="light"] .topbar,html[data-theme="light"] .view-dock{border-color:#9bbfcb66}
+html[data-theme="light"] .profile-signature,html[data-theme="light"] .portrait-line-mark,html[data-theme="light"] .portrait-contact-link{color:#245e85}
+html[data-theme="light"] .morph-bullet path{fill:#327b96}
+html[data-theme="light"] .scene-panel::before{background:#fff}
+html[data-theme="light"] .scene-panel::after{opacity:.075;filter:grayscale(.45) blur(8px)}
+html[data-theme="light"] .hero-collaboration{color:#163d59;border-color:#a4c4d2}
+html[data-theme="light"] .hero-collaboration::before{background:linear-gradient(130deg,#f3f9fc,#d3eaf0)}
+.bd-portfolio .hero-collaboration{font-size:clamp(.85rem,1.15vw,1.1rem);animation:none;scale:1}
+.bd-portfolio .hero-collaboration:hover{scale:1.04}
+.bd-portfolio .hero-collaboration:hover::before{filter:none}
+.bd-portfolio .scene-panel::after{transition:none}
+.bd-portfolio .keyvisual-blob-layout,.bd-portfolio .category-intro,.bd-portfolio .skills-intro-layout,.bd-portfolio .projects-overview-layout{display:block}
+.bd-portfolio #kontakt .keyvisual-blob-layout{display:grid}
+.bd-portfolio .projects-editorial{max-width:85ch;margin:1.2rem auto 0}
+.bd-portfolio .projects-overview-layout .section-heading{max-width:85ch;margin-inline:auto}
+.bd-portfolio .work-section .category-intro-copy{max-width:78ch;margin-inline:auto;text-align:center}
+.bd-portfolio .bd-innovation{text-align:center;max-width:78ch;margin-inline:auto}
+.bd-portfolio .bd-innovation-links a{display:inline-block;margin:1rem auto;color:var(--text-main);text-underline-offset:.25em}
+.bd-portfolio .copper-ribbon,.bd-portfolio .copper-ribbon.ribbon-alt{aspect-ratio:2094/70;margin-block:clamp(1.3rem,3vw,2.6rem);filter:none;opacity:.72}
+.bd-portfolio .ribbon-wave-line{animation:none}
+.bd-portfolio .work-frame,.bd-portfolio .haarfrei-icon,.bd-portfolio .fabry-ring,.bd-portfolio .streetart-copper-wave{animation:none!important}
+.bd-portfolio .heart-feature .heart-overlay{display:none!important}
+.bd-portfolio .heart-feature .work-frame>img:first-child{animation:none!important}
+.bd-portfolio .work-piece .work-frame{border-radius:24px}
+.bd-portfolio .work-piece.cutout .work-frame{border-radius:0}
+.bd-portfolio .scroll-focus{filter:none!important;opacity:1!important}
+.bd-portfolio #oilCanvas{opacity:.09}
+.bd-portfolio .hero-layout .hero-collaboration{width:clamp(145px,18vw,250px)}
+@media(max-width:750px){.bd-portfolio .hero-layout .hero-collaboration{width:min(82%,280px)}.bd-portfolio #kontakt .keyvisual-blob-layout{display:block}}
+@media print{.bd-portfolio .scene-panel::after{display:none}}
+
+.bd-portfolio .bd-target{font-size:.84rem;line-height:1.55;color:var(--text-muted);margin:.75rem 0 1rem}

@@ -1,0 +1,11 @@
+/* Variant-local navigation, gallery curation and ATS destination. */
+(()=>{const path="/synopsis/bd/",url="https://michaelmruehle-jpg.github.io/synopsis/bd/";
+ const remap=a=>{const h=a.getAttribute("href");if(h?.startsWith("#"))a.setAttribute("href",path+(h==="#illustration"?"#wissenschaft":h));};
+ function fix(){document.querySelectorAll('a[href^="#"]').forEach(remap);const intro=document.getElementById("projectsIntro");if(intro)intro.textContent="Eine kuratierte Auswahl meiner beruflichen Arbeiten – mit Schwerpunkt auf medizinischer Fachkommunikation, Corporate Design, Print, digitalen Inhalten und Bewegtbild.";const footer=document.querySelector(".ats-portfolio-footer");if(footer){const a=footer.querySelector("a");if(a){a.href=url;a.textContent=url;}const img=footer.querySelector(".ats-qr");if(img)img.src="bd/portfolio-qr.svg";}}
+ fix();document.addEventListener("click",e=>{const a=e.target.closest?.('a[href^="#"]');if(a)remap(a);},true);
+ function curate(id,order){const grid=document.querySelector("#"+id+" .work-constellation");if(!grid)return;const cards=[...grid.querySelectorAll(":scope > .work-piece")];for(const card of cards){const title=card.querySelector(".work-caption strong")?.textContent;if(!order.includes(title))card.remove();}for(const title of order){const card=cards.find(c=>c.querySelector(".work-caption strong")?.textContent===title);if(card)grid.append(card);}}
+ curate("scienceGallery",["Extrakorporale Oxygenierung (ECLS / ECMO)","MVZ","Mikrobiom","Parasitenposter","Babesiose","Haaranatomie & Haaraufbau"]);
+ curate("designGallery",["Phenex Pharmaceuticals","Sobi · MACH & ROOT","MedX","Alpha1-Journal","Urokosmos","Starstem & Innoderm","MESOLT · Visualisierung & Marketing"]);
+ const grid=document.querySelector("#videoReferences .video-grid");if(grid){const cards=[...grid.children];const cidp=cards.find(c=>c.getAttribute("aria-label")?.startsWith("CIDP"));if(cidp)grid.prepend(cidp);}
+ const portrait=document.getElementById("mediaBlobWrap");if(portrait&&"IntersectionObserver" in window)new IntersectionObserver(es=>portrait.classList.toggle("portrait-away",!es[0].isIntersecting),{rootMargin:"80px"}).observe(portrait);
+})();
