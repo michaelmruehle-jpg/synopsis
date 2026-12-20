@@ -311,9 +311,16 @@ function renderVariant(variantKey) {
 
   const b = DATA.basics;
   document.getElementById("contactLead").textContent = b.availability;
-  document.getElementById("contactPills").innerHTML = [b.email, b.phone, b.location].map(item => `
-    <li><span class="morph-bullet" data-size="9"></span><span>${item}</span></li>
-  `).join("");
+  // Static, directly actionable contact links are already present in both HTML versions.
+  // Refresh from profile data without replacing the accessible icon markup.
+  const contactLinks=document.querySelectorAll("#contactPills .contact-action a");
+  if(contactLinks.length===2){
+    contactLinks[0].href="mailto:"+b.email+"?subject="+encodeURIComponent("Anfrage über das Portfolio – Michael Rühle");
+    contactLinks[0].querySelector("small").textContent=b.email;
+    contactLinks[1].href="tel:"+b.phone.replace(/\D/g,"").replace(/^0/,"+49");
+    contactLinks[1].querySelector("small").textContent=b.phone;
+    document.querySelector("#contactPills .contact-region").textContent=b.location;
+  }
 
   document.querySelectorAll("#variantDock button[data-variant]").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.variant === variantKey);

@@ -87,3 +87,5 @@ html[data-theme=light] #cp-log,html[data-theme=light] #cp-input{scrollbar-color:
 #chatpot.cp-viewport #cp-live,#chatpot.cp-viewport #cp-panel header{flex-shrink:0}
 #chatpot.cp-viewport #cp-input{box-sizing:border-box;font-size:16px}
 }
+
+#chatpot .cp-ai-consent{display:flex;align-items:flex-start;gap:.45rem;color:var(--text-muted);font-size:.72rem;line-height:1.35;margin:.38rem 0}#chatpot .cp-ai-consent input{flex:none;accent-color:var(--legal-line,#b78461);margin-top:.18rem}#chatpot .cp-ai-consent a{color:var(--legal-line,#b78461);text-decoration:underline;text-underline-offset:2px}

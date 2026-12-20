@@ -13,12 +13,18 @@
  close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});dialog.addEventListener("close",()=>{const v=player.querySelector("video");if(v){v.pause();v.removeAttribute("src");v.load();}player.replaceChildren();});
  videos.forEach((v,i)=>{
    const card=document.createElement("button");card.type="button";card.className="work-piece video-reference";card.style.setProperty("--phase",(-i*3)+"s");card.setAttribute("aria-label",v.title+" abspielen");
-   const thumb=document.createElement("span");thumb.className="work-frame";const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.alt="";img.src=v.youtube?"https://i.ytimg.com/vi/"+v.youtube+"/hqdefault.jpg":encodeURI(v.poster);img.addEventListener("error",()=>{img.remove();});thumb.append(img);
+   const thumb=document.createElement("span");thumb.className="work-frame";const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.alt="";img.src=encodeURI(v.youtube?(i===0?"assets/design/Banner-Alpha1journal.jpg":"assets/wiss/Parasiten-Poster-für-Laien.jpg"):v.poster);if(v.youtube){img.alt="Illustrative Vorschau – kein Original-Videostandbild";const hint=document.createElement("span");hint.className="video-poster-label";hint.textContent="Illustrative Vorschau";thumb.append(hint);}img.addEventListener("error",()=>{img.remove();});thumb.append(img);
    const play=document.createElement("span");play.className="cidp-play";play.setAttribute("aria-hidden","true");thumb.append(play);
    const caption=document.createElement("span");caption.className="work-caption";const strong=document.createElement("strong"),small=document.createElement("small");strong.textContent=v.title;small.textContent=v.description;caption.append(strong,small);card.append(thumb,caption);grid.append(card);
    card.addEventListener("click",()=>{
      title.textContent=v.title;detail.textContent=v.detail||"";detail.hidden=!v.detail;links.replaceChildren();links.hidden=!v.links?.length;for(const [label,url] of v.links||[]){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label+" ↗";a.style.cssText="display:inline-block;padding:.45rem .85rem;border:1px solid currentColor;border-radius:999px;color:var(--copper-light);text-decoration:none;font-size:.86rem;";links.append(a);}player.replaceChildren();
-     if(v.youtube){const f=document.createElement("iframe");f.title=v.title;f.src="https://www.youtube-nocookie.com/embed/"+v.youtube+"?autoplay=1";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;player.append(f);fallback.href="https://www.youtube.com/watch?v="+v.youtube;fallback.textContent="Alternativ auf YouTube ansehen";}
+     if(v.youtube){
+       const gate=document.createElement("div");gate.className="external-media-gate";
+       gate.innerHTML='<p>Dieses Video wird von YouTube (Google) geladen. Dabei können IP-Adresse und Browserdaten an Google, auch in die USA, übermittelt und Cookies oder vergleichbare Speichertechniken eingesetzt werden.</p><p><a href="rechtliches.html#datenschutz">Datenschutzhinweise</a></p>';
+       const accept=document.createElement("button");accept.type="button";accept.textContent="Einwilligen und Video laden";
+       accept.addEventListener("click",()=>{const f=document.createElement("iframe");f.title=v.title;f.src="https://www.youtube-nocookie.com/embed/"+v.youtube+"?autoplay=1";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;player.replaceChildren(f);},{once:true});gate.append(accept);player.append(gate);
+       fallback.href="https://www.youtube.com/watch?v="+v.youtube;fallback.textContent="Alternativ auf YouTube ansehen";
+     }
      else{const vid=document.createElement("video");vid.controls=true;vid.playsInline=true;vid.preload="none";vid.src=encodeURI(v.file);player.append(vid);fallback.href=encodeURI(v.file);fallback.textContent="Video separat öffnen";}
      dialog.showModal();
      if(!v.youtube)player.querySelector("video").play().catch(()=>{});
