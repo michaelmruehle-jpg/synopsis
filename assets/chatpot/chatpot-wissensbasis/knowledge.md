@@ -454,11 +454,11 @@ Verwandt: freelance, illustration, editorial, preis, referenzen
 
 ## Region (`region`)
 **Kategorie:** Persönliches  
-**Trigger:** raum karlsruhe, wohnregion, standort  
-**Semantik:** Region, Karlsruhe  
+**Trigger:** raum karlsruhe, karlsbad, wohnregion, standort  
+**Semantik:** Region, Karlsruhe, Karlsbad  
 **Beispielfragen:** Welche Erfahrung hat Michael mit Region? / Was kannst du über Region erzählen?
 
-Michael ist im Raum Karlsruhe verortet.
+Michael wohnt in Karlsbad (Raum Karlsruhe).
 
 Quelle: pdf · Stand 2026-12-10; bei Änderungen pflegen  
 Verwandt: 

@@ -319,7 +319,6 @@ function renderVariant(variantKey) {
     contactLinks[0].querySelector("small").textContent=b.email;
     contactLinks[1].href="tel:"+b.phone.replace(/\D/g,"").replace(/^0/,"+49");
     contactLinks[1].querySelector("small").textContent=b.phone;
-    document.querySelector("#contactPills .contact-region").textContent=b.location;
   }
 
   document.querySelectorAll("#variantDock button[data-variant]").forEach(btn => {

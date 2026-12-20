@@ -1,7 +1,7 @@
 window.PORTFOLIO_DATA = {
   basics: {
     name: "Michael Rühle",
-    location: "Raum Karlsruhe",
+    location: "Karlsbad (Raum Karlsruhe)",
     phone: "0172 / 735 75 88",
     email: "michael.m.ruehle@gmail.com",
     availability: "Ich freue mich darauf, Sie kennenzulernen und über mögliche gemeinsame Projekte zu sprechen."

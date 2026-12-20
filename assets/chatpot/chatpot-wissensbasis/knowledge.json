@@ -1383,6 +1383,7 @@
       "title": "Wohnregion und Standort",
       "triggers": [
         "raum karlsruhe",
+        "karlsbad",
         "wohnregion",
         "standort",
         "wohnort",
@@ -1394,9 +1395,10 @@
         "Wohnort",
         "Wohnregion",
         "Karlsruhe",
+        "Karlsbad",
         "Wo wohnt Michael?"
       ],
-      "answer": "Michael Rühle wohnt im Raum Karlsruhe.",
+      "answer": "Michael Rühle wohnt in Karlsbad (Raum Karlsruhe).",
       "source": "pdf",
       "related": [
         "mobilitaet"
