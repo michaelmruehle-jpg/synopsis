@@ -11,7 +11,32 @@ const shapes=[
 ];
 const seen=new WeakSet();
 function configure(el,i){
-  if(el.matches(".skill-orb"))return;
+  if(el.matches(".skill-orb")){
+    // Keep the central E-Learning bubble's existing pop; the others approach from their own side.
+    const x=(parseFloat(el.style.getPropertyValue("--x"))-49)||0;
+    const y=(parseFloat(el.style.getPropertyValue("--y"))-47)||0;
+    if(Math.hypot(x,y)>8){
+      el.classList.add("skill-inflow");
+      el.style.setProperty("--inflow-x",Math.max(-76,Math.min(76,x*2.7))+"px");
+      el.style.setProperty("--inflow-y",Math.max(-70,Math.min(70,y*2.1))+"px");
+      el.style.setProperty("--inflow-time",(.69+(i%4)*.085)+"s");
+      el.style.setProperty("--inflow-delay",(.025+(i%3)*.035)+"s");
+      el.style.setProperty("--inflow-scale",i%2?1.09:1.04);
+    }
+    return;
+  }
+  // The four corners of the first science grid (eight works); the middle four and Fabry stay unchanged.
+  if(el.matches("#scienceGallery > .work-constellation > .work-piece")){
+    const idx=[...el.parentElement.children].indexOf(el);
+    const vector={0:[-58,-28],3:[58,-28],4:[-58,28],7:[58,28]}[idx];
+    if(vector){
+      el.classList.add("science-inflow");
+      el.style.setProperty("--inflow-x",vector[0]+"px");
+      el.style.setProperty("--inflow-y",vector[1]+"px");
+      el.style.setProperty("--inflow-time",(.69+idx*.018)+"s");
+      el.style.setProperty("--inflow-scale",idx%2?1.09:1.04);
+    }
+  }
   const times=[.46,.65,.53,.74,.43,.59],delays=[0,.075,.025,.11,.015,.055];
   const phase=i%times.length;
   el.style.setProperty("--gallery-reveal-time",times[phase]+"s");
@@ -34,7 +59,9 @@ function configure(el,i){
 const io=new IntersectionObserver(entries=>{
   for(const e of entries){
     const show=e.isIntersecting;
-    e.target.classList.toggle("editorial-pending",!show&&!reduced.matches);
+    // Once an inflow has settled, do not move its observed hit area again offscreen.
+    if(show&&e.target.matches(".skill-inflow,.science-inflow"))e.target.classList.add("inflow-seen");
+    e.target.classList.toggle("editorial-pending",!show&&!reduced.matches&&!e.target.classList.contains("inflow-seen"));
     if(e.target.classList.contains("gallery-pulse"))e.target.classList.toggle("gallery-in-view",show);
   }
 },{rootMargin:"0px",threshold:0});
@@ -42,6 +69,7 @@ function scan(){
   document.querySelectorAll(selector).forEach((el,i)=>{
     if(seen.has(el))return;seen.add(el);configure(el,i);
     const r=el.getBoundingClientRect();const visible=r.height>0&&r.top<innerHeight&&r.bottom>0;
+    if(visible&&el.matches(".skill-inflow,.science-inflow"))el.classList.add("inflow-seen");
     el.classList.toggle("editorial-pending",!visible&&!reduced.matches);
     if(el.classList.contains("gallery-pulse"))el.classList.toggle("gallery-in-view",visible);
     io.observe(el);
@@ -55,7 +83,7 @@ let scanQueued=false;new MutationObserver(records=>{
 reduced.addEventListener("change",()=>{
   document.documentElement.classList.toggle("editorial-reveal",!reduced.matches);
   document.querySelectorAll(selector).forEach(el=>{
-    const r=el.getBoundingClientRect();el.classList.toggle("editorial-pending",!reduced.matches&&!(r.height>0&&r.top<innerHeight&&r.bottom>0));
+    const r=el.getBoundingClientRect();el.classList.toggle("editorial-pending",!reduced.matches&&!el.classList.contains("inflow-seen")&&!(r.height>0&&r.top<innerHeight&&r.bottom>0));
   });
 });
 }if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();})();
@@ -81,47 +109,51 @@ reduced.addEventListener("change",()=>{
     }
     return {el,line};
   });
-  // Short, non-interactive foreground glass only when a divider is actually being crossed.
+  // Independent foreground layer. Its geometry is a pure function of the actual
+  // divider position: no timer, inertia, morphing or connection to the background SVG.
   const glass=document.createElement("div");glass.className="ribbon-glass-foreground";glass.hidden=true;glass.setAttribute("aria-hidden","true");
-  const glassShapes=[0,1].map(i=>{const el=document.createElement("div");el.className="ribbon-glass-bubble ribbon-glass-bubble-"+i;glass.append(el);return el;});
+  const specs=[
+    {x:13,phase:-.16,speed:5.5,alpha:.84},
+    {x:33,phase:.24,speed:4.7,alpha:.70},
+    {x:72,phase:-.25,speed:6.1,alpha:.76},
+    {x:91,phase:.14,speed:5.0,alpha:.86}
+  ];
+  const glassShapes=specs.map((_,i)=>{const el=document.createElement("div");el.className="ribbon-glass-bubble ribbon-glass-bubble-"+i;glass.append(el);return el;});
   document.body.append(glass);
-  let glassAnimations=[],glassToken=0,lastGlass=0,lastScroll=window.scrollY,queued=false;
-  function clearGlass(){
-    glassToken++;glassAnimations.forEach(a=>a.cancel());glassAnimations=[];glass.hidden=true;
-  }
-  function sweepGlass(direction,mobile,speed,index){
-    if(reduced.matches||document.hidden||document.body.classList.contains("pdf-mode")||!glassShapes[0].animate)return;
-    const now=performance.now();if(now-lastGlass<1450)return;lastGlass=now;
-    clearGlass();const token=glassToken;glass.hidden=false;
-    const count=mobile?1:2,down=direction>0;
-    glassAnimations=glassShapes.slice(0,count).map((el,i)=>{
-      const x=(index%2===0?[12,78]:[70,23])[i],drift=(i===0?10:-12)*(index%2===0?1:-1);
-      const from=down?115:-35,to=down?-40:115;
-      const duration=Math.max(620,Math.min(990,950-speed*2.1))+i*85;
-      el.style.left=x+"vw";
-      return el.animate([
-        {transform:"translate3d(-50%,"+from+"vh,0) scale(.91)",opacity:0,offset:0},
-        {transform:"translate3d(calc(-50% + "+drift*.25+"vw),"+(from+(to-from)*.23)+"vh,0) scale(1.02)",opacity:.75,offset:.23},
-        {transform:"translate3d(calc(-50% + "+drift*.7+"vw),"+(from+(to-from)*.72)+"vh,0) scale(1.06)",opacity:.64,offset:.72},
-        {transform:"translate3d(calc(-50% + "+drift+"vw),"+to+"vh,0) scale(.94)",opacity:0,offset:1}
-      ],{duration,delay:i*65,easing:"cubic-bezier(.24,.56,.45,1)",fill:"both"});
+  let queued=false;
+  function clearGlass(){glass.hidden=true;}
+  function paintGlass(nearest,mobile,vh){
+    if(!nearest||reduced.matches||document.hidden||document.body.classList.contains("pdf-mode")||document.querySelector("dialog[open]"))return clearGlass();
+    const {index,y,half}=nearest;
+    const offset=y-.5;
+    // Fully transparent before the next content can occupy the center.
+    const gate=smooth((half-Math.abs(offset))/(half*.60));
+    if(gate<=0)return clearGlass();
+    glass.hidden=false;
+    const mirror=index%2===1;
+    specs.forEach(({x,phase,speed,alpha},i)=>{
+      const el=glassShapes[i];
+      if(mobile&&(i===1||i===2))return;
+      // A downward scroll reduces y, so the bubbles move UP, many times faster.
+      // Scrolling back reverses exactly the same path; stopping freezes it.
+      const center=.5+phase+offset*speed*(mobile?1.15:1);
+      const opacity=gate*alpha*smooth((center+.13)/.24)*smooth((1.13-center)/.24);
+      el.style.left=(mirror?100-x:x)+"%";
+      el.style.transform="translate3d(-50%,"+(center*vh).toFixed(2)+"px,0) translateY(-50%)";
+      el.style.opacity=opacity.toFixed(3);
     });
-    Promise.allSettled(glassAnimations.map(a=>a.finished)).then(()=>{if(token===glassToken){glassAnimations.forEach(a=>a.cancel());glassAnimations=[];glass.hidden=true;}});
   }
   function paint(){
-   queued=false;const vh=innerHeight;if(!vh)return;
+   queued=false;const vh=innerHeight;if(!vh)return clearGlass();
    const mobile=matchMedia("(max-width:750px)").matches;
-   const scroll=window.scrollY,delta=scroll-lastScroll,dir=Math.sign(delta);lastScroll=scroll;
+   let nearest=null;
    for(const [index,item] of items.entries()){
     const {el,line}=item;
     const r=el.getBoundingClientRect();if(!r.height)continue;
     const y=(r.top+r.height*.5)/vh,distance=Math.abs(y-.5)*2;
-    const previousY=y+delta/vh;
-    if(y<.16||y>.84)item.glassDirection=0;
-    const crossing=(y>=.34&&y<=.66)||(Math.min(y,previousY)<.5&&Math.max(y,previousY)>.5);
-    if(dir&&Math.abs(delta)>=2&&crossing&&item.glassDirection!==dir&&!reduced.matches){
-      item.glassDirection=dir;sweepGlass(dir,mobile,Math.abs(delta),index);
-    }
+    // Wavy or straight real copper separators only, in a narrow central window.
+    const half=mobile?.125:(line?.classList.contains("ribbon-draw-ready")?.17:.135);
+    if(Math.abs(y-.5)<half&&(!nearest||Math.abs(y-.5)<Math.abs(nearest.y-.5)))nearest={index,y,half};
     const t=reduced.matches?0:Math.max(0,Math.min(1,(distance-.35)/.65)),eased=t*t*(3-2*t);
     el.style.setProperty("--ribbon-depth-blur",(eased*(mobile?2:3.5)).toFixed(2)+"px");
     el.style.setProperty("--ribbon-depth-opacity",(1-eased*(mobile?.24:.36)).toFixed(3));
@@ -135,11 +167,12 @@ reduced.addEventListener("change",()=>{
     line.style.setProperty("--ribbon-glint-opacity",(glow*.92).toFixed(3));
     line.style.setProperty("--ribbon-line-glow",(1.1+glow*3).toFixed(2)+"px");
    }
+   paintGlass(nearest,mobile,vh);
   }
   function schedule(){if(!queued){queued=true;requestAnimationFrame(paint);}}
   addEventListener("scroll",schedule,{passive:true});addEventListener("resize",schedule,{passive:true});
   reduced.addEventListener("change",()=>{if(reduced.matches)clearGlass();schedule();});
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)clearGlass();});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)clearGlass();else schedule();});
   new MutationObserver(()=>{if(document.body.classList.contains("pdf-mode"))clearGlass();}).observe(document.body,{attributes:true,attributeFilter:["class"]});
   if("ResizeObserver" in window)new ResizeObserver(schedule).observe(document.querySelector("main"));schedule();
  }

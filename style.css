@@ -2432,16 +2432,61 @@ html[data-theme="light"] .ribbon-draw-ready .ribbon-draw-glint{stroke:#58b7b9}
 }
 @media print{.ribbon-wave-line.ribbon-draw-ready{opacity:.76;animation:none!important;filter:none!important}.ribbon-draw-ready .ribbon-draw-base{stroke-dashoffset:0}.ribbon-draw-ready .ribbon-draw-glint{display:none}}
 
-/* Brief foreground milk-glass pass: no full-screen blur, no pointer interception. */
+/* Independent scroll-position driven foreground glass. Static, irregular shapes;
+   no shape animation, no extra imagery and no full-screen backdrop blur. */
 .ribbon-glass-foreground{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:12}
 .ribbon-glass-foreground[hidden]{display:none!important}
-.ribbon-glass-bubble{position:absolute;top:0;width:clamp(125px,25vw,360px);height:clamp(165px,32vw,420px);border-radius:49% 51% 58% 42% / 39% 45% 55% 61%;background:radial-gradient(ellipse at 38% 36%,#ffe4c44d,#f4a16e1c 53%,transparent 77%);-webkit-backdrop-filter:blur(7px) saturate(.88);backdrop-filter:blur(7px) saturate(.88);mask-image:radial-gradient(ellipse,#000 25%,#000c 48%,transparent 76%);-webkit-mask-image:radial-gradient(ellipse,#000 25%,#000c 48%,transparent 76%);opacity:0;pointer-events:none}
-.ribbon-glass-bubble-1{width:clamp(95px,17vw,235px);height:clamp(120px,24vw,300px);border-radius:58% 42% 46% 54% / 46% 37% 63% 54%}
-html[data-theme="light"] .ribbon-glass-bubble{background:radial-gradient(ellipse at 38% 36%,#d1eeed70,#8acbc733 53%,transparent 77%);-webkit-backdrop-filter:blur(6px) saturate(.75);backdrop-filter:blur(6px) saturate(.75)}
-@media(max-width:750px){.ribbon-glass-bubble{width:clamp(100px,33vw,180px);height:clamp(140px,45vw,220px);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}html[data-theme="light"] .ribbon-glass-bubble{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.ribbon-glass-bubble-1{display:none}}
+.ribbon-glass-bubble{
+  position:absolute;top:0;width:clamp(160px,24vw,390px);height:clamp(100px,17vw,275px);
+  border-radius:49% 51% 58% 42% / 39% 45% 55% 61%;
+  --glass-blur:10px;--glass-edge:47%;--glass-tint:#fff4df74;--glass-rim:#f7d8b63d;
+  background:radial-gradient(ellipse at 42% 40%,var(--glass-tint) 8%,var(--glass-rim) 62%,transparent 84%);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(.72);backdrop-filter:blur(var(--glass-blur)) saturate(.72);
+  -webkit-mask-image:radial-gradient(ellipse,#000 22%,#000c var(--glass-edge),transparent 74%);
+  mask-image:radial-gradient(ellipse,#000 22%,#000c var(--glass-edge),transparent 74%);
+  opacity:0;pointer-events:none;
+}
+.ribbon-glass-bubble-1{width:clamp(85px,10vw,160px);height:clamp(78px,11vw,175px);border-radius:58% 42% 46% 54% / 46% 37% 63% 54%;--glass-blur:5px;--glass-edge:53%}
+.ribbon-glass-bubble-2{width:clamp(125px,16vw,260px);height:clamp(90px,12vw,200px);border-radius:44% 56% 40% 60% / 56% 38% 62% 44%;--glass-blur:8px;--glass-edge:49%}
+.ribbon-glass-bubble-3{width:clamp(170px,25vw,415px);height:clamp(110px,22vw,330px);border-radius:63% 37% 57% 43% / 51% 65% 35% 49%;--glass-blur:14px;--glass-edge:39%}
+html[data-theme="light"] .ribbon-glass-bubble{--glass-tint:#4aa7ac68;--glass-rim:#18798335}
+html[data-theme="light"] .ribbon-glass-bubble-1{--glass-tint:#80c8c878;--glass-rim:#3e9b9f30}
+html[data-theme="light"] .ribbon-glass-bubble-3{--glass-tint:#3b929a5c;--glass-rim:#27778331}
+@media(max-width:750px){
+  .ribbon-glass-bubble{width:clamp(95px,35vw,170px);height:clamp(82px,25vw,130px);--glass-blur:6px}
+  .ribbon-glass-bubble-3{width:clamp(125px,42vw,210px);height:clamp(95px,32vw,160px);--glass-blur:9px}
+  .ribbon-glass-bubble-1,.ribbon-glass-bubble-2{display:none}
+}
 @media(prefers-reduced-motion:reduce){.ribbon-glass-foreground{display:none!important}}
-body.pdf-mode .ribbon-glass-foreground{display:none!important}
+body.pdf-mode .ribbon-glass-foreground,body:has(dialog[open]) .ribbon-glass-foreground{display:none!important}
 @media print{.ribbon-glass-foreground{display:none!important}}
+
+/* Directed lazy reveals: existing hit areas, crops, hover and final positions remain intact.
+   Translate is separate from ongoing morph / pulse transforms. */
+@media screen and (prefers-reduced-motion:no-preference){
+  .editorial-reveal .skill-orb.skill-inflow{
+    --inflow-rest:-50%;--inflow-factor:1;
+    translate:var(--inflow-rest) var(--inflow-rest);
+    transition:opacity .55s ease,filter .58s ease,scale var(--inflow-time,.8s) cubic-bezier(.16,.76,.25,1),translate var(--inflow-time,.8s) cubic-bezier(.16,.76,.25,1),border-color .5s;
+    transition-delay:var(--inflow-delay,0s);
+  }
+  .editorial-reveal .skill-orb.skill-inflow.editorial-pending:not(:focus-visible):not(:focus-within){
+    translate:calc(var(--inflow-rest) + var(--inflow-x)*var(--inflow-factor)) calc(var(--inflow-rest) + var(--inflow-y)*var(--inflow-factor));
+    scale:var(--inflow-scale,1.06);filter:blur(4px);transition-delay:0s;
+  }
+  .editorial-reveal .science-inflow>.work-frame{
+    --inflow-factor:1;translate:0 0;
+    transition:opacity var(--gallery-reveal-time,.55s) ease-out var(--gallery-reveal-delay,0s),scale var(--inflow-time,.8s) cubic-bezier(.16,.76,.25,1),translate var(--inflow-time,.8s) cubic-bezier(.16,.76,.25,1),filter .65s ease,transform .42s ease;
+  }
+  .editorial-reveal .science-inflow.editorial-pending:not(:hover):not(:focus-visible):not(:focus-within)>.work-frame{
+    translate:calc(var(--inflow-x)*var(--inflow-factor)) calc(var(--inflow-y)*var(--inflow-factor));
+    scale:var(--inflow-scale,1.06);filter:blur(4px);transition-delay:0s;
+  }
+  @media(max-width:750px){
+    .editorial-reveal .skill-orb.skill-inflow{--inflow-rest:0px;--inflow-factor:.34}
+    .editorial-reveal .science-inflow>.work-frame{--inflow-factor:.40}
+  }
+}
 
 /* Keep the gallery hit area and caption stable. The crop moves inside the mask. */
 @media(min-width:751px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
