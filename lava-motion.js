@@ -21,7 +21,7 @@
   const surfaces=panels.filter(p=>!p.classList.contains("career-video-panel")&&!p.querySelector(".career-video-background")).map(panel=>{
     panel.classList.add("lava-overlay-panel");
     const svg=make("svg",{class:"lava-overlay-surface",viewBox:"0 0 1200 800",preserveAspectRatio:"none","aria-hidden":"true",focusable:"false"});
-    svg.append(make("use",{href:"#lava-overlay-geometry"}));panel.append(svg);
+    svg.setAttribute("hidden","");svg.append(make("use",{href:"#lava-overlay-geometry"}));panel.append(svg);
     return {panel,svg,visible:false};
   });
   // Each pair starts integrated, then swells, pinches off and drifts away.
@@ -77,8 +77,9 @@
     main.setAttribute("cx",x);main.setAttribute("cy",y);main.setAttribute("r",fmt(R));
     bubble.setAttribute("cx",fmt(x+ax*d));bubble.setAttribute("cy",fmt(y+ay*d));bubble.setAttribute("r",fmt(r));
     const detached=gap>=k;
-    main.setAttribute("visibility",detached?"visible":"hidden");
-    bubble.setAttribute("visibility",detached?"visible":"hidden");
+    main.setAttribute("display",detached?"inline":"none");
+    bubble.setAttribute("display",detached?"inline":"none");
+    neck.setAttribute("display",detached?"none":"inline");
     neck.setAttribute("transform","translate("+x+" "+y+") rotate("+fmt(angle*180/Math.PI)+")");
     neck.setAttribute("d",detached?"":lobeOutline(R,r,d,k));
   }
@@ -98,16 +99,25 @@
     visible=false;
     for(const surface of surfaces){
       const {panel,svg}=surface,r=panel.getBoundingClientRect(),profile=panel.careerEdgeProfile;
-      const origin=r.top-(profile?.top||0),upper=profile?.upper||[0,0],lower=profile?.lower||[r.height,r.height];
+      const origin=r.top-(profile?.top||0);
+      // Match the ribbon silhouette with zero overlap between neighboring SVGs.
+      // Master expands its background clip by .75px on both sides to avoid gaps;
+      // the translucent SVG must not double-paint that seam.
+      const upper=profile?.upper?.map(y=>y+.75)||[0,0];
+      const lower=profile?.lower?.map(y=>y-.75)||[r.height,r.height];
       const first=origin+Math.min(...upper),last=origin+Math.max(...lower);
-      const show=r.height>0&&last>0&&first<vh;
-      if(show!==surface.visible){surface.visible=show;svg.style.visibility=show?"visible":"hidden";}
-      if(!show)continue;
+      const show=r.height>0&&last>0&&first<vh&&!panel.classList.contains("career-video-panel")&&!panel.querySelector(".career-video-background");
+      if(!show){
+        // visibility:hidden can be overridden by visible SVG descendants of <use>.
+        // Remove the entire surface from rendering, including its stale clip.
+        if(surface.visible){svg.setAttribute("hidden","");surface.visible=false;}
+        continue;
+      }
       visible=true;
-      // Use the same copper-divider silhouette as the scene background. Sample 9 points when possible.
       const sample=arr=>arr.length<=9?arr:Array.from({length:9},(_,i)=>arr[Math.round(i*(arr.length-1)/8)]);
       const coords=arr=>sample(arr).map((y,i,a)=>(i/(a.length-1)*100).toFixed(2)+"% "+fmt(origin+y)+"px");
       svg.style.clipPath="polygon("+coords(upper).concat(coords(lower).reverse()).join(",")+")";
+      if(!surface.visible){svg.removeAttribute("hidden");surface.visible=true;}
     }
     const focus=vh*.47;
     let nearest=-1,distance=Infinity;

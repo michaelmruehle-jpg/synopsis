@@ -113,10 +113,10 @@ reduced.addEventListener("change",()=>{
   // divider position: no timer, inertia, morphing or connection to the background SVG.
   const glass=document.createElement("div");glass.className="ribbon-glass-foreground";glass.hidden=true;glass.setAttribute("aria-hidden","true");
   const specs=[
-    {x:13,phase:-.16,speed:5.5,alpha:.84},
-    {x:33,phase:.24,speed:4.7,alpha:.70},
-    {x:72,phase:-.25,speed:6.1,alpha:.76},
-    {x:91,phase:.14,speed:5.0,alpha:.86}
+    {x:13,phase:-.16,speed:5.5,alpha:.88},
+    {x:33,phase:.24,speed:4.7,alpha:.74},
+    {x:72,phase:-.25,speed:6.1,alpha:.80},
+    {x:91,phase:.14,speed:5.0,alpha:.90}
   ];
   const glassShapes=specs.map((_,i)=>{const el=document.createElement("div");el.className="ribbon-glass-bubble ribbon-glass-bubble-"+i;glass.append(el);return el;});
   document.body.append(glass);
@@ -152,7 +152,7 @@ reduced.addEventListener("change",()=>{
     const r=el.getBoundingClientRect();if(!r.height)continue;
     const y=(r.top+r.height*.5)/vh,distance=Math.abs(y-.5)*2;
     // Wavy or straight real copper separators only, in a narrow central window.
-    const half=mobile?.125:(line?.classList.contains("ribbon-draw-ready")?.17:.135);
+    const half=mobile?.14:(line?.classList.contains("ribbon-draw-ready")?.19:.15);
     if(Math.abs(y-.5)<half&&(!nearest||Math.abs(y-.5)<Math.abs(nearest.y-.5)))nearest={index,y,half};
     const t=reduced.matches?0:Math.max(0,Math.min(1,(distance-.35)/.65)),eased=t*t*(3-2*t);
     el.style.setProperty("--ribbon-depth-blur",(eased*(mobile?2:3.5)).toFixed(2)+"px");
