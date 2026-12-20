@@ -18,7 +18,7 @@
     return {...spec,main,neck,bubble};
   });
   defs.append(gradient,geometry);source.append(defs);document.body.append(source);
-  const surfaces=panels.filter(p=>!p.classList.contains("career-video-panel")&&!p.querySelector(".career-video-background")).map(panel=>{
+  const surfaces=panels.filter(p=>!p.classList.contains("career-video-panel")&&!p.querySelector(".career-video-background")&&!p.querySelector(":scope > [data-scene=design], :scope > [data-scene=science], :scope > [data-scene=art]")).map(panel=>{
     panel.classList.add("lava-overlay-panel");
     const svg=make("svg",{class:"lava-overlay-surface",viewBox:"0 0 1200 800",preserveAspectRatio:"none","aria-hidden":"true",focusable:"false"});
     svg.setAttribute("hidden","");svg.append(make("use",{href:"#lava-overlay-geometry"}));panel.append(svg);
@@ -151,7 +151,7 @@
     [activityValue,activityVelocity]=spring(activityValue,activityVelocity,activity,dt,1.7);
     if(activity+Math.abs(activityValue)+Math.abs(activityVelocity)>.005)moving=true;
     else activity=activityValue=activityVelocity=0;
-    if(!compact.matches||!moving||now-lastPaint>=30){paint();lastPaint=now;}
+    if(!moving||now-lastPaint>=32){paint();lastPaint=now;}
     if(moving)frame=requestAnimationFrame(tick);else lastTime=0;
   }
   function schedule(){if(!frame&&!document.hidden)frame=requestAnimationFrame(tick);}

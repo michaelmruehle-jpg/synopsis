@@ -90,7 +90,9 @@ function setupOrganicContainers() {
   });
 }
 
+const miniVisibility=typeof IntersectionObserver==="function"?new IntersectionObserver(entries=>{for(const entry of entries)entry.target.dataset.motionFar=entry.isIntersecting?"no":"yes";},{rootMargin:"180px 0px"}):null;
 function setupMiniBlobs() {
+  miniVisibility?.disconnect();
   miniBlobInstances.length = 0;
   const svgNS = "http://www.w3.org/2000/svg";
   document.querySelectorAll(".morph-bullet").forEach((el, idx) => {
@@ -108,6 +110,7 @@ function setupMiniBlobs() {
     svg.appendChild(path);
     el.appendChild(svg);
 
+    miniVisibility?.observe(el);
     miniBlobInstances.push({ path, phase: idx * 1.37, speed: 0.42 + (idx % 5) * 0.07 });
   });
 }
@@ -128,7 +131,14 @@ function buildOrbPath(cx, cy, rBase, t, phase) {
   return catmullRomClosedPath(pts);
 }
 
+let blobPaintTime=-Infinity;
+function quietReferenceScene(){return ["design","science","art"].includes(document.body.dataset.scene);}
 function animateBlobs(nowMs) {
+  if (!reduceMotion) requestAnimationFrame(animateBlobs);
+  if(document.hidden||document.body.classList.contains("pdf-mode"))return;
+  const interval=quietReferenceScene()?80:32;
+  if(nowMs-blobPaintTime<interval)return;
+  blobPaintTime=nowMs;
   const t = reduceMotion ? 0 : nowMs * 0.00038;
 
   for (const b of blobInstances) {
@@ -150,7 +160,8 @@ function animateBlobs(nowMs) {
     b.innerPath.setAttribute("d", catmullRomClosedPath(iPts));
   }
 
-  // Noch dezentere, ruhigere Portrait-Rahmenanimation
+  // The hero only needs its outlines updated while it is near the viewport.
+  if(!portraitClipPathEl.hasAttribute("d")||!document.getElementById("mediaBlobWrap")?.classList.contains("portrait-away")){
   const frameBase = [
     { x: 0.16, y: 0.07, p: 0.1 }, { x: 0.52, y: 0.04, p: 1.2 }, { x: 0.85, y: 0.10, p: 2.3 },
     { x: 0.95, y: 0.45, p: 3.4 }, { x: 0.88, y: 0.86, p: 4.1 }, { x: 0.50, y: 0.96, p: 5.0 },
@@ -192,9 +203,11 @@ function animateBlobs(nowMs) {
   orbitOrb1.setAttribute("d", buildOrbPath(orb1X, orb1Y, 10, t * 1.4, 0.5));
   orbitOrb2.setAttribute("d", buildOrbPath(orb2X, orb2Y, 6, t * 1.6, 3.1));
 
+  }
   // Mini-Blobs
   const mt = reduceMotion ? 0 : nowMs * 0.0010;
   for (const m of miniBlobInstances) {
+    if(m.path.hasAttribute("d")&&m.path.closest(".morph-bullet")?.dataset.motionFar==="yes")continue;
     const pts = [];
     const triWeight = 0.5 + 0.5 * Math.sin(mt * 0.42 + m.phase);
     const ovalWeight = 0.5 + 0.5 * Math.cos(mt * 0.35 + m.phase * 0.7);
@@ -211,7 +224,6 @@ function animateBlobs(nowMs) {
     m.path.setAttribute("d", catmullRomClosedPath(pts));
   }
 
-  if (!reduceMotion) requestAnimationFrame(animateBlobs);
 }
 
 
@@ -383,17 +395,23 @@ function updateScrollEffects() {
     el.style.transform = `translate3d(0, ${-y * speed}px, 0)`;
   });
 
+  // Read geometry first, then write only for nearby cards; never blur distant media.
+  const focusUpdates=[];
   document.querySelectorAll(".scroll-focus").forEach(card => {
     if (card.closest(".float-cluster:has(.float-bubble:hover), .float-cluster.has-active")) return;
     const rect = card.getBoundingClientRect();
+    if(rect.bottom < -vh*.35 || rect.top > vh*1.35)return;
     const center = rect.top + rect.height / 2;
     const distRatio = Math.abs(center - vh / 2) / (vh * 0.74);
     const edge = Math.max(0, distRatio - 0.60);
     const blur = Math.min(3.5, edge * 6.5);
     const opacity = Math.max(0.55, 1 - edge * 0.55);
-    card.style.filter = blur > 0.15 ? `blur(${blur.toFixed(2)}px)` : "none";
-    card.style.opacity = opacity.toFixed(2);
+    focusUpdates.push([card,blur > 0.15 ? `blur(${blur.toFixed(2)}px)` : "none",opacity.toFixed(2)]);
   });
+  for(const [card,filter,opacity] of focusUpdates){
+    if(card.style.filter!==filter)card.style.filter=filter;
+    if(card.style.opacity!==opacity)card.style.opacity=opacity;
+  }
 }
 
 let ticking = false;
@@ -410,8 +428,8 @@ const ctx = canvas.getContext("2d");
 let w = 0, h = 0;
 
 function resizeCanvas() {
-  w = canvas.width = window.innerWidth;
-  h = canvas.height = window.innerHeight;
+  w = canvas.width = Math.max(1,Math.round(window.innerWidth*.65));
+  h = canvas.height = Math.max(1,Math.round(window.innerHeight*.65));
 }
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
@@ -427,12 +445,18 @@ const particles = Array.from({ length: 16 }, () => ({
   vy: -(0.00010 + Math.random() * 0.00018), vx: (Math.random() - 0.5) * 0.00008, a: 0.05 + Math.random() * 0.14
 }));
 
-function drawAmbient() {
+let ambientLast=0;
+function drawAmbient(now=performance.now()) {
+  if (!reduceMotion) requestAnimationFrame(drawAmbient);
+  if(document.hidden||document.body.classList.contains("pdf-mode")){ambientLast=0;return;}
+  const interval=quietReferenceScene()?125:32;
+  if(ambientLast&&now-ambientLast<interval)return;
+  const step=ambientLast?Math.min(8,(now-ambientLast)/16.67):1;ambientLast=now;
   ctx.clearRect(0, 0, w, h);
   ctx.globalCompositeOperation = "screen";
   oilBlobs.forEach(b => {
     if (!reduceMotion) {
-      b.x += b.vx; b.y += b.vy;
+      b.x += b.vx*step; b.y += b.vy*step;
       if (b.x < 0.1 || b.x > 0.9) b.vx *= -1;
       if (b.y < 0.1 || b.y > 0.9) b.vy *= -1;
     }
@@ -443,15 +467,14 @@ function drawAmbient() {
   });
   particles.forEach(p => {
     if (!reduceMotion) {
-      p.y += p.vy; p.x += p.vx;
+      p.y += p.vy*step; p.x += p.vx*step;
       if (p.y < -0.05) p.y = 1.05;
       if (p.x < -0.05) p.x = 1.05;
       if (p.x > 1.05) p.x = -0.05;
     }
     ctx.fillStyle = `rgba(255, 214, 175, ${p.a})`;
-    ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.r*.65, 0, Math.PI * 2); ctx.fill();
   });
-  if (!reduceMotion) requestAnimationFrame(drawAmbient);
 }
 drawAmbient();
 
