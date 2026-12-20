@@ -60,3 +60,19 @@ html[data-theme="light"] .hero-collaboration::before{background:linear-gradient(
 @media(min-width:1051px){.bd-portfolio .bd-brand-bubble{transform:translateX(-12%)}}
 @media(max-width:850px){.bd-portfolio #fokus{grid-template-columns:1fr;gap:1rem}.bd-portfolio .bd-brand-bubble{max-width:220px;margin:0 auto 1rem}.bd-portfolio .bd-brand-shape{translate:none}.bd-portfolio .bd-brand-shape::before{animation:none}}
 @media(prefers-reduced-motion:reduce){.bd-portfolio .bd-brand-shape{translate:none!important;scale:1!important;transition:none}.bd-portfolio .bd-brand-shape::before{animation:none!important}}
+
+/* Still translucent organic shapes, then a small radial particle field, then the original PNG. */
+.bd-portfolio .bd-healthcare-visual{position:relative;isolation:isolate;container-type:inline-size;--life-blob-a:#f5e1cb;--life-blob-b:#fff4e8;--life-dot-a:#fff7eb;--life-dot-b:#dfb994;--life-dot-c:#d5c9b9}
+html[data-theme="light"] .bd-portfolio .bd-healthcare-visual{--life-blob-a:#2b9c9b;--life-blob-b:#237486;--life-dot-a:#269c9b;--life-dot-b:#246679;--life-dot-c:#79848c}
+.bd-portfolio .bd-life-backdrop{position:absolute;width:112%;height:88%;left:-6%;top:5%;z-index:0;pointer-events:none;overflow:visible}
+.bd-portfolio .bd-life-blob-one{fill:var(--life-blob-a);opacity:.11}
+.bd-portfolio .bd-life-blob-two{fill:var(--life-blob-b);opacity:.08}
+.bd-portfolio .bd-healthcare-visual>img{position:relative;z-index:2}
+.bd-portfolio .bd-life-particles{position:absolute;inset:0;z-index:1;pointer-events:none}
+.bd-portfolio .bd-life-particle{position:absolute;left:50%;top:58%;width:var(--size);height:var(--size);border-radius:50%;background:var(--life-dot-a);opacity:0;animation:bdLifeDrift var(--life) linear var(--delay) infinite;animation-play-state:paused}
+.bd-portfolio .bd-life-particle:nth-child(3n+2){background:var(--life-dot-b)}
+.bd-portfolio .bd-life-particle:nth-child(3n){background:var(--life-dot-c)}
+.bd-portfolio .bd-life-particles.is-running .bd-life-particle{animation-play-state:running}
+@keyframes bdLifeDrift{0%{transform:translate(var(--sx),var(--sy)) scale(.55);opacity:0}20%{opacity:var(--strength)}65%{opacity:calc(var(--strength) * .75)}100%{transform:translate(var(--dx),var(--dy)) scale(.65);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bd-portfolio .bd-life-particles{display:none}}
+@media print{.bd-portfolio .bd-life-particles{display:none}}

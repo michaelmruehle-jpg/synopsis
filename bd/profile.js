@@ -3,9 +3,9 @@
 Object.assign(d.variants.default,{
  label:"Healthcare-Kommunikation, Graphic Design & Digital Marketing",
  eyebrow:"Kommunikationsdesigner und Diplom-Biologe",
- headline:"Medizinische Inhalte. Visuelle Klarheit.",
- lead:"Seit 2012 gestalte ich Print- und Digitalmedien für Unternehmen und Organisationen aus Medizin, Pharma, Wissenschaft und Industrie. Mein Schwerpunkt liegt auf verständlicher Fachkommunikation, Corporate Design und der Umsetzung von Marketinginhalten für unterschiedliche Zielgruppen.",
- usp:"Mein Diplom in Biologie am KIT und meine langjährige Designpraxis ergänzen sich: Ich arbeite mich in medizinische und technische Fachinhalte ein, bereite sie zielgruppengerecht auf und übersetze sie in konsistente visuelle Kommunikation. Die Zusammenarbeit mit Marketing, Fachkollegen und externen Dienstleistern ist mir vertraut. Besonders interessiert mich, diese Erfahrung bei BD einzubringen und meine Praxis im digitalen Kampagnenmarketing weiterzuentwickeln.",
+ headline:"Medizinische Inhalte verständlich gestalten.",
+ lead:"Seit 2012 gestalte ich Print- und Digitalmedien, vor allem für Kunden aus Medizin, Pharma, Wissenschaft und Industrie. Zu meiner Arbeit gehören medizinische Fachkommunikation, Corporate Design und die Gestaltung von Marketingmaterialien für verschiedene Zielgruppen.",
+ usp:"Mein Biologiestudium am KIT hilft mir bis heute bei der Arbeit als Designer. Ich kann mich gut in medizinische und technische Fachthemen einarbeiten und sie für unterschiedliche Zielgruppen verständlich aufbereiten. Die Zusammenarbeit mit Marketingteams, Fachkollegen und externen Dienstleistern kenne ich aus meiner bisherigen Arbeit. Bei BD möchte ich diese Erfahrung einbringen und mich im digitalen Kampagnenmarketing weiterentwickeln.",
  tags:["Healthcare & Life Sciences","Graphic Design · Adobe CC","Corporate Design & Kampagnen","Digital Marketing & Web","Video & Motion Design","Fachkommunikation & Content Creation"],
  categories:["brand","science","motion","web","print","learning","ai"],
  atsSummary:"Kommunikationsdesigner und Diplom-Biologe (KIT, 1,0 mit Auszeichnung) mit Berufserfahrung seit 2012 in Healthcare-Kommunikation, Corporate Design, Print- und Digitalmarketing, Content Creation, Web und Motion Design. Mitwirkung an Marketingkampagnen für ärztliche Zielgruppen bei Scherer; langjährige medizinisch-wissenschaftliche Fachkommunikation bei convergo. Adobe Photoshop, Illustrator, InDesign, Premiere Pro, After Effects, Blender und WordPress."
@@ -22,6 +22,12 @@ const scherer=d.experience.find(s=>s.org.includes("Scherer"));
 scherer.short="Corporate Design, Digital Marketing, Social-Media-Kampagnen, Webdesign und Video-Postproduktion.";
 scherer.extra+=" Im Team Mitwirkung an Marketingkampagnen für ärztliche Zielgruppen sowie Gestaltung und Pflege zugehöriger Webinhalte.";
 d.projects=d.projects.filter(p=>p.category!=="art"&&p.category!=="ai").map(p=>p.category==="print"?{...p,title:"Fachjournale, Broschüren und Printproduktion",meta:"Editorial · convergo / Scherer",desc:"Fach- und Mitgliederpublikationen, Informationsbroschüren, Corporate-Design-Layouts und Druckmedien.",extra:"Alpha1-Mitgliederjournal, Corporate Publishing und Forschungs-Roll-ups."}:p.category==="science"?{...p,title:"Medizinische Fachgrafiken und Informationsmedien",meta:"Healthcare · Wissenschaftskommunikation",desc:"Medizinische Infografiken, Visualisierung medizinischer Systeme und interaktive Informationsangebote.",extra:"Referenzen u. a. Xenios, Sobi, Takeda, Alpha1 Deutschland und KIT."}:p.category==="brand"?{...p,title:"Healthcare-Marketing und digitale Kampagneninhalte",desc:"Corporate Design, Key Visuals, Webinhalte und Social-Media-Materialien für Gesundheitsmarken; Mitarbeit an Kampagnen für ärztliche Zielgruppen."}:p).sort((a,b)=>["science","brand","motion","print","web","learning"].indexOf(a.category)-["science","brand","motion","print","web","learning"].indexOf(b.category));
-d.basics.careerInterest="Healthcare-Kommunikation, Content Creation und die Weiterentwicklung meiner Erfahrung im digitalen Kampagnenmarketing.";
-d.basics.availability="Ich freue mich auf den persönlichen Austausch mit dem BD-Team. Durch meine Nähe zu Karlsruhe bin ich gut an den Standort angebunden. Für unterschiedliche Arbeitszeitmodelle – sowohl Vollzeit als auch Teilzeit – bin ich offen.";
+d.basics.careerInterest="Healthcare-Kommunikation, Content Creation und weitere Erfahrung im digitalen Kampagnenmarketing.";
+d.basics.availability="Ich freue mich auf ein persönliches Gespräch mit dem BD-Team. Von Karlsbad aus ist der Standort Karlsruhe für mich gut erreichbar. Ich bin sowohl für eine Vollzeitstelle als auch für ein Teilzeitmodell offen.";
+// BD-only punctuation normalisation; year spans retain their meaning.
+for(const list of [d.experience,d.education])for(const entry of list){
+ if(typeof entry.period==="string")entry.period=entry.period.replace(/\s+[–—]\s+/g," bis ");
+ if(typeof entry.role==="string")entry.role=entry.role.replace(/\s+[–—]\s+/g,": ");
+ if(typeof entry.org==="string")entry.org=entry.org.replace(/\s+[–—]\s+/g,", ");
+}
 })();
