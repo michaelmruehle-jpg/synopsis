@@ -2555,3 +2555,11 @@ body.pdf-mode .portfolio-legal-footer{display:none!important}
 
 .video-poster-label{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:2;padding:2px 6px;border-radius:20px;background:#1a110fce;color:#fff4ea;font-size:.65rem;white-space:nowrap;pointer-events:none}
 .video-reference-player:has(.external-media-gate){height:auto;aspect-ratio:auto;background:none}
+
+/* Desktop-only magnetic hero bubble. Independent translate preserves its layout/centering. */
+@media(min-width:751px) and (hover:hover) and (pointer:fine){
+ .hero-collaboration{animation:none;translate:var(--hero-magnet-x,0px) var(--hero-magnet-y,0px)}
+ .hero-collaboration::before{transform:none}
+ .hero-collaboration>span{display:block;translate:var(--hero-text-x,0px) var(--hero-text-y,0px)}
+}
+@media(prefers-reduced-motion:reduce){.hero-collaboration,.hero-collaboration>span{translate:none!important}}

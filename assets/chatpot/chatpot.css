@@ -89,3 +89,12 @@ html[data-theme=light] #cp-log,html[data-theme=light] #cp-input{scrollbar-color:
 }
 
 #chatpot .cp-ai-consent{display:flex;align-items:flex-start;gap:.45rem;color:var(--text-muted);font-size:.72rem;line-height:1.35;margin:.38rem 0}#chatpot .cp-ai-consent input{flex:none;accent-color:var(--legal-line,#b78461);margin-top:.18rem}#chatpot .cp-ai-consent a{color:var(--legal-line,#b78461);text-decoration:underline;text-underline-offset:2px}
+
+/* Larger closed mascot on desktop, with the original mobile and chat-panel dimensions. */
+@media(min-width:751px) and (hover:hover) and (pointer:fine){
+ #cp-launch{width:152px;height:152px}
+ #cp-launch img{width:152px;height:152px}
+ #cp-launch:is(:hover,:focus-visible){width:296px}
+ #cp-invitation{left:32px}
+ #cp-invitation::after{left:38px}
+}

@@ -8,7 +8,7 @@
   <title>Michael Rühle | Portfolio für BERTHOLD Technologies</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("synopsis-berthold-theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
-  <link rel="stylesheet" href="style.css?v=aroid-1" />
+  <link rel="stylesheet" href="style.css?v=magnetic-1" />
   
   <meta name="description" content="Kommunikationsdesigner und Diplom-Biologe (KIT, 1,0) mit Berufserfahrung seit 2012 in Wissenschaftskommunikation, visuellem Marketing und digitaler Medienproduktion. Seit Januar 2026 E-Learning, Video, Grafik und Animation mit Schwerpunkten in interaktiven Lernformaten und KI-gestützten Produktionsabläufen." />
   <link rel="alternate" type="application/json" href="profil.json" title="Berufliches Kompetenzprofil" />
@@ -73,7 +73,7 @@
 }
   </script>
 <link rel="stylesheet" href="berthold/theme.css?v=1">
-<link rel="stylesheet" href="assets/chatpot/chatpot.css?v=privacy-1">
+<link rel="stylesheet" href="assets/chatpot/chatpot.css?v=mascot-2">
 <style>#chatpot .cp-jump{display:none!important}.berthold-learning{display:grid;grid-template-columns:minmax(0,1fr) minmax(0, .45fr);align-items:center;gap:2rem}.berthold-learning img{width:100%;max-height:300px;object-fit:contain}.berthold-details>summary:has(.science-disclosure-icon){list-style:none;display:flex;align-items:center;gap:.65rem}.berthold-details>summary:has(.science-disclosure-icon)::-webkit-details-marker{display:none}.berthold-details .science-disclosure-icon{width:24px;height:24px;flex:none;transition:transform .2s}.berthold-details[open]>summary .science-disclosure-icon{transform:rotate(90deg)}@media(max-width:750px){.berthold-learning{grid-template-columns:1fr;gap:.5rem}.berthold-learning img{max-height:190px}}@media(prefers-reduced-motion:reduce){.berthold-details .science-disclosure-icon{transition:none}}</style>
 
 <style>#fokus{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,26%);align-items:center;gap:clamp(20px,3vw,48px)}#fokus>.organic-blob{width:100%;max-width:none;min-width:0;margin:0}#fokus .berthold-brand-bubble{position:relative;isolation:isolate;display:grid;place-items:center;aspect-ratio:1.75;width:100%;max-width:330px;justify-self:center;padding:clamp(22px,3vw,48px);box-sizing:border-box}#fokus .berthold-brand-bubble::before{content:"";position:absolute;inset:0;z-index:-1;background:#17477b;border-radius:48% 52% 46% 54% / 52% 46% 54% 48%;animation:bertholdBrandMorph 18s ease-in-out infinite alternate}#fokus .berthold-brand-bubble img{width:100%;height:auto;display:block;filter:brightness(0) invert(1)}@keyframes bertholdBrandMorph{0%{border-radius:48% 52% 46% 54% / 52% 46% 54% 48%;transform:scale(.99)}100%{border-radius:54% 46% 52% 48% / 46% 54% 48% 52%;transform:scale(1.015)}}@media(max-width:850px){#fokus{grid-template-columns:1fr}#fokus .berthold-brand-bubble{max-width:220px;margin:0 auto 1rem}}@media(prefers-reduced-motion:reduce){#fokus .berthold-brand-bubble::before{animation:none}}</style>
@@ -356,7 +356,7 @@
 <script>
 (()=>{const ns="http://www.w3.org/2000/svg";function replaceArrows(root){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode()){const n=walker.currentNode;if(n.data.includes("↗")&&n.parentElement&&!n.parentElement.closest("script,style,textarea,input,svg"))nodes.push(n);}for(const n of nodes){const f=document.createDocumentFragment();n.data.split("↗").forEach((part,i)=>{if(i){const svg=document.createElementNS(ns,"svg");svg.setAttribute("class","curved-link-arrow");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","1.4");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");const p=document.createElementNS(ns,"path");p.setAttribute("d","M5 19Q5 8 19 8M14 3l5 5-5 5");svg.append(p);f.append(svg);}f.append(document.createTextNode(part));});n.replaceWith(f);}}replaceArrows(document.body);new MutationObserver(records=>{for(const r of records){if(r.type==="characterData"){if(r.target.parentElement)replaceArrows(r.target.parentElement);}else for(const n of r.addedNodes){if(n.nodeType===1)replaceArrows(n);else if(n.nodeType===3&&n.data.includes("↗")&&n.parentElement)replaceArrows(n.parentElement);}}}).observe(document.body,{subtree:true,childList:true,characterData:true});})();
 </script>
-<script src="editorial-motion.js?v=depth-5" defer></script>
+<script src="editorial-motion.js?v=magnetic-1" defer></script>
 <script src="assets/chatpot/chatpot.js?v=privacy-1" defer></script>
 <script src="lava-motion.js?v=3" defer></script>
 </body>

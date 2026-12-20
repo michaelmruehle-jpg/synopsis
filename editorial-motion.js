@@ -87,7 +87,71 @@ reduced.addEventListener("change",()=>{
   });
 });
 }if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();})();
-(()=>{const el=document.querySelector(".hero-collaboration");if(!el)return;const reduced=matchMedia("(prefers-reduced-motion: reduce)");let pending=false;function paint(){pending=false;if(reduced.matches){el.style.setProperty("--copper-parallax","0px");return;}const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const limit=innerWidth<=750?12:22;const offset=Math.max(-limit,Math.min(limit,(innerHeight*.5-r.top-r.height*.5)*.065));el.style.setProperty("--copper-parallax",offset.toFixed(2)+"px");}function schedule(){if(!pending){pending=true;requestAnimationFrame(paint);}}addEventListener("scroll",schedule,{passive:true});addEventListener("resize",schedule,{passive:true});reduced.addEventListener("change",schedule);schedule();})();
+/* Local, bounded magnetic hover on the copper hero bubble.
+   Desktop replaces scroll-parallax; mobile keeps its existing behavior. */
+(()=>{
+ const el=document.querySelector(".hero-collaboration");if(!el)return;
+ const desktop=matchMedia("(min-width:751px) and (hover:hover) and (pointer:fine)");
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+ let visible=true,px=null,py=null,x=0,y=0,tx=0,ty=0,frame=0,last=0,dirty=true;
+ function write(){
+   el.style.setProperty("--hero-magnet-x",x.toFixed(3)+"px");
+   el.style.setProperty("--hero-magnet-y",y.toFixed(3)+"px");
+   el.style.setProperty("--hero-text-x",(x*.46).toFixed(3)+"px");
+   el.style.setProperty("--hero-text-y",(y*.46).toFixed(3)+"px");
+ }
+ function reset(){
+   cancelAnimationFrame(frame);frame=0;last=0;x=y=tx=ty=0;write();
+ }
+ function target(){
+   tx=ty=0;
+   if(px===null||py===null||!visible)return;
+   const r=el.getBoundingClientRect();
+   if(!r.width||r.bottom<=0||r.top>=innerHeight)return;
+   // Subtract our own last translation so the magnetic centre stays stationary.
+   const cx=r.left+r.width*.5-x,cy=r.top+r.height*.5-y;
+   const rx=Math.max(r.width*.78,Math.min(300,innerWidth/6));
+   const ry=Math.max(r.height*.9,Math.min(215,innerHeight/6));
+   const nx=(px-cx)/rx,ny=(py-cy)/ry,d=Math.hypot(nx,ny);
+   if(d>=1)return;
+   // A compact, smooth envelope: zero at the centre and outer edge, no jumps.
+   const strength=(1-d*d)**2;
+   tx=nx*30*strength;ty=ny*30*strength;
+ }
+ function tick(now){
+   frame=0;
+   if(reduced.matches){el.style.setProperty("--copper-parallax","0px");reset();return;}
+   if(!desktop.matches){
+     const r=el.getBoundingClientRect();
+     if(r.bottom>0&&r.top<innerHeight){
+       const limit=innerWidth<=750?12:22;
+       const offset=Math.max(-limit,Math.min(limit,(innerHeight*.5-r.top-r.height*.5)*.065));
+       el.style.setProperty("--copper-parallax",offset.toFixed(2)+"px");
+     }
+     last=0;return;
+   }
+   if(!visible){reset();return;}
+   if(dirty){dirty=false;target();}
+   const dt=last?Math.min(50,now-last):16;last=now;
+   const mix=1-Math.exp(-dt/105);
+   x+=(tx-x)*mix;y+=(ty-y)*mix;
+   if(Math.hypot(tx-x,ty-y)<.035){x=tx;y=ty;write();last=0;return;}
+   write();frame=requestAnimationFrame(tick);
+ }
+ function schedule(){dirty=true;if(!frame)frame=requestAnimationFrame(tick);}
+ function move(e){if(!desktop.matches||reduced.matches||!visible||e.pointerType!=="mouse")return;px=e.clientX;py=e.clientY;schedule();}
+ function leave(){px=py=null;if(desktop.matches)schedule();}
+ function mode(){reset();px=py=null;el.style.setProperty("--copper-parallax","0px");schedule();}
+ window.addEventListener("pointermove",move,{passive:true});
+ document.documentElement.addEventListener("pointerleave",leave,{passive:true});
+ window.addEventListener("blur",leave);
+ window.addEventListener("scroll",()=>{if(!desktop.matches||visible)schedule();},{passive:true});
+ window.addEventListener("resize",schedule,{passive:true});
+ desktop.addEventListener("change",mode);reduced.addEventListener("change",mode);
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){px=py=null;reset();}else schedule();});
+ if("IntersectionObserver" in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(!visible&&desktop.matches){px=py=null;reset();}else schedule();}).observe(el);
+ mode();
+})();
 
 (()=>{const reduced=matchMedia("(prefers-reduced-motion: reduce)");let queued=false;function paint(){queued=false;const el=document.querySelector(".carlsen-new-montage");if(!el)return;if(reduced.matches){el.style.setProperty("--carlsen-copper-y","50%");return;}const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const progress=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));el.style.setProperty("--carlsen-copper-y",(12+progress*76).toFixed(2)+"%");}function schedule(){if(!queued){queued=true;requestAnimationFrame(paint);}}addEventListener("scroll",schedule,{passive:true});addEventListener("resize",schedule,{passive:true});reduced.addEventListener("change",schedule);if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",schedule,{once:true});else schedule();})();
 
