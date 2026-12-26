@@ -1,0 +1,543 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%233c2219'/%3E%3Cpath d='M6 9L13 31L20 14L27 31L34 9' stroke='%23efac80' stroke-width='4' fill='none'/%3E%3C/svg%3E"><title>Wortbild · Diktattrainer</title>
+<style>
+*{box-sizing:border-box}body{--paper:#100c0b;--ink:#f8ecdf;--soft:#c4b4a9;--line:#c5885c50;--cu:#efac80;--ok:#9ad5b2;--veil:#fff1df08;--glow:#61351e66;--shadow:#0007;--bad:#ffa48b;margin:0;color:var(--ink);font:300 17px/1.55 var(--sans);background:radial-gradient(ellipse at 29% 42%,var(--glow),transparent 54%),radial-gradient(ellipse at 100% 110%,var(--glow),transparent 36%),var(--paper);background-attachment:fixed}
+body.day{--paper:#faf3e9;--ink:#37261c;--soft:#745d50;--line:#9a522e55;--cu:#934422;--veil:#fff8;--glow:#d6a78055;--ok:#266143;--shadow:#73391425;--bad:#972716}
+button,input,select{font:inherit;color:inherit;background:none;border:0}button,a{cursor:pointer;transition:.24s}button{padding:8px 0}button:hover,a:hover{color:var(--cu)}:focus-visible{outline:2px solid var(--cu);outline-offset:4px}a{color:var(--cu);text-underline-offset:4px}svg{vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}#decor{position:fixed;inset:0;width:100%;height:100%;z-index:-1;color:var(--cu);pointer-events:none;opacity:.24;stroke-width:.7}
+.shell{width:min(90%,1250px);margin:auto;min-height:100svh;display:flex;flex-direction:column}header,footer,.row,nav,.brand,.steps,.choices,.strip{display:flex;align-items:center;gap:20px}header,footer{justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--line)}.brand{font:400 25px var(--sans);letter-spacing:.17em;gap:12px}.brand svg{color:var(--cu);width:45px;height:53px}nav{gap:32px;font-size:16px}nav button{color:var(--soft)}nav .active{color:var(--ink);box-shadow:0 1px var(--cu)}.circle{background:var(--veil);border:1px solid var(--line);border-radius:50%;width:46px;height:46px;display:grid;place-items:center;padding:0;flex:none}.circle:hover,.node:hover,.pill:hover{border-color:var(--cu);background:var(--glow)}
+
+:root{--sans:"Avenir Next",Avenir,Outfit,"Segoe UI",sans-serif}
+@font-face{font-family:Outfit;src:url("/araceae-quiz/Outfit.ttf");font-weight:100 900;font-display:swap}
+body:before{content:"";position:fixed;inset:-5%;background:center/cover url("/araceae-quiz/background.jpg");opacity:.14;filter:blur(10px);z-index:-2}
+main{flex:1;display:grid;grid-template-columns:42% 54%;gap:4%;align-items:center;padding:50px 0}
+h1,h2{font-weight:300;line-height:1.13;margin:14px 0}h1{font-size:clamp(38px,4vw,60px)}small,.label{color:var(--cu);letter-spacing:.16em;font-size:13px;text-transform:uppercase}
+p,footer,summary{color:var(--soft)}footer{font-size:14px;border-top:1px solid var(--line);border-bottom:none}
+section{min-width:0}#player{position:relative;display:grid;place-items:center;aspect-ratio:1;width:min(90%,400px);margin:auto;border-radius:49% 51% 56% 44% / 57% 43% 57% 43%;background:radial-gradient(circle at 34% 26%,#ffa56849,transparent 58%),linear-gradient(145deg,#74382088,#190f0c);box-shadow:0 20px 70px var(--shadow)}
+#rings{position:absolute;width:110%;height:110%;color:#e49a66;stroke-width:.45;pointer-events:none}
+#play,.primary{background:linear-gradient(118deg,#ffdab4,#df996e 60%,#c77d52);color:#28150e;box-shadow:0 5px 25px #25120836;font-weight:500}
+#play{width:26%;aspect-ratio:1;border-radius:50%;position:relative;font-size:32px}
+#play:hover,.primary:hover{filter:brightness(1.13);transform:translateY(-2px)}
+#play:disabled{opacity:.5}#audio{text-align:center;margin-top:30px}
+select,.primary,.pill{border-radius:36px;border:1px solid var(--line);padding:10px 19px;max-width:100%;cursor:pointer}select{font-size:16px;background:var(--paper)}.primary{padding:13px 26px}
+textarea{display:block;width:100%;resize:vertical;font:300 21px/1.5 var(--sans);color:inherit;background:var(--veil);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0 18px}
+textarea::placeholder{color:var(--soft);opacity:.75}.row{flex-wrap:wrap;gap:12px;justify-content:space-between}
+#feedback,dialog{overflow-wrap:anywhere}#feedback{margin-top:22px;border-top:1px solid var(--line)}strong,ins{color:var(--ok)}del{color:var(--bad)}ins,del{font-weight:500}b{color:var(--cu);font-weight:500}
+dialog{background:var(--paper);color:inherit;border:1px solid var(--line);border-radius:24px;width:min(92%,660px);padding:26px}dialog::backdrop{background:#0009;backdrop-filter:blur(6px)}
+[hidden]{display:none!important}summary{cursor:pointer}details{margin-top:16px}
+@media(max-width:800px){main{display:flex;flex-direction:column;padding:26px 0;gap:24px}section{width:100%}#player{width:160px}#play{width:42%;font-size:23px}#audio{margin-top:16px}.brand{font-size:17px;letter-spacing:.1em}.brand svg{display:none}header,nav,footer{gap:10px;padding:12px 0}nav{font-size:14px;padding:0}.circle{width:36px;height:36px}h1{font-size:34px}footer{flex-wrap:wrap}}
+#cards{display:grid;gap:12px}.card{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:10px;background:var(--veil);border:1px solid var(--line);border-radius:18px}.card:hover{border-color:var(--cu)}.card span{font-size:15px;color:var(--soft)}.card b{font-size:22px;overflow-wrap:anywhere;flex:1}
+#user{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:28vw}#edit input{padding:9px 16px;border:1px solid var(--line);border-radius:28px;min-width:0;flex:1}#reset,#resetAll,#warning{color:var(--bad)}#source{margin-top:12px}#report .row{border-bottom:1px solid var(--line);padding:5px 0}
+@media(max-width:600px){header{flex-wrap:wrap}nav{width:100%;justify-content:space-between}#user{max-width:42vw}.card{display:grid}.card b{font-size:19px}dialog{padding:18px}}
+</style></head>
+<body><div class="shell"><header><div class="brand"><svg viewBox="0 0 48 48"><path d="M5 43Q9 20 40 4Q43 30 19 34L14 33M5 43L36 9M24 24L24 15M19 29L31 27M14 43H43"/></svg>WORTBILD</div>
+<nav><button id="user" class="pill" aria-label="Profil wechseln oder verwalten"></button><button id="stats">Lernstand</button><button id="theme" class="circle" aria-label="Hell oder dunkel">◐</button></nav></header>
+<main><section><div id="player"><svg id="rings" viewBox="-200 -200 400 400" aria-hidden="true"></svg><button id="play" aria-label="Satz vorlesen">▶</button></div>
+<div id="audio"><button id="listen">Satz anhören</button> · <select id="speed" aria-label="Tempo"><option value=".7">Langsam</option><option value=".93" selected>Normal</option><option value="1.15">Schnell</option></select>
+<div id="notice" role="status"></div><details><summary>Stimme wählen</summary><select id="voice" aria-label="Stimme"></select></details></div></section>
+<section><div class="row"><small id="count"></small><select id="topic" aria-label="Übung auswählen"></select></div>
+<select id="source" aria-label="Satzbestand"><option value="all">Alle 320 Sätze</option><option value="base">Dein Diktat · 259</option><option value="extra">Weitere Übungen · 61</option></select><h1>Hören & schreiben</h1><p>Hör dir den Satz so oft an, wie du möchtest. Satzzeichen zählen nicht mit. Wortbindestriche zählen mit.</p>
+<label for="answer" class="label">Dein Satz</label>
+<textarea id="answer" rows="3" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" placeholder="Hier eintippen …"></textarea>
+<div class="row"><button id="skip">Lösung zeigen</button><button class="primary" id="check">Prüfen ↵</button></div>
+<div id="feedback" aria-live="polite" hidden></div></section></main>
+<footer><a href="https://grammis.ids-mannheim.de/rechtschreibung" target="_blank" rel="noopener">Amtliches Regelwerk ↗</a><span id="saved">Lernstand lokal in diesem Browser</span><span>Alt + P zum Anhören · Enter zum Prüfen</span></footer></div>
+<dialog id="panel"><div class="row"><h2>Mein Lernstand</h2><button class="circle" id="close" aria-label="Schließen">×</button></div><div id="report"></div><button id="repeat" class="primary">Fehler wiederholen</button></dialog>
+<dialog id="profiles" aria-labelledby="welcome">
+<small>Wortbild · Diktattrainer</small><h2 id="welcome">Wer übt heute?</h2>
+<p>Wähle dein Profil. Lernstände bleiben in diesem Browser auf diesem Gerät.</p>
+<div id="cards"></div><p id="warning"></p>
+<div id="manage" hidden>
+<form id="edit" class="row"><input id="rename" aria-label="Profilname" maxlength="24" required><button class="pill">Umbenennen</button></form>
+<details><summary>Lernstände zurücksetzen</summary>
+<button id="reset"></button><br><button id="resetAll">Alle drei Lernstände zurücksetzen</button></details>
+</div></dialog>
+<script>
+'use strict';
+// Jede Zeile enthält einen Hörsatz, den Lernschwerpunkt und eine Merkhilfe.
+const groups=['Bedeutung','Groß & klein','Getrennt & zusammen','Doppelkonsonanten','Fremdwörter','s, ss & ß','Wortbausteine'];
+const data=`
+0|Der Maler mahlt die Farben selbst.|Maler mahlt|Ein Maler malt Bilder. Wenn er Pigmente zerkleinert, mahlt er sie wie in einer Mühle.
+0|Sie erneuert die Mine des Bleistifts.|Mine|Das Schreibmaterial hat ein kurzes Schriftbild. Die Miene mit ie ist der Gesichtsausdruck.
+0|Er verzog keine Miene.|Miene|Hier geht es um die Gesichtszüge. Die Mine dagegen steckt im Stift.
+0|Der Bäcker teilt den Laib Brot.|Laib|Brot hat einen Laib mit ai. Der Leib mit ei ist der Körper.
+0|Die Saite der Geige riss beim Stimmen.|Saite|Eine Saite klingt. Eine Seite blätterst du um.
+0|Die Kinder spielen wieder im Garten.|wieder|Erneut bedeutet wieder mit ie. Wider bedeutet gegen, etwa in Widerstand.
+0|Das ist mir zutiefst widerlich.|widerlich|Denk an Widerwillen und das Gefühl, dass dir etwas widerstrebt.
+0|Sie saßen auf derselben Bank.|derselben|Beide teilen sich eine einzige Bank. Der Artikel ist Teil des Wortes.
+0|Wir tragen das gleiche Modell in zwei Größen.|das gleiche|Zwei Exemplare können gleich sein. Hier folgt das Nomen Modell, deshalb bleibt gleiche klein.
+0|Die Hebamme wartet im Kreißsaal.|Kreißsaal|Kreißen bedeutet in den Wehen liegen. Die Kreissäge dagegen dreht sich im Kreis.
+0|Er kann den Ast mit der Kreissäge kürzen.|Kreissäge|Kreis und Säge treffen mit zwei s aufeinander.
+0|Der Ast ist seit Jahren tot.|tot|Das Adjektiv endet auf t. Der Tod als Nomen endet auf d.
+1|Wir bezahlen die Karten im Voraus.|im Voraus|Im enthält den Artikel dem. Voraus wird hier als Nomen gebraucht.
+1|Das reicht uns fürs Erste.|fürs Erste|Fürs steht für für das. Erste steht hier selbstständig und wird großgeschrieben.
+1|Wir besprechen die Änderungen im Einzelnen.|im Einzelnen|Einzelnen steht nach im ohne folgendes Nomen und wird substantiviert.
+1|Mir war angst und bange.|angst und bange|In der Wendung mir ist angst schreibt man klein. Vergleiche ich habe Angst.
+1|Wir haben heute Morgen telefoniert.|heute Morgen|Morgen bezeichnet die Tageszeit. In morgen früh bedeutet morgen dagegen am nächsten Tag.
+1|Sie liest die Geschichte zu Ende.|zu Ende|Ende bleibt ein Nomen, genau wie in am Ende.
+1|Er weiß über die Lizenz Bescheid.|Bescheid|Bescheid bleibt auch in der Verbindung Bescheid wissen ein Nomen.
+1|Wir können heute Rad fahren.|Rad fahren|Rad bleibt hier ein eigenständiges Nomen. Die Tätigkeit als Nomen heißt das Radfahren.
+1|Sie übt das Genießen in kleinen Schritten.|das Genießen|Der Artikel macht den Infinitiv zum Nomen. Das lange ie bleibt erhalten.
+1|Wir haben etwas Erstaunliches entdeckt.|etwas Erstaunliches|Nach etwas steht das Adjektiv hier ohne Bezugsnomen und wird großgeschrieben.
+1|Er hat sich nichts zu Schulden kommen lassen.|zu Schulden|Auch zuschulden ist zulässig. In der getrennten Variante bleibt Schulden ein Nomen.
+1|Die beiden meinen das Gleiche.|das Gleiche|Gleiche steht hier selbstständig. Vergleiche das gleiche Buch.
+2|Die Galerie ist zurzeit geschlossen.|zurzeit|Im Sinne von momentan ein Wort. Zur Zeit der Römer bezeichnet eine bestimmte Epoche.
+2|Die Maschine läuft nach wie vor zuverlässig.|nach wie vor|Die drei Wörter bleiben auch in der festen Wendung getrennt.
+2|Sie liest immer noch denselben Roman.|immer noch|Immer und noch bleiben zwei Wörter. Denselben bildet dagegen eine Einheit.
+2|Niemand weiß, inwieweit die Lizenz gilt.|inwieweit|Das Fragewort für in welchem Maße bildet eine Einheit.
+2|Das Paket kam zu spät und war obendrein beschädigt.|obendrein|Das Adverb für außerdem wird zusammengeschrieben.
+2|Du kannst jederzeit vorbeikommen.|jederzeit|Im Sinne von immer schreibt man jederzeit zusammen. Vergleiche zu jeder Zeit.
+2|Die Tür fiel zu und daraufhin wurde es still.|daraufhin|Das Adverb verbindet das Ereignis mit seiner Folge.
+2|Wir möchten diese Annahme infrage stellen.|infrage stellen|Infrage und in Frage sind beide zulässig. Stellen bleibt getrennt.
+2|Er löste das Problem mithilfe einer Skizze.|mithilfe|Auch mit Hilfe ist möglich. In der zusammengeschriebenen Präposition steht ein kleines h.
+2|Sie möchte ihm den Versuch zugutehalten.|zugutehalten|Im Infinitiv steht alles zusammen. Im Hauptsatz trennt sich das Verb auf, etwa ich halte es ihm zugute.
+2|Wir müssen den Fehler von vornherein vermeiden.|von vornherein|Von steht separat. In vornherein steckt vorn mit n, gefolgt von herein.
+2|Die beiden kommen nicht ohneeinander aus.|ohneeinander|Ohne und einander ergeben ein Wort mit zwei aufeinanderfolgenden e.
+3|Die aggressive Werbung stört mich.|aggressive|Aggressiv hat zwei g und zwei s. Denk an die beiden Paare in Aggression.
+3|Bitte prüfe die Adresse auf dem Paket.|Adresse|Ein d, aber zwei s. Auch adressieren behält diese Verteilung.
+3|Das Ballett probt in der Galerie.|Ballett|Im Ballett stehen zwei l und zwei t. Die Galerie kommt mit einem l aus.
+3|Der Satellit sendet ein Signal.|Satellit|Sprich in Silben mit und merke dir Sa–tel–lit. Nur das l ist doppelt.
+3|Mein Kommilitone studiert Biologie.|Kommilitone|Zwei m, aber nur ein l. Gliedere in Kom–mi–li–to–ne.
+3|Die Konkurrenz senkt den Preis.|Konkurrenz|Die beiden r findest du auch in Konkurrent und konkurrieren.
+3|Wir müssen die Buchung annullieren.|annullieren|Denk an null mit zwei l. Davor steht an, so treffen auch zwei n aufeinander.
+3|Die Linien verlaufen parallel.|parallel|Ein r und ein doppeltes l im Inneren, danach noch ein einzelnes l.
+3|Das Pferd fällt in den Galopp.|Galopp|Ein l und zwei p. Auch galoppieren behält beide p.
+3|Sie spielt nach der Probe Billard.|Billard|Zwei l in der Mitte, ein d am Schluss. Die Verlängerung Billardabend hilft beim d.
+3|Der Vorrat reicht bis Januar.|Vorrat|An der Grenze von vor und Rat treffen zwei r aufeinander.
+3|Der Flachbettscanner erfasst die Zeichnung.|Flachbettscanner|Verbinde Flachbett und Scanner. Beide t und beide n bleiben stehen.
+4|Die Akustik im Saal ist hervorragend.|Akustik|Im Deutschen beginnt Akustik mit einem einzigen k nach dem A.
+4|Das Kind hat ein gutes Rhythmusgefühl.|Rhythmusgefühl|Im Rhythmus stecken zwei h, eines nach dem R und eines nach dem t.
+4|Wir erkennen die Silhouette der Stadt.|Silhouette|Gliedere die Schreibweise in Sil–hou–ette. Achte auf das h und die beiden t.
+4|Seine Rhetorik überzeugt das Publikum.|Rhetorik|Wie in rhetorisch steht das h direkt hinter dem R.
+4|Die Koryphäe hält einen Vortrag.|Koryphäe|Merke dir die Folge y, ph und äe in Ko–ry–phä–e.
+4|Sie legt das Portemonnaie auf den Tisch.|Portemonnaie|Die lange Form endet auf monnaie mit zwei n. Auch Portmonee ist richtig.
+4|Die Chrysanthemen blühen im Herbst.|Chrysanthemen|Teile das Wort in Chrys und anthemen. Das erste h folgt auf C, das zweite auf t.
+4|Die Karikatur zeigt den Herrscher.|Karikatur|In Karikatur stehen zwei einzelne k und nur ein r im Wortinneren.
+4|Er steckt den Schlüssel ins Jackett.|Jackett|Wie bei Jacke steht ck. Am Ende kommt ein doppeltes t hinzu.
+4|Die Lösung ist brillant.|brillant|Nach dem doppelten l folgt direkt a. Vergleiche Brillanz.
+4|Das Manuskript ist exzellent.|exzellent|Die Folge xz steht auch in Exzellenz. In der Mitte steht ll.
+4|Der Entwurf wirkt asymmetrisch.|asymmetrisch|Setze a vor symmetrisch. Das einzelne s und das doppelte m bleiben erhalten.
+5|Sie kann die Ruhe genießen.|genießen|Nach dem langen ie steht für den scharfen s-Laut ein ß. Vergleiche Genuss mit kurzem u.
+5|Der erste Schluck war ein Genuss.|Genuss|Nach dem kurzen u steht ss. Im Verb genießen ist der Vokal lang.
+5|Er schickt mir einen lieben Gruß.|Gruß|Das u klingt lang. Vergleiche den Kuss mit kurzem u und ss.
+5|Sie gibt ihm einen Kuss.|Kuss|Nach dem kurzen u folgt ss. Die Mehrzahl lautet Küsse.
+5|Der Bach fließt durch die Wiese.|fließt|Das lange ie verlangt hier ß. In floss steht nach dem kurzen o ein ss.
+5|Ich weiß, dass die Maschine läuft.|dass|Dass leitet einen Nebensatz ein. Du kannst es hier nicht durch welches ersetzen.
+5|Das ist das Buch, das ich suche.|das ich|Das nach dem Komma lässt sich durch welches ersetzen. Deshalb steht nur ein s.
+5|Die Tür fällt leise ins Schloss.|Schloss|Nach dem kurzen o steht ss, wie in Schlösser.
+5|Der Anschluss ist bereits belegt.|Anschluss|Schluss hat ein kurzes u und endet auf ss. Das gilt auch mit der Vorsilbe An.
+5|Die Verspätung ist ein Ärgernis.|Ärgernis|Die Endung nis hat im Singular ein s. Im Plural hörst du Ärgernisse mit ss.
+5|Unsere Bedürfnisse ändern sich.|Bedürfnisse|Aus Bedürfnis mit einem s wird im Plural Bedürfnisse mit ss.
+5|Wir brauchen nur ein bisschen Geduld.|bisschen|Denk an einen kleinen Biss. Beide s bleiben vor chen erhalten.
+6|Die Entscheidung ist endgültig.|endgültig|Denk an Ende. Endgültig gilt bis zum Ende und beginnt mit end.
+6|Die Enttäuschung war groß.|Enttäuschung|Ent und Täuschung treffen mit zwei t aufeinander.
+6|Sie zeigte in der Debatte Rückgrat.|Rückgrat|Der zweite Teil ist Grat wie ein Berggrat. Das Wort endet auf t.
+6|Sie hielt die Rede aus dem Stegreif.|Stegreif|Das alte Wort für Steigbügel enthält Steg und Reif. Vor dem r steht kein h.
+6|Die Lizenz ist unwiderruflich erloschen.|unwiderruflich|Widerrufen bedeutet zurücknehmen. Wider endet mit r und Ruf beginnt mit r.
+6|Sie wollte uns das wirklich weismachen.|weismachen|Weismachen gehört zu weise und wird mit einfachem s geschrieben.
+6|Die Maschine ist nämlich defekt.|nämlich|Zwischen ä und m steht kein h. Denk an Name und den Umlaut ä.
+6|Wir haben die Skizze persönlich abgegeben.|persönlich|Person wird zu persönlich. Das o wird zum ö, danach folgt direkt n.
+6|Das war ein hanebüchener Vorschlag.|hanebüchener|Als Merkhilfe dient die Hainbuche. Im Adjektiv steht vorne aber hane.
+6|Der Wermutstropfen war die lange Wartezeit.|Wermutstropfen|Der Name der bitteren Pflanze lautet Wermut. Danach folgen ein Fugen-s und Tropfen.
+6|Die Kinder waren außergewöhnlich ruhig.|außergewöhnlich|Verbinde außer mit gewöhnlich. Das ß und das h aus gewohnt bleiben erhalten.
+6|Die Aufnahme ist unwiederbringlich verloren.|unwiederbringlich|Etwas lässt sich nicht wiederbringen. Wieder im Sinne von zurück schreibt man mit ie.
+3|Die herumtollenden Kinder lachen.|herumtollenden|Tollen behält beide l, auch nach herum.
+6|Wir verbrachten einen unbeschwerten Sommer.|unbeschwerten|In unbeschwert steckt schwer mit sch und w.
+2|Es gab vonseiten der Stadt keine Einwände.|vonseiten|Die Präposition lässt sich auch als von Seiten schreiben.
+6|Seine Erklärungen waren knapp.|Erklärungen|Klar wird zu erklären mit ä.
+1|Sie erzählten dasselbe.|dasselbe|Das und selbe bilden eine Einheit. Vergleiche das Gleiche.
+6|Der Zugang bleibt eingeschränkt.|eingeschränkt|Schranke hilft beim ä in einschränken.
+5|Wir brauchen außerdem Papier.|außerdem|Nach dem Doppellaut au steht hier ß wie in außen.
+6|Das Schloss ist eine sinnvolle Vorkehrung.|Vorkehrung|Vor und kehren ergeben Vorkehrung mit einem h.
+1|Sie ist willens, den Fehler zu beheben.|willens|In der Verbindung willens sein steht ein kleines w.
+6|Er sagt die Wahrheit.|Wahrheit|Wahr enthält ein stummes h. Dazu kommt die Endung heit.
+6|Der Geruch ist ekelhaft.|ekelhaft|Ekel endet auf el, danach folgt haft.
+3|Das Ergebnis ist erschreckend.|erschreckend|Auf das kurze e folgt ck wie in Schreck.
+2|Der Sturm konnte die Hütte dem Erdboden gleichmachen.|Erdboden gleichmachen|Erdboden ist ein Nomen. Gleichmachen bildet hier ein Verb.
+0|Es ist wahr, dass sie dort war.|wahr|Wahr bedeutet richtig. War ist die Vergangenheitsform von sein.
+3|Der Ausblick war herrlich.|herrlich|Denk an die beiden r in Herr.
+3|Der Herrscher trägt eine Krone.|Herrscher|Herr plus scher ergibt Herrscher mit rr und sch.
+4|Die Lizenz gilt ein Jahr.|Lizenz|Vorne steht ein einzelnes z nach dem i und am Ende ein weiteres z.
+2|Bitte lass mich die Karte hervorholen.|hervorholen|Im Infinitiv verbindest du hervor und holen.
+4|Die Maschine läuft leise.|Maschine|Im Deutschen steht sch und danach ein einfaches i.
+6|Der morgendliche Nebel löst sich auf.|morgendliche|Morgen wird vor lich durch ein d ergänzt.
+2|Wir lernen die Strophe auswendig.|auswendig|Das Adverb schreibt man in einem Wort mit e wie in wendig.
+6|Das Verhältnis bleibt stabil.|Verhältnis|Halten hilft beim ä. Die Endung nis hat nur ein s.
+6|Ein Jahrzehnt umfasst zehn Jahre.|Jahrzehnt|Jahr und zehn behalten jeweils ihr h. Am Ende steht t.
+1|Er öffnet die Tür unter Zuhilfenahme eines Drahts.|Zuhilfenahme|Zu, Hilfe und Nahme bilden zusammen ein Nomen.
+4|Die Aufgabe ist diffizil.|diffizil|Zwei f, drei einzelne i und ein z.
+4|Die Kosten steigen substanziell.|substanziell|Substanz hilft beim z. Auch substantiell ist zulässig.
+4|Licht ist für die Pflanze essenziell.|essenziell|Die Schreibweisen mit z und mit t sind beide richtig. Das doppelte s bleibt.
+1|So geht es am besten.|am besten|Die Frage lautet wie gut. Beim gesteigerten Adjektiv bleibt besten klein.
+0|Die Bedienung erklärt die Karte.|Bedienung|Dienen mit ie hilft. Eine Bedingung mit ng wäre eine Voraussetzung.
+6|Das hervorgeholte Foto ist verblasst.|hervorgeholte|Beim Partizip tritt ge zwischen hervor und holt.
+4|Die Galerie zeigt neue Bilder.|Galerie|Ein l und ein langes ie am Ende.
+2|Es war ebendieser Mann, der uns half.|ebendieser|Eben verstärkt das folgende Demonstrativwort und wird damit verbunden.
+4|Der Doktorand forscht an Pilzen.|Doktorand|Die Mehrzahl Doktoranden macht das d hörbar.
+6|Was bedeutet das eigentlich?|eigentlich|Eigen und tlich ergeben eigentlich mit t vor lich.
+2|Der Zug fiel aus, demzufolge kam sie zu spät.|demzufolge|Im Sinn von folglich ein Wort. Vergleiche der Bericht, dem zufolge es regnet.
+6|Die Straße ist gesperrt, folglich gehen wir zu Fuß.|folglich|In folglich steckt die Folge mit g.
+2|Du musst nicht um den heißen Brei herumreden.|herumreden|Im Infinitiv gehört herum zu reden.
+6|Die Drohne fliegt über das Feld.|Drohne|Das lange o wird wie in drohen mit h geschrieben.
+2|Sport hält uns fit.|hält|Halten wird zu hält mit ä. Fit steht hier getrennt.
+2|Die Leitung brach und infolgedessen fiel der Strom aus.|infolgedessen|In, Folge und dessen verschmelzen zum Bindewort mit ss.
+0|Der Mantel hängt am Haken.|Haken|Langes a und einfaches k. Hacken hat ein kurzes a.
+6|Setze ein Häkchen neben den Namen.|Häkchen|Haken wird zu Häkchen mit ä. Das k bleibt erhalten.
+4|Der Preis gilt inklusive Versand.|inklusive|Merke dir in, klu und sive. In der Mitte steht ein s.
+2|Ich will dir den Unterschied klarmachen.|klarmachen|Im Sinn von verdeutlichen bilden klar und machen eine Einheit.
+6|Das Küken schlüpft heute.|Küken|Beide k stehen einzeln. Nach dem ü kommt kein ck.
+4|Die Kosten steigen kumulierend an.|kumulierend|Kumulieren hat nur ein m und die Endung ieren.
+5|Er hat ihr die Tasche entrissen.|entrissen|Ent und rissen treffen mit einem t aufeinander. Auf das kurze i folgt ss.
+2|Wir haben uns kurzerhand entschieden.|kurzerhand|Das Adverb für spontan ist ein Wort und endet auf d wie Hand.
+0|Sie möchte es wieder tun.|wieder tun|Hier bedeutet wieder erneut. Es steht getrennt vom Verb tun.
+6|Der Sieger erntet Lorbeeren.|Lorbeeren|Lor mit einfachem o und Beeren mit ee.
+2|Das Team hofft, den Preis einzuheimsen.|einzuheimsen|In einheimsen steht zu zwischen ein und heimsen. Achte auf das s vor en.
+2|Wir lesen zuerst den Titel.|zuerst|Als Zeitangabe bilden zu und erst ein Wort.
+5|Die Blüten zeigen nach außen.|außen|Das au wird vom scharfen ß gefolgt.
+3|Die Tür öffnet sich nach innen.|innen|Innen hat zwei n in der Mitte und ein n am Schluss.
+6|Das Tier fror erbärmlich.|erbärmlich|Das Wort gehört zu erbarmen. Das a wird zum ä.
+4|Wir treffen uns optimalerweise am Eingang.|optimalerweise|Optimal erhält die Endung erweise mit einfachem s.
+4|Das Paket liegt vor der Tür.|Paket|Ein k und ein t. Vergleiche packen mit ck.
+6|Ich spürte einen kleinen Pikser.|Pikser|Piksen mit ks ergibt Pikser. Das i ist lang.
+2|Sie legt das Buch obendrauf.|obendrauf|Oben und drauf ergeben ein einziges Ortsadverb.
+3|Wir müssen den Koffer packen.|packen|Nach dem kurzen a steht ck, anders als in Paket.
+6|Das quengelnde Kind ist müde.|quengelnde|Quengeln beginnt mit qu und behält das l vor nd.
+6|Der Gast ist sehr redselig.|redselig|Rede und selig helfen. Selig hat ein e, Seele dagegen zwei.
+6|Das tut der Seele gut.|Seele|Die beiden e bleiben auch in seelisch erhalten.
+1|Wir wünschen euch ein frohes neues Jahr.|frohes neues Jahr|Bei diesem Neujahrswunsch ist auch ein großes N möglich. Frohes bleibt klein.
+1|Wir feiern am Heiligen Abend.|Heiligen Abend|Als Name des Festtags wird Heilig großgeschrieben.
+1|Die Entdecker sprachen von der Neuen Welt.|Neuen Welt|Als historischer Name für Amerika hat Neue einen großen Anfangsbuchstaben.
+4|Sie ist sehr tolerant.|tolerant|Ein l wie in Toleranz, am Schluss steht t.
+4|Das Scharnier quietscht.|Scharnier|Vorne sch, hinten ein langes ie vor r.
+0|Er war seinerzeit sehr bekannt.|seinerzeit|Seinerzeit bedeutet damals. In seiner Zeit voraus sind es zwei Wörter.
+0|Die Malerin war ihrer Zeit voraus.|ihrer Zeit voraus|Zeit bleibt ein Nomen. Voraus beginnt mit nur einem r nach vo.
+4|Sie tätowiert einen Stern.|tätowiert|Tätowieren enthält ä, ein w und die Endung ieren.
+6|Der Junge wirkt schlaksig.|schlaksig|Nach dem a folgt ks, kein x oder ck.
+4|Wir kochen Spaghetti.|Spaghetti|Die italienische Form hat gh und zwei t.
+0|Sie richtet den Raum stilvoll ein.|stilvoll|Stil bezeichnet die Art der Gestaltung. Der Stiel einer Pflanze hat ie.
+0|Der Stiel des Glases ist dünn.|Stiel|Ein Gegenstand hat einen Stiel mit ie. Stil bezeichnet eine Ausdrucksweise.
+0|Der Mantel ist todschick.|todschick|Tod verstärkt hier die Bedeutung im Sinn von sehr. Vergleiche todmüde.
+1|Das darf um Himmels willen nicht passieren.|um Himmels willen|Himmel ist ein Nomen, willen bleibt in dieser Wendung klein.
+1|Wir kennen uns von klein auf.|von klein auf|Klein bleibt in der festen Wendung ein Adjektiv.
+2|Eine Pause ist vonnöten.|vonnöten|Von endet mit n und nöten beginnt damit. Beide bleiben stehen.
+2|Wir prüfen zuallererst den Entwurf.|zuallererst|Verbinde zu, aller und erst zu einem Wort.
+6|Sie lassen sich nicht piesacken.|piesacken|Am Anfang steht ein langes ie, nach dem kurzen a folgt ck.
+1|Er singt zum einen und tanzt zum anderen.|zum einen|Bei der Aufzählung bleiben einen und anderen klein.
+2|Sie hat wohlweislich geschwiegen.|wohlweislich|Wohl mit h und weise mit ei verbinden sich vor lich.
+1|Die Fans kamen zu Tausenden.|zu Tausenden|Bei unbestimmten Mengen sind zu Tausenden und zu tausenden möglich.
+2|Ich habe so etwas noch nie gesehen.|so etwas|So und etwas bleiben zwei selbstständige Wörter.
+2|Wir prüfen das anhand der Rechnung.|anhand|Als Präposition wird anhand klein und zusammengeschrieben.
+4|Sie empfindet Antipathie gegen ihn.|Antipathie|Denk an anti und pathie mit th und ie.
+4|Der Schauspieler hat Charisma.|Charisma|Vorne Ch, in der Mitte ein einfaches s.
+2|Wir brauchen darüber hinaus noch Zeit.|darüber hinaus|Darüber und hinaus bleiben eigenständige Wörter.
+4|Das Büfett ist eröffnet.|Büfett|Büfett mit ü, f und tt oder Buffet mit u, ff und t.
+1|Wir benötigen des Weiteren einen Plan.|des Weiteren|Der Artikel des zeigt die Substantivierung von Weiteren an.
+4|Das Projekt verlangt Commitment.|Commitment|Im englischen Wort folgen auf Co zwei m. Vor ment steht nur ein t.
+4|Das Kleid hat ein tiefes Dekolleté.|Dekolleté|Zwei l, ein t und ein é am Ende.
+2|Sie war müde und reagierte dementsprechend.|dementsprechend|Als Adverb bilden dem und entsprechend ein Wort.
+1|Es war derselbe Fehler.|derselbe|Der Artikel der ist Teil des Pronomens derselbe.
+4|Der Versuch wirkt dilettantisch.|dilettantisch|Dilettant hat ein l und zwei t in der Mitte.
+4|Seine Antwort klingt empathielos.|empathielos|Empathie behält th und ie vor los.
+4|Schwimmen verbessert die Fitness.|Fitness|Ein t und zwei s wie in der englischen Endung ness.
+0|Früher mussten Bauern Frondienst leisten.|Frondienst|Fron steht für einen auferlegten Dienst. Das lange o steht ohne h.
+0|Wir haben an Fronleichnam frei.|Fronleichnam|Fron beginnt mit F und hat kein h. Leichnam beginnt mit ei.
+6|Er schaut griesgrämig aus dem Fenster.|griesgrämig|Der erste Teil endet auf s. Grämig gehört zu Gram.
+3|Die Pferde kommen galoppierend näher.|galoppierend|Galopp behält beide p vor ieren.
+6|Die Fans ziehen grölend durch die Stadt.|grölend|Grölen hat ein langes ö ohne h.
+4|Am Bug glänzt die Galionsfigur.|Galionsfigur|Galion hat ein l. Vor Figur folgt das Fugen-s.
+4|Der Mantel hängt in der Garderobe.|Garderobe|Garde und Robe helfen bei den beiden r.
+4|Zeichnen ist mein Hobby.|Hobby|Das kurze o steht vor bb. Das Wort endet mit y.
+6|Die Katze wird bald Junge gebären.|gebären|Gebären schreibt man mit ä und ohne h. Vergleiche geboren.
+0|Der Weg ist infolge des Sturms gesperrt.|infolge|Die Präposition bedeutet wegen. Bei drei Siegen in Folge sind es zwei Wörter.
+4|Der Vortrag war interessant.|interessant|Ein r und zwei s wie in Interesse.
+3|Sie korrigiert den Entwurf.|korrigiert|Zwei r wie in Korrektur. Das Verb endet auf ieren.
+3|Der Konkurrent gibt auf.|Konkurrent|Die Mehrzahl Konkurrenten zeigt das t. Das doppelte r bleibt.
+4|Der Aufwand ist kolossal.|kolossal|Ein l in der Mitte, danach ss wie in Koloss.
+4|Das Ergebnis ist katastrophal.|katastrophal|Katastrophe behält ph vor der Endung al.
+6|Die Gäste krakeelen im Hof.|krakeelen|Krakeelen enthält zwei k und ein doppeltes e.
+4|Das Team steckt in einer Misere.|Misere|Ein s und zwei einzelne e, das i steht ohne e.
+4|Das Mobiliar bleibt im Haus.|Mobiliar|Gliedere in Mo, bi, li und ar. Die beiden i stehen einzeln.
+2|Wir machen nichtsdestotrotz weiter.|nichtsdestotrotz|Nichts, desto und trotz bilden zusammen ein Wort.
+4|Sie platzierte die Vase am Fenster.|platzierte|Platz behält tz vor der Endung ieren.
+4|Wasser ist eine wertvolle Ressource.|Ressource|Zwei s, dann ou und ein c vor dem letzten e.
+2|Regen droht die Farbe wegzuspülen.|wegzuspülen|Das zu steht zwischen weg und spülen. Alle Teile bleiben verbunden.
+2|Er blieb stattdessen zu Hause.|stattdessen|Statt endet auf tt, dessen enthält ss.
+2|Wir antworten schnellstmöglich.|schnellstmöglich|Schnell erhält st vor möglich. Ein einziges Wort.
+5|Der Schluss hat mich überrascht.|Schluss|Auf das kurze u folgt ss.
+4|Sie singt die zweite Strophe.|Strophe|Der f-Laut wird wie in Katastrophe mit ph geschrieben.
+4|Der Hinweis war subtil.|subtil|Schreibe sub vor til. Das b klingt vor t fast wie p.
+0|Ich komme, soweit ich weiß, am Montag.|soweit|Als einschränkendes Bindewort steht soweit zusammen.
+0|Wir sind noch nicht so weit.|so weit|Bei einer Angabe des Grades lässt sich so durch sehr ersetzen. Zwei Wörter.
+4|Der neue Kollege wirkt sympathisch.|sympathisch|Sym mit y und pathisch mit th wie in Sympathie.
+4|Die Geschichte klingt skurril.|skurril|Ein k, zwei r und ein l am Ende.
+6|Das wusste ich übrigens schon.|übrigens|Übrig behält das g vor ens.
+2|Das ist wiederum eine andere Frage.|wiederum|Das Adverb hat ie wie wieder und endet auf um.
+1|Wir wollen die Gäste willkommen heißen.|willkommen heißen|Willkommen bleibt hier klein und steht getrennt vom Verb heißen.
+0|Was ist dir widerfahren?|widerfahren|Im Sinn von geschehen beginnt das Verb mit wider ohne e.
+2|Sie las und ich kochte währenddessen.|währenddessen|Während endet mit d, dessen beginnt mit d. Beide bleiben erhalten.
+4|Die Zucchini wächst im Garten.|Zucchini|Die italienische Schreibweise hat zwei c vor dem h.
+6|Der Tiger schläft im Schatten.|Tiger|Ein langes i ohne e und nur ein g.
+0|Der Junge ist zartbesaitet.|zartbesaitet|Das Bild stammt von empfindlichen Saiten eines Instruments, daher ai.
+3|Sie möchte das Problem direkt adressieren.|adressieren|Ein d und zwei s wie in Adresse.
+6|Es ist ziemlich kalt.|ziemlich|Das lange ie steht vor m. Danach folgt direkt lich.
+4|Die Dilettanten proben ein Stück.|Dilettanten|Ein l und ein doppeltes t in der Mitte wie in dilettantisch.
+4|Die Galaxie ist weit entfernt.|Galaxie|Ein l, ein x und ein langes ie am Ende.
+5|Die Nuss ist hart.|Nuss|Kurzes u vor ss. Die Mehrzahl lautet Nüsse.
+5|Die Abwässer fließen ins Meer.|Abwässer|Wasser wird zu Wässer mit ä und behält beide s.
+0|Die Antwort klang naseweis.|naseweis|Nase und weis ergeben ein Wort mit einfachem s, wie weise.
+2|Der Erlös soll den Kindern zugutekommen.|zugutekommen|Im Infinitiv verbindest du zugute mit kommen.
+1|Er schrieb den Brief des Nachts.|des Nachts|Im Genitiv mit des bleibt Nacht ein Nomen. Vergleiche das Adverb nachts.
+4|Ich schreibe eine E-Mail.|E-Mail|Der Einzelbuchstabe wird mit einem Bindestrich an Mail angeschlossen.
+1|Sie arbeitet spät nachts.|spät nachts|Nachts ist hier ein Zeitadverb und bleibt klein.
+1|Er möchte morgen Auto fahren.|Auto fahren|Auto bleibt ein eigenständiges Nomen. Vergleiche das Autofahren.
+4|Das erfordert viel Toleranz.|Toleranz|Ein l und ein z am Wortende. Vergleiche tolerant.
+5|Sie trank den Tee genussvoll.|genussvoll|Genuss behält beide s, voll beide l.
+6|Die ständige Piesackerei nervt ihn.|Piesackerei|Piesacken behält ie und ck vor der Endung erei.
+6|Sie fragt bezüglich des Termins nach.|bezüglich|Bezug wird zu bezüglich mit ü und g.
+6|Der Bart fühlt sich piksig an.|piksig|Wie in piksen stehen k und s direkt nebeneinander.
+4|Der Kaktus bekommt eine Blüte.|Kaktus|Das Wort hat zwei einzelne k. Die Mehrzahl lautet Kakteen.
+4|Apropos Musik, wann beginnt die Probe?|Apropos|Die Wendung endet auf ein stummes s.
+4|Die Agentur entwirft ein Plakat.|Agentur|Nach Agen steht tur mit langem u ohne h.
+4|Sein Verhalten war asozial.|asozial|Setze ein einzelnes a vor sozial. Es folgt nur ein s.
+4|Wir geraten in die Bredouille.|Bredouille|Merke dir die französische Folge ou, i, ll und e.
+2|Wir müssen die Kosten außen vor lassen.|außen vor lassen|In dieser Wendung bleiben außen, vor und lassen getrennt.
+5|Wir verwenden ausschließlich Papier.|ausschließlich|Aus trifft auf schließlich. Am Anfang stehen zwei s, nach ie ein ß.
+3|Der Kaffee wird kalt.|Kaffee|Zwei f und zwei e. Ein Café ist ein Lokal.
+4|Wir essen in der Cafeteria.|Cafeteria|Wie Café mit C und einem f, hier ohne Akzent.
+2|Sie kam beizeiten nach Hause.|beizeiten|Das Adverb für rechtzeitig wird klein und zusammengeschrieben.
+0|Eine leichte Brise weht vom Meer.|Brise|Ein Windhauch beginnt mit B. Eine Prise Salz beginnt mit P.
+6|Eine Böe riss die Tür auf.|Böe|Auf das ö folgt direkt ein e. Kein h dazwischen.
+2|Sie haben sich danebenbenommen.|danebenbenommen|Daneben und benommen treffen mit der Folge ben und be aufeinander.
+4|Die roten Chilis sind scharf.|Chilis|Chili hat zwei i und ein l. Für die Mehrzahl kommt ein s hinzu.
+4|Sie rührt die Creme glatt.|Creme|Creme und Crème sind möglich. Der Akzent steht gegebenenfalls auf dem ersten e.
+2|Wir verschieben den Termin gegebenenfalls.|gegebenenfalls|Gegeben erhält en und anschließend falls mit zwei l.
+4|Der Regen hat das Bild ruiniert.|ruiniert|Auf ru folgt direkt i. Verben auf ieren bilden das Partizip ohne ge.
+2|Wir kommen nicht drum herum, den Plan zu ändern.|drum herum|Drum und herum stehen hier getrennt.
+0|Er war seiner Zeit voraus.|seiner Zeit voraus|Zeit ist hier das Nomen. Seinerzeit als ein Wort bedeutet damals.
+6|Der Bleistift liegt auf dem Tisch.|Bleistift|Blei endet auf ei. Stift beginnt mit st, auch wenn du sch hörst.
+1|Wir reden zum anderen über die Kosten.|zum anderen|In der Aufzählung zum einen und zum anderen bleiben beide Wörter klein.
+0|Er zittert am ganzen Leib.|Leib|Leib mit ei bezeichnet den Körper. Ein Laib kann aus Brot bestehen.
+0|Sie wendet die Seite im Buch.|Seite|Die Buchseite hat ei. Eine Geigensaite hat ai.
+0|Wir brauchen eine Prise Salz.|Prise|Eine kleine Menge hat ein P. Die Brise vom Meer beginnt mit B.
+0|Die Stadt gehört seit gestern zum Kreis.|seit|Die Zeitangabe seit endet auf t wie Zeit.
+0|Ihr seid heute früh dran.|seid|Seid ist die Form von sein für ihr. Das d unterscheidet sie von seit.
+0|Der Zug fährt wider Erwarten pünktlich.|wider|Wider bedeutet gegen. Wieder mit ie würde erneut bedeuten.
+0|Sie möchte der Aussage widersprechen.|widersprechen|Wer widerspricht, spricht dagegen. Wider steht ohne e.
+0|Können wir die Übung wiederholen?|wiederholen|Erneut üben bedeutet wieder mit ie.
+0|Wir gewannen dreimal in Folge.|in Folge|Nacheinander heißt in Folge. Die Präposition infolge bedeutet wegen.
+0|Ich las den Bericht, dem zufolge es regnen soll.|dem zufolge|Dem bezieht sich auf den Bericht. Als Ersatz für folglich schreibt man demzufolge.
+0|Sie lebte zur Zeit der Aufklärung.|zur Zeit|Die historische Zeit wird konkret benannt. Zurzeit als ein Wort bedeutet jetzt.
+0|Die Kinder spielen in einem Meer aus Blüten.|Meer|Das Bild vom Ozean braucht zwei e. Mehr mit h bezeichnet eine größere Menge.
+0|Das war eine gute Wahl.|Wahl|Wählen mit h hilft. Der Wal im Meer hat kein h.
+0|Eine Lerche singt über dem Feld.|Lerche|Der Singvogel hat e, der Baum Lärche hat ä.
+0|Sie pflanzen eine Lärche.|Lärche|Den Nadelbaum schreibt man mit ä, den Vogel Lerche mit e.
+0|Die Waise vermisst ihre Eltern.|Waise|Ein Kind ohne Eltern ist eine Waise mit ai. Weise mit ei bedeutet klug.
+1|Sie hat Recht behalten.|Recht|Recht behalten und recht behalten sind beide möglich.
+1|Wir treffen uns morgen früh.|morgen früh|Morgen bedeutet am nächsten Tag. Auch früh ist hier eine Zeitangabe.
+1|Das erklärt alles im Nachhinein.|im Nachhinein|Im enthält dem. Nachhinein steht hier als Nomen.
+1|Wir sprechen im Allgemeinen sehr leise.|im Allgemeinen|Allgemeinen ist hier substantiviert. Vergleiche im allgemeinen Sprachgebrauch.
+1|Wir müssen auf dem Laufenden bleiben.|auf dem Laufenden|Nach dem Artikel dem steht das substantivierte Partizip groß.
+1|Sie gab ihr Bestes.|ihr Bestes|Bestes steht hier selbstständig. Vergleiche ihr bestes Bild.
+1|Wir besprechen das heute Abend.|heute Abend|Abend bezeichnet die Tageszeit und bleibt ein Nomen.
+1|Die Kinder üben das Radfahren.|Radfahren|Nach das bezeichnet der ganze Ausdruck die Tätigkeit. Vergleiche wir wollen Rad fahren.
+2|Die Kinder dürfen heute fernsehen.|fernsehen|Fernsehen ist ein trennbares Verb. Im Infinitiv bleibt es zusammen.
+2|Es war gar nicht schwierig.|gar nicht|Gar verstärkt die Verneinung und bleibt ein eigenes Wort.
+2|Sie möchte auf jeden Fall kommen.|auf jeden Fall|Drei Wörter, davon ist Fall das Nomen.
+2|Er ist vor allem neugierig.|vor allem|Vor und allem sind zwei Wörter. Allem bleibt klein.
+2|Wir bleiben bis auf Weiteres hier.|bis auf Weiteres|Weiteres kann hier auch kleingeschrieben werden.
+2|Die Tür ging auf einmal auf.|auf einmal|Die feste Wendung besteht aus zwei Wörtern.
+2|Er darf weder lachen noch sprechen.|weder|Weder beginnt mit we. Vergleiche weder noch und entweder oder.
+3|Der Schifffahrt droht eine Sperrung.|Schifffahrt|Schiff endet auf ff, Fahrt beginnt mit f. Alle drei f bleiben erhalten.
+3|Im Glas schwimmt eine Brennnessel.|Brennnessel|Brenn und Nessel ergeben drei n.
+3|Wir prüfen das Kontrolllicht.|Kontrolllicht|Kontroll endet auf ll, Licht beginnt mit l.
+3|Die Balletttänzerin verbeugt sich.|Balletttänzerin|Zwei t aus Ballett und eines aus Tänzerin treffen aufeinander.
+3|Sie trainiert im Fitnessstudio.|Fitnessstudio|Fitness endet auf ss. Mit Studio folgen drei s.
+3|Die Kommission stimmt ab.|Kommission|Wie bei Kommando stehen zwei m. Dazu kommen zwei s.
+4|Die Garantie ist abgelaufen.|Garantie|Ein r und ein t. Die Endung ie klingt lang.
+4|Bitte fülle das Formular aus.|Formular|Nach Form folgt ular mit einfachem l.
+4|Wir vereinbaren einen Termin.|Termin|Der lange i-Laut wird mit einfachem i geschrieben.
+5|Das war ein Missverständnis.|Missverständnis|Miss endet auf ss. Die Endung nis hat nur ein s.
+4|Sie arbeitet sehr präzise.|präzise|Denk an Präzision mit ä und z. Vor dem e steht s.
+4|Das neue Design gefällt mir.|Design|Die englische Form endet mit ign. Das g bleibt beim Sprechen stumm.
+4|Der Drucker braucht eine neue Patrone.|Patrone|Ein t und ein langes o ohne h.
+4|Die Typografie stimmt jetzt.|Typografie|Typo beginnt mit y. Auch Typographie mit ph ist richtig.
+4|Der Algorithmus sortiert die Bilder.|Algorithmus|Nach dem i steht th wie in Rhythmus.
+4|Das Porträt hängt im Flur.|Porträt|Porträt mit ä und Portrait mit ai sind zulässig.
+4|Der Entwurf hat Potenzial.|Potenzial|Potenzial mit z und Potential mit t sind möglich.
+5|Wir treffen uns auf der Straße.|Straße|Nach dem langen a steht hier ß.
+5|Wir brauchen die genauen Maße.|Maße|Maße mit langem a sind Abmessungen. Masse hat ein kurzes a.
+5|Die Masse wird langsam fest.|Masse|Das kurze a steht vor ss. Vergleiche Maße für Abmessungen.
+5|Sie hat das Licht ausgeschaltet.|ausgeschaltet|Aus endet auf s und geschaltet beginnt mit g. Kein zweites s.
+5|Der Fußball rollt über den Rasen.|Fußball|Fuß hat ein langes u vor ß. Ball behält beide l.
+5|Ich hoffe, dass dir das gefällt.|dass|Hier leitet dass einen Nebensatz ein. Das folgende das ist ein Pronomen.
+6|Die Sitzung beginnt voraussichtlich um zehn.|voraussichtlich|Voraus mit einem r trifft auf sichtlich. Beide s bleiben erhalten.
+6|Wir müssen den Fehler entdecken.|entdecken|Ent endet mit t. Decken beginnt mit d und enthält ck.
+6|Das Bild ist unentbehrlich.|unentbehrlich|In entbehren steht ein stummes h nach dem e.
+6|Das klingt interessanterweise plausibel.|interessanterweise|Interessant mit einem r und zwei s erhält die Endung erweise.
+6|Die Folie ist durchscheinend.|durchscheinend|Scheinen behält ei. Das Partizip endet auf end.
+6|Die Blätter sind herzförmig.|herzförmig|Herz endet auf z. Form wird in förmig mit ö geschrieben.
+6|Die Blüte ist außerordentlich groß.|außerordentlich|Außer endet auf r, ordentlich beginnt direkt mit o.
+`.trim().split('\n').map(line=>{const [g,s,w,h]=line.split('|');return {g:+g,s,w,h}});
+const $=id=>document.getElementById(id);
+const key='wortbild.profiles.v2';
+function empty(){return [{name:'MR'},{name:'Profil 2'},{name:'Profil 3'}].map(x=>({...x,records:{}}))}
+let profiles=empty(),active=-1,db={},cur,done=false,queue=[],round=0,utterance;
+let writable=true;
+const warn=()=>{$('saved').textContent='Speicherung nicht möglich · nur diese Sitzung';$('warning').textContent=$('saved').textContent};
+try{
+ const raw=localStorage.getItem(key);
+ if(raw){
+ const saved=JSON.parse(raw);
+ if(saved.length!==3||!saved.every(p=>p.name&&p.records))throw Error();
+ profiles=saved;
+ }else profiles[0].records=JSON.parse(localStorage.getItem('wortbild.v1'))||{};
+}catch{writable=false;warn()}
+function save(){try{if(!writable)throw Error();localStorage.setItem(key,JSON.stringify(profiles));localStorage.removeItem('wortbild.v1')}catch{warn()}}
+const modal=$('profiles');
+function draw(){
+ $('cards').replaceChildren();
+ profiles.forEach((p,i)=>{
+ const btn=document.createElement('button'),name=document.createElement('b'),info=document.createElement('span');
+ btn.className='card';name.textContent=p.name;
+ const seen=data.filter(x=>p.records[x.s]?.n);
+ info.textContent=seen.length+' / '+data.length+' geübt · '+seen.filter(x=>{const r=p.records[x.s];return r.wrong&&r.streak<2}).length+' offen';
+ btn.append(name,info);btn.onclick=()=>choose(i);$('cards').append(btn);
+ });
+ $('manage').hidden=active<0;
+ if(active>=0){$('rename').value=profiles[active].name;$('reset').textContent='Lernstand von '+profiles[active].name+' zurücksetzen'}
+}
+function choose(i){
+ active=i;db=profiles[i].records;$('user').textContent=profiles[i].name;paint();modal.close();
+ topic.value=-1;$('source').value='all';topic.onchange();
+}
+function openProfiles(){stop();draw();modal.showModal()}
+modal.oncancel=e=>{if(active<0)e.preventDefault()};
+$('user').onclick=openProfiles;
+$('edit').onsubmit=e=>{
+ e.preventDefault();const n=$('rename').value.trim();if(!n)return;
+ if(profiles.some((p,i)=>i!==active&&p.name.toLowerCase()===n.toLowerCase())){alert('Dieser Name ist schon vergeben.');return}
+ profiles[active].name=n;$('user').textContent=n;save();draw()
+};
+function reset(all){
+ if(!confirm((all?'Alle drei Lernstände':('Lernstand von '+profiles[active].name))+' unwiderruflich löschen? Die Profilnamen bleiben erhalten.'))return;
+ profiles.forEach((p,i)=>{if(all||i===active)p.records={day:p.records.day}});
+ db=profiles[active].records;save();draw();topic.value=-1;topic.onchange()
+}
+$('reset').onclick=()=>reset(false);$('resetAll').onclick=()=>reset(true);
+function paint(){document.body.classList.toggle('day',!!db.day)}
+paint();$('theme').onclick=()=>{db.day=!db.day;paint();save()};
+for(let i=0;i<34;i++)$('rings').innerHTML+='<ellipse cx="0" cy="0" rx="'+(88+i*2.7)+'" ry="'+(59+i*3.4)+'" transform="rotate('+i*4.6+')" opacity=".65"/>';
+const synth=window.speechSynthesis;
+function voices(){
+ const v=$('voice'),old=v.value;
+ v.replaceChildren(new Option('Deutsch · automatisch',''));
+ for(const item of synth?.getVoices()||[])if(/^de/i.test(item.lang))v.add(new Option(item.name,item.voiceURI));
+ v.value=old;if(v.selectedIndex<0)v.selectedIndex=0;
+}
+voices();if(synth)synth.onvoiceschanged=voices;
+function stop(){utterance=null;synth?.cancel();$('play').textContent='▶'}
+function say(){
+ stop();$('notice').textContent='';
+ if(!synth){$('notice').textContent='Sprachausgabe fehlt. Bitte einen Browser mit deutscher Stimme verwenden.';return}
+ const u=utterance=new SpeechSynthesisUtterance(cur.s);
+ u.lang='de-DE';u.rate=+$('speed').value;
+ const voice=synth.getVoices().find(v=>v.voiceURI===$('voice').value);
+ if(voice){u.voice=voice;u.lang=voice.lang}
+ u.onend=u.onerror=e=>{if(u!==utterance)return;utterance=null;$('play').textContent='▶';if(e.error)$('notice').textContent='Vorlesen fehlgeschlagen. Bitte eine deutsche Stimme wählen oder installieren.'};
+ $('play').textContent='◼';synth.speak(u);if(!done)$('answer').focus({preventScroll:true})
+}
+$('play').onclick=()=>utterance?stop():say();$('listen').onclick=say;
+const topic=$('topic'),answer=$('answer'),feedback=$('feedback');
+['Alle Themen',...groups,'Fehler wiederholen'].forEach((name,i)=>topic.add(new Option(name,i-1)));
+const state=x=>db[x.s]||{n:0,wrong:0,streak:0};
+const pending=x=>state(x).wrong>0&&state(x).streak<2;
+function pool(){return data.filter((x,i)=>($("source").value==="all"||($("source").value==="base")===(i<259))).filter(x=>+topic.value===-1||x.g===+topic.value||(+topic.value===groups.length&&pending(x)))}
+function next(){
+ stop();let items=pool();
+ if(!items.length){topic.value=-1;items=pool();$('notice').textContent='Keine offenen Fehler. Weiter mit allen Themen.'}else $('notice').textContent='';
+ queue=queue.filter(x=>items.includes(x));
+ if(!queue.length){
+ queue=items.slice();
+ for(let i=queue.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
+ queue.sort((a,b)=>state(b).n-state(a).n);
+ if(queue.length>1&&queue.at(-1)===cur)queue.unshift(queue.pop());
+ }
+ cur=queue.pop();done=false;answer.value='';answer.readOnly=false;
+ $('count').textContent='Satz '+String(++round).padStart(2,'0');
+ feedback.hidden=true;$('skip').hidden=false;$('check').textContent='Prüfen ↵';
+}
+topic.onchange=()=>{queue=[];round=0;next()};
+$('source').onchange=topic.onchange;
+function words(s){return s.normalize('NFC').match(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*/gu)||[]}
+
+const variants={
+ 'Portmonee':'Portemonnaie','in Frage stellen':'infrage stellen','mit Hilfe':'mithilfe','von Seiten':'vonseiten',
+ 'substantiell':'substanziell','essentiell':'essenziell','Buffet':'Büfett','Crème':'Creme','zuschulden':'zu Schulden',
+ 'zu tausenden':'zu Tausenden','frohes Neues Jahr':'frohes neues Jahr','zuhause':'zu Hause',
+ 'recht behalten':'Recht behalten','bis auf weiteres':'bis auf Weiteres','Typographie':'Typografie',
+ 'Portrait':'Porträt','Potential':'Potenzial',
+ 'zu Hause':'zu Hause'
+};
+function canonical(s){
+ s=s.normalize('NFC').trim().replace(/\s+/gu,' ').replace(/[‑‐]/g,'-');
+ for(const [alt,preferred] of Object.entries(variants)){
+ if(cur.s.includes(preferred))s=s.replace(new RegExp('(?<![\\p{L}])'+alt+'(?![\\p{L}])','gu'),preferred)
+ }
+ return s.replace(/ (Dir|Dich|Du|Euch)\b/g,m=>m.toLowerCase())
+}
+// Align words, keeping reference positions for the learning target.
+function diff(a,b){
+ const d=Array.from({length:a.length+1},(_,i)=>Array.from({length:b.length+1},(_,j)=>i+j));
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)
+ d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+Number(a[i-1]!==b[j-1]));
+ let i=a.length,j=b.length,out=[];
+ while(i||j){
+ if(i&&j&&d[i][j]===d[i-1][j-1]+Number(a[i-1]!==b[j-1]))out.unshift([a[--i],b[--j],j]);
+ else if(j&&d[i][j]===d[i][j-1]+1)out.unshift(['',b[--j],j]);
+ else out.unshift([a[--i],'',j]);
+ }return out
+}
+function check(show=false){
+ if(done){next();say();return}
+ const a=words(canonical(answer.value)),b=words(cur.s);
+ if(!show&&!a.length){answer.focus();$('notice').textContent='Bitte zuerst einen Satz eingeben.';return}
+ stop();$("notice").textContent="";done=true;answer.readOnly=true;$('skip').hidden=true;$('check').textContent='Nächster Satz ▶';
+ const start=words(cur.s.slice(0,cur.s.indexOf(cur.w))).length,end=start+words(cur.w).length;
+ const edits=diff(a,b).filter(([x,y])=>x!==y);
+ const missed=edits.some(([x,y,j])=>j<end&&(y?j>=start:j>start));
+ if(!show){
+ const rec=state(cur);rec.n++;
+ rec.checked=(rec.checked||0)+1;rec.full=(rec.full||0)+Number(!edits.length);
+ if(missed)rec.last=edits.filter(([x,y,j])=>j>=start&&j<end).map(([x,y])=>(x||'∅')+' → '+(y||'∅')).join(', ').slice(0,100);
+ rec.wrong+=Number(missed);rec.streak=missed?0:rec.streak+1;db[cur.s]=rec;save()
+ }
+ feedback.hidden=false;
+ feedback.innerHTML='<small>'+groups[cur.g]+'</small><h2>'+(show?'Zum Nachlesen':!edits.length?'Alles richtig!':missed?'Schau noch einmal hin':'Übungswort richtig')+'</h2>'+
+ cur.s.replace(cur.w,'<b>'+cur.w+'</b>')+
+ (show||!edits.length?'':'<p>'+edits.map(([x,y])=>'<del>'+(x||'fehlt')+'</del> → <ins>'+(y||'streichen')+'</ins>').join(' · ')+'</p>')+
+ '<p>'+cur.h+'</p>'+(show?'Ohne Wertung':missed?'Zur Wiederholung vorgemerkt.':'');
+ feedback.scrollIntoView({block:'nearest'})
+}
+$('check').onclick=()=>check();$('skip').onclick=()=>check(true);
+document.addEventListener('keydown',e=>{
+ if($('panel').open||modal.open)return;
+ if(e.altKey&&e.code==='KeyP'){e.preventDefault();say()}
+ if(e.key==='Enter'&&e.target===answer){e.preventDefault();if(!e.repeat)check()}
+});
+$('stats').onclick=()=>{
+ const rows=data.map(state),attempts=rows.reduce((s,r)=>s+r.n,0),errors=rows.reduce((s,r)=>s+r.wrong,0);
+ const checked=rows.reduce((s,r)=>s+(r.checked||0),0),full=rows.reduce((s,r)=>s+(r.full||0),0);
+ $('panel').querySelector('h2').textContent=profiles[active].name+' · Lernstand';
+ const list=data.filter(pending).sort((a,b)=>state(b).wrong-state(a).wrong);
+ $('report').innerHTML='<p>Übungswort richtig · '+(attempts?Math.round(100*(attempts-errors)/attempts)+' %':'–')+'<br>Ganze Sätze richtig · '+full+' / '+checked+' seit dem Update</p><p>'+data.filter(x=>state(x).n).length+' von '+data.length+' Sätzen geübt · '+list.length+' offen</p>Gewertet wird das markierte Übungswort. Nach zwei richtigen Versuchen in Folge verschwindet es aus der Wiederholung.<p>Fehler / Versuche je Thema</p>'+
+ groups.map((g,i)=>{const rows=data.filter(x=>x.g===i).map(state);return '<div class="row">'+g+'<b>'+rows.reduce((s,x)=>s+x.wrong,0)+' / '+rows.reduce((s,x)=>s+x.n,0)+'</b></div>'}).join('')+
+ '<p>Offene Wörter · letzte Abweichung</p>';
+ for(const x of list){
+ const row=document.createElement('div');row.className='row';
+ row.textContent=x.w+' ('+state(x).wrong+'×) · '+(state(x).last||'')+' · '+state(x).streak+'/2 richtig';
+ $('report').append(row)
+ }
+ $('repeat').hidden=!list.length;$('panel').showModal()
+};
+$('close').onclick=()=>$('panel').close();
+$('repeat').onclick=()=>{$('panel').close();$('source').value='all';topic.value=groups.length;topic.onchange()};
+openProfiles();
+</script></body></html>
