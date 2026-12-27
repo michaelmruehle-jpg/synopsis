@@ -27,7 +27,7 @@ dialog{background:var(--paper);color:inherit;border:1px solid var(--line);border
 #cards{display:grid;gap:12px}.card{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:10px;background:var(--veil);border:1px solid var(--line);border-radius:18px}.card:hover{border-color:var(--cu)}.card span{font-size:15px;color:var(--soft)}.card b{font-size:22px;overflow-wrap:anywhere;flex:1}
 #user{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:28vw}#edit input{padding:9px 16px;border:1px solid var(--line);border-radius:28px;min-width:0;flex:1}#reset,#resetAll,#warning{color:var(--bad)}#source{margin-top:12px}#report .row{border-bottom:1px solid var(--line);padding:5px 0}
 @media(max-width:600px){header{flex-wrap:wrap}nav{width:100%;justify-content:space-between}#user{max-width:42vw}.card{display:grid}.card b{font-size:19px}dialog{padding:18px}}
-</style></head>
+.usage{padding:10px 15px;margin-top:12px;border-left:2px solid var(--cu);background:var(--veil);border-radius:0 12px 12px 0}.usage a{font-size:.88em;white-space:nowrap}</style></head>
 <body><div class="shell"><header><div class="brand"><svg viewBox="0 0 48 48"><path d="M5 43Q9 20 40 4Q43 30 19 34L14 33M5 43L36 9M24 24L24 15M19 29L31 27M14 43H43"/></svg>WORTBILD</div>
 <nav><button id="user" class="pill" aria-label="Profil wechseln oder verwalten"></button><button id="stats">Lernstand</button><button id="theme" class="circle" aria-label="Hell oder dunkel">◐</button></nav></header>
 <main><section><div id="player"><svg id="rings" viewBox="-200 -200 400 400" aria-hidden="true"></svg><button id="play" aria-label="Satz vorlesen">▶</button></div>
@@ -77,7 +77,7 @@ const data=`
 1|Wir können heute Rad fahren.|Rad fahren|Rad bleibt hier ein eigenständiges Nomen. Die Tätigkeit als Nomen heißt das Radfahren.
 1|Sie übt das Genießen in kleinen Schritten.|das Genießen|Der Artikel macht den Infinitiv zum Nomen. Das lange ie bleibt erhalten.
 1|Wir haben etwas Erstaunliches entdeckt.|etwas Erstaunliches|Nach etwas steht das Adjektiv hier ohne Bezugsnomen und wird großgeschrieben.
-1|Er hat sich nichts zu Schulden kommen lassen.|zu Schulden|Auch zuschulden ist zulässig. In der getrennten Variante bleibt Schulden ein Nomen.
+1|Er hat sich nichts zu Schulden kommen lassen.|zu Schulden|In der getrennten Variante bleibt Schulden ein Nomen.
 1|Die beiden meinen das Gleiche.|das Gleiche|Gleiche steht hier selbstständig. Vergleiche das gleiche Buch.
 2|Die Galerie ist zurzeit geschlossen.|zurzeit|Im Sinne von momentan ein Wort. Zur Zeit der Römer bezeichnet eine bestimmte Epoche.
 2|Die Maschine läuft nach wie vor zuverlässig.|nach wie vor|Die drei Wörter bleiben auch in der festen Wendung getrennt.
@@ -86,8 +86,8 @@ const data=`
 2|Das Paket kam zu spät und war obendrein beschädigt.|obendrein|Das Adverb für außerdem wird zusammengeschrieben.
 2|Du kannst jederzeit vorbeikommen.|jederzeit|Im Sinne von immer schreibt man jederzeit zusammen. Vergleiche zu jeder Zeit.
 2|Die Tür fiel zu und daraufhin wurde es still.|daraufhin|Das Adverb verbindet das Ereignis mit seiner Folge.
-2|Wir möchten diese Annahme infrage stellen.|infrage stellen|Infrage und in Frage sind beide zulässig. Stellen bleibt getrennt.
-2|Er löste das Problem mithilfe einer Skizze.|mithilfe|Auch mit Hilfe ist möglich. In der zusammengeschriebenen Präposition steht ein kleines h.
+2|Wir möchten diese Annahme infrage stellen.|infrage stellen|Stellen bleibt in beiden Varianten ein eigenes Wort.
+2|Er löste das Problem mithilfe einer Skizze.|mithilfe|In der zusammengeschriebenen Präposition steht ein kleines h.
 2|Sie möchte ihm den Versuch zugutehalten.|zugutehalten|Im Infinitiv steht alles zusammen. Im Hauptsatz trennt sich das Verb auf, etwa ich halte es ihm zugute.
 2|Wir müssen den Fehler von vornherein vermeiden.|von vornherein|Von steht separat. In vornherein steckt vorn mit n, gefolgt von herein.
 2|Die beiden kommen nicht ohneeinander aus.|ohneeinander|Ohne und einander ergeben ein Wort mit zwei aufeinanderfolgenden e.
@@ -108,7 +108,7 @@ const data=`
 4|Wir erkennen die Silhouette der Stadt.|Silhouette|Gliedere die Schreibweise in Sil–hou–ette. Achte auf das h und die beiden t.
 4|Seine Rhetorik überzeugt das Publikum.|Rhetorik|Wie in rhetorisch steht das h direkt hinter dem R.
 4|Die Koryphäe hält einen Vortrag.|Koryphäe|Merke dir die Folge y, ph und äe in Ko–ry–phä–e.
-4|Sie legt das Portemonnaie auf den Tisch.|Portemonnaie|Die lange Form endet auf monnaie mit zwei n. Auch Portmonee ist richtig.
+4|Sie legt das Portemonnaie auf den Tisch.|Portemonnaie|Die lange Form endet auf monnaie mit zwei n.
 4|Die Chrysanthemen blühen im Herbst.|Chrysanthemen|Teile das Wort in Chrys und anthemen. Das erste h folgt auf C, das zweite auf t.
 4|Die Karikatur zeigt den Herrscher.|Karikatur|In Karikatur stehen zwei einzelne k und nur ein r im Wortinneren.
 4|Er steckt den Schlüssel ins Jackett.|Jackett|Wie bei Jacke steht ck. Am Ende kommt ein doppeltes t hinzu.
@@ -141,7 +141,7 @@ const data=`
 6|Die Aufnahme ist unwiederbringlich verloren.|unwiederbringlich|Etwas lässt sich nicht wiederbringen. Wieder im Sinne von zurück schreibt man mit ie.
 3|Die herumtollenden Kinder lachen.|herumtollenden|Tollen behält beide l, auch nach herum.
 6|Wir verbrachten einen unbeschwerten Sommer.|unbeschwerten|In unbeschwert steckt schwer mit sch und w.
-2|Es gab vonseiten der Stadt keine Einwände.|vonseiten|Die Präposition lässt sich auch als von Seiten schreiben.
+2|Es gab vonseiten der Stadt keine Einwände.|vonseiten|Bei getrennter Schreibung behält das Nomen Seiten sein großes S.
 6|Seine Erklärungen waren knapp.|Erklärungen|Klar wird zu erklären mit ä.
 1|Sie erzählten dasselbe.|dasselbe|Das und selbe bilden eine Einheit. Vergleiche das Gleiche.
 6|Der Zugang bleibt eingeschränkt.|eingeschränkt|Schranke hilft beim ä in einschränken.
@@ -164,7 +164,7 @@ const data=`
 6|Ein Jahrzehnt umfasst zehn Jahre.|Jahrzehnt|Jahr und zehn behalten jeweils ihr h. Am Ende steht t.
 1|Er öffnet die Tür unter Zuhilfenahme eines Drahts.|Zuhilfenahme|Zu, Hilfe und Nahme bilden zusammen ein Nomen.
 4|Die Aufgabe ist diffizil.|diffizil|Zwei f, drei einzelne i und ein z.
-4|Die Kosten steigen substanziell.|substanziell|Substanz hilft beim z. Auch substantiell ist zulässig.
+4|Die Kosten steigen substanziell.|substanziell|Substanz hilft beim z. Beide Formen enden mit zwei l.
 4|Licht ist für die Pflanze essenziell.|essenziell|Die Schreibweisen mit z und mit t sind beide richtig. Das doppelte s bleibt.
 1|So geht es am besten.|am besten|Die Frage lautet wie gut. Beim gesteigerten Adjektiv bleibt besten klein.
 0|Die Bedienung erklärt die Karte.|Bedienung|Dienen mit ie hilft. Eine Bedingung mit ng wäre eine Voraussetzung.
@@ -222,7 +222,7 @@ const data=`
 6|Sie lassen sich nicht piesacken.|piesacken|Am Anfang steht ein langes ie, nach dem kurzen a folgt ck.
 1|Er singt zum einen und tanzt zum anderen.|zum einen|Bei der Aufzählung bleiben einen und anderen klein.
 2|Sie hat wohlweislich geschwiegen.|wohlweislich|Wohl mit h und weise mit ei verbinden sich vor lich.
-1|Die Fans kamen zu Tausenden.|zu Tausenden|Bei unbestimmten Mengen sind zu Tausenden und zu tausenden möglich.
+1|Die Fans kamen zu Tausenden.|zu Tausenden|Hier ist die Menge unbestimmt. Vergleiche die genaue Angabe von zweitausend Fans.
 2|Ich habe so etwas noch nie gesehen.|so etwas|So und etwas bleiben zwei selbstständige Wörter.
 2|Wir prüfen das anhand der Rechnung.|anhand|Als Präposition wird anhand klein und zusammengeschrieben.
 4|Sie empfindet Antipathie gegen ihn.|Antipathie|Denk an anti und pathie mit th und ie.
@@ -307,7 +307,7 @@ const data=`
 6|Eine Böe riss die Tür auf.|Böe|Auf das ö folgt direkt ein e. Kein h dazwischen.
 2|Sie haben sich danebenbenommen.|danebenbenommen|Daneben und benommen treffen mit der Folge ben und be aufeinander.
 4|Die roten Chilis sind scharf.|Chilis|Chili hat zwei i und ein l. Für die Mehrzahl kommt ein s hinzu.
-4|Sie rührt die Creme glatt.|Creme|Creme und Crème sind möglich. Der Akzent steht gegebenenfalls auf dem ersten e.
+4|Sie rührt die Creme glatt.|Creme|Der Akzent steht gegebenenfalls auf dem ersten e.
 2|Wir verschieben den Termin gegebenenfalls.|gegebenenfalls|Gegeben erhält en und anschließend falls mit zwei l.
 4|Der Regen hat das Bild ruiniert.|ruiniert|Auf ru folgt direkt i. Verben auf ieren bilden das Partizip ohne ge.
 2|Wir kommen nicht drum herum, den Plan zu ändern.|drum herum|Drum und herum stehen hier getrennt.
@@ -330,7 +330,7 @@ const data=`
 0|Eine Lerche singt über dem Feld.|Lerche|Der Singvogel hat e, der Baum Lärche hat ä.
 0|Sie pflanzen eine Lärche.|Lärche|Den Nadelbaum schreibt man mit ä, den Vogel Lerche mit e.
 0|Die Waise vermisst ihre Eltern.|Waise|Ein Kind ohne Eltern ist eine Waise mit ai. Weise mit ei bedeutet klug.
-1|Sie hat Recht behalten.|Recht|Recht behalten und recht behalten sind beide möglich.
+1|Sie hat Recht behalten.|Recht|Bei recht behalten kann recht als Adjektiv oder als Nomen gelesen werden.
 1|Wir treffen uns morgen früh.|morgen früh|Morgen bedeutet am nächsten Tag. Auch früh ist hier eine Zeitangabe.
 1|Das erklärt alles im Nachhinein.|im Nachhinein|Im enthält dem. Nachhinein steht hier als Nomen.
 1|Wir sprechen im Allgemeinen sehr leise.|im Allgemeinen|Allgemeinen ist hier substantiviert. Vergleiche im allgemeinen Sprachgebrauch.
@@ -342,7 +342,7 @@ const data=`
 2|Es war gar nicht schwierig.|gar nicht|Gar verstärkt die Verneinung und bleibt ein eigenes Wort.
 2|Sie möchte auf jeden Fall kommen.|auf jeden Fall|Drei Wörter, davon ist Fall das Nomen.
 2|Er ist vor allem neugierig.|vor allem|Vor und allem sind zwei Wörter. Allem bleibt klein.
-2|Wir bleiben bis auf Weiteres hier.|bis auf Weiteres|Weiteres kann hier auch kleingeschrieben werden.
+2|Wir bleiben bis auf Weiteres hier.|bis auf Weiteres|Nach bis auf darfst du Weiteres als substantiviertes Adjektiv auffassen.
 2|Die Tür ging auf einmal auf.|auf einmal|Die feste Wendung besteht aus zwei Wörtern.
 2|Er darf weder lachen noch sprechen.|weder|Weder beginnt mit we. Vergleiche weder noch und entweder oder.
 3|Der Schifffahrt droht eine Sperrung.|Schifffahrt|Schiff endet auf ff, Fahrt beginnt mit f. Alle drei f bleiben erhalten.
@@ -358,10 +358,10 @@ const data=`
 4|Sie arbeitet sehr präzise.|präzise|Denk an Präzision mit ä und z. Vor dem e steht s.
 4|Das neue Design gefällt mir.|Design|Die englische Form endet mit ign. Das g bleibt beim Sprechen stumm.
 4|Der Drucker braucht eine neue Patrone.|Patrone|Ein t und ein langes o ohne h.
-4|Die Typografie stimmt jetzt.|Typografie|Typo beginnt mit y. Auch Typographie mit ph ist richtig.
+4|Die Typografie stimmt jetzt.|Typografie|Typo beginnt mit y. Der f-Laut kann auch durch ph ausgedrückt werden.
 4|Der Algorithmus sortiert die Bilder.|Algorithmus|Nach dem i steht th wie in Rhythmus.
-4|Das Porträt hängt im Flur.|Porträt|Porträt mit ä und Portrait mit ai sind zulässig.
-4|Der Entwurf hat Potenzial.|Potenzial|Potenzial mit z und Potential mit t sind möglich.
+4|Das Porträt hängt im Flur.|Porträt|Beide Formen enthalten zwei r. Die zweite Silbe endet auf t.
+4|Der Entwurf hat Potenzial.|Potenzial|In beiden Formen steht nur ein l am Ende.
 5|Wir treffen uns auf der Straße.|Straße|Nach dem langen a steht hier ß.
 5|Wir brauchen die genauen Maße.|Maße|Maße mit langem a sind Abmessungen. Masse hat ein kurzes a.
 5|Die Masse wird langsam fest.|Masse|Das kurze a steht vor ss. Vergleiche Maße für Abmessungen.
@@ -468,20 +468,64 @@ topic.onchange=()=>{queue=[];round=0;next()};
 $('source').onchange=topic.onchange;
 function words(s){return s.normalize('NFC').match(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*/gu)||[]}
 
-const variants={
- 'Portmonee':'Portemonnaie','in Frage stellen':'infrage stellen','mit Hilfe':'mithilfe','von Seiten':'vonseiten',
- 'substantiell':'substanziell','essentiell':'essenziell','Buffet':'Büfett','Crème':'Creme','zuschulden':'zu Schulden',
- 'zu tausenden':'zu Tausenden','frohes Neues Jahr':'frohes neues Jahr','zuhause':'zu Hause',
- 'recht behalten':'Recht behalten','bis auf weiteres':'bis auf Weiteres','Typographie':'Typografie',
- 'Portrait':'Porträt','Potential':'Potenzial',
- 'zu Hause':'zu Hause'
+// Referenz im gespeicherten Satz, Alternative, Duden-Eintrag, bevorzugter Index.
+// null: beide Formen ohne ausgewiesene Empfehlung.
+const forms=[
+ ['Portemonnaie','Portmonee','Portemonnaie'],
+ ['infrage stellen','in Frage stellen','infrage'],
+ ['mithilfe','mit Hilfe','mithilfe_durch_mittels_dank'],
+ ['vonseiten','von Seiten','vonseiten'],
+ ['substanziell','substantiell','substanziell'],
+ ['essenziell','essentiell','essenziell'],
+ ['Büfett','Buffet','Buefett',null],
+ ['Creme','Crème','Creme_Salbe_Sueszspeise'],
+ ['zu Schulden','zuschulden','zuschulden',1],
+ ['zu Tausenden','zu tausenden','tausend'],
+ ['frohes neues Jahr','frohes Neues Jahr','neu'],
+ ['zu Hause','zuhause','zu_Hause'],
+ ['Recht behalten','recht behalten','recht',1],
+ ['bis auf Weiteres','bis auf weiteres','bis_Praeposition'],
+ ['Typografie','Typographie','Typografie'],
+ ['Porträt','Portrait','Portraet'],
+ ['Potenzial','Potential','Potenzial']
+];
+const traps={
+ 'Büfett':'Büffet','Portemonnaie':'Portmonnaie','Creme':'Créme','Potenzial':'Potenziall',
+ 'mithilfe':'mit hilfe','infrage stellen':'infragestellen',
+ 'vonseiten':'von seiten','essenziell':'esentiell','substanziell':'substanziel',
+ 'zu Schulden':'zu schulden','zu Hause':'zu hause','Typografie':'Typografi',
+ 'Porträt':'Portret','Spaghetti':'Spagetti','nämlich':'nähmlich','Adresse':'Addresse',
+ 'aggressive':'agressive','Ballett':'Balett','Satellit':'Satelit','Kommilitone':'Kommillitone',
+ 'Rhythmusgefühl':'Rythmusgefühl','brillant':'brilliant','Rückgrat':'Rückrad','Stegreif':'Stehgreif',
+ 'endgültig':'entgültig','von vornherein':'von vorherein','im Voraus':'im Vorraus',
+ 'nach wie vor':'nachwievor','gar nicht':'garnicht','auf jeden Fall':'aufjedenfall',
+ 'widerlich':'wiederlich','willkommen heißen':'willkommenheißen','Maschine':'Maschiene',
+ 'Paket':'Packet','Lizenz':'Lizens','Galerie':'Gallerie','Koryphäe':'Koryfäe',
+ 'Schifffahrt':'Schiffahrt','Brennnessel':'Brennessel','interessant':'interressant',
+ 'des Weiteren':'desweiteren','bisschen':'bischen'
 };
-function canonical(s){
- s=s.normalize('NFC').trim().replace(/\s+/gu,' ').replace(/[‑‐]/g,'-');
- for(const [alt,preferred] of Object.entries(variants)){
- if(cur.s.includes(preferred))s=s.replace(new RegExp('(?<![\\p{L}])'+alt+'(?![\\p{L}])','gu'),preferred)
+function normalize(s){
+ return s.normalize('NFC').trim().replace(/\s+/gu,' ').replace(/[‑‐]/g,'-')
+   .replace(/ (Dir|Dich|Du|Euch)\b/g,m=>m.toLowerCase())
+}
+function solution(input){
+ let s=cur.s,w=cur.w,note='';
+ const contains=(s,v)=>(' '+words(s).join(' ')+' ').includes(' '+v+' ');
+ for(const [base,alt,slug,pref=0] of forms){
+  if(!contains(cur.s,base))continue;
+  const pair=[base,alt],entered=contains(input,alt)?1:contains(input,base)?0:null;
+  const used=pair[entered??pref??0];
+  s=s.replace(base,used);
+  if(w===base||base.startsWith(w+' '))w=used;
+  const link='<a target="_blank" rel="noopener noreferrer" href="https://www.duden.de/rechtschreibung/'+slug+'">Duden ↗</a>';
+  note+='<div class="usage">'+(entered===null?'':('<strong>„'+used+'“ ist richtig.</strong><br>'))+
+   (pref===null?'Beide Schreibweisen sind zulässig. Keine Präferenz im verlinkten Eintrag.':
+    'Der Duden empfiehlt <b>„'+pair[pref]+'“</b>. Auch „'+pair[1-pref]+'“ ist richtig.')+' '+link+'</div>';
  }
- return s.replace(/ (Dir|Dich|Du|Euch)\b/g,m=>m.toLowerCase())
+ const bad=traps[cur.w];
+ if(bad)note+=contains(input,bad)?'<div class="usage">„'+bad+'“ ist hier keine zulässige Schreibweise.</div>':
+ '<details><summary>Typische Fehlerquelle</summary>Hier falsch geschrieben · <del>'+bad+'</del></details>';
+ return {s,w,note}
 }
 // Align words, keeping reference positions for the learning target.
 function diff(a,b){
@@ -497,10 +541,11 @@ function diff(a,b){
 }
 function check(show=false){
  if(done){next();say();return}
- const a=words(canonical(answer.value)),b=words(cur.s);
+ const input=show?'':normalize(answer.value),ref=solution(input);
+ const a=words(input),b=words(ref.s);
  if(!show&&!a.length){answer.focus();$('notice').textContent='Bitte zuerst einen Satz eingeben.';return}
  stop();$("notice").textContent="";done=true;answer.readOnly=true;$('skip').hidden=true;$('check').textContent='Nächster Satz ▶';
- const start=words(cur.s.slice(0,cur.s.indexOf(cur.w))).length,end=start+words(cur.w).length;
+ const start=words(ref.s.slice(0,ref.s.indexOf(ref.w))).length,end=start+words(ref.w).length;
  const edits=diff(a,b).filter(([x,y])=>x!==y);
  const missed=edits.some(([x,y,j])=>j<end&&(y?j>=start:j>start));
  if(!show){
@@ -511,9 +556,9 @@ function check(show=false){
  }
  feedback.hidden=false;
  feedback.innerHTML='<small>'+groups[cur.g]+'</small><h2>'+(show?'Zum Nachlesen':!edits.length?'Alles richtig!':missed?'Schau noch einmal hin':'Übungswort richtig')+'</h2>'+
- cur.s.replace(cur.w,'<b>'+cur.w+'</b>')+
+ ref.s.replace(ref.w,'<b>'+ref.w+'</b>')+
  (show||!edits.length?'':'<p>'+edits.map(([x,y])=>'<del>'+(x||'fehlt')+'</del> → <ins>'+(y||'streichen')+'</ins>').join(' · ')+'</p>')+
- '<p>'+cur.h+'</p>'+(show?'Ohne Wertung':missed?'Zur Wiederholung vorgemerkt.':'');
+ ref.note+'<p>'+cur.h+'</p>'+(show?'Ohne Wertung':missed?'Zur Wiederholung vorgemerkt.':'');
  feedback.scrollIntoView({block:'nearest'})
 }
 $('check').onclick=()=>check();$('skip').onclick=()=>check(true);
